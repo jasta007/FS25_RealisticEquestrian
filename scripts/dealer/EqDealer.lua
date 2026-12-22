@@ -119,15 +119,43 @@ function EqDealer.verdict(advertised, ceilings)
 end
 
 
---- Talent the market pays for: the mean of the two best ceilings, since a specialist in two
---- stats is what wins.
+-- What the market prices a horse on: its rating in the event type it is best at, with each
+-- type's stat weights as in data/events.xml (James chose this over "the two best stats" on
+-- 2026-12-23, so a calm, tireless Shire isn't priced as a champion). Eventing is left out: its
+-- even weights never beat every other type for a horse with a strength.
+EqDealer.DISCIPLINE_WEIGHTS = {
+    { stamina = 0, speed = 1, agility = 3, temperament = 2 }, -- show jumping
+    { stamina = 0, speed = 0, agility = 2, temperament = 3 }, -- dressage
+    { stamina = 2, speed = 2, agility = 1, temperament = 1 }, -- cross country
+    { stamina = 2, speed = 3, agility = 0, temperament = 0 }, -- short race
+    { stamina = 3, speed = 2, agility = 0, temperament = 0 }, -- long race
+}
+-- Added to that rating so the average horse scores as it did under the two-best-stats rule
+-- (74.7 against 73.2 over 5000 rolled horses), keeping VALUE_PIVOT and SKILL_PIVOT as they were.
+EqDealer.SCORE_SHIFT = 1.5
+
+
+--- @param stats table stat key -> level (ceilings or trained)
+--- @return number score the weighted level in the horse's best event type, + SCORE_SHIFT
+function EqDealer.bestDisciplineScore(stats)
+    local best = 0
+    for _, weights in ipairs(EqDealer.DISCIPLINE_WEIGHTS) do
+        local sum, total = 0, 0
+        for _, stat in ipairs(EqConstants.STAT_KEYS) do
+            sum = sum + (weights[stat] or 0) * (stats[stat] or 0)
+            total = total + (weights[stat] or 0)
+        end
+        if total > 0 then best = math.max(best, sum / total) end
+    end
+    return best + EqDealer.SCORE_SHIFT
+end
+
+
+--- Talent the market pays for: the potential in the horse's best event type.
 --- @param ceilings table
---- @return number score 40..100
+--- @return number score
 function EqDealer.talentScore(ceilings)
-    local values = {}
-    for _, stat in ipairs(EqConstants.STAT_KEYS) do table.insert(values, ceilings[stat]) end
-    table.sort(values, function(a, b) return a > b end)
-    return (values[1] + values[2]) / 2
+    return EqDealer.bestDisciplineScore(ceilings)
 end
 
 
@@ -139,14 +167,11 @@ function EqDealer.talentFactor(score)
 end
 
 
---- What the horse can do now: the mean of its two best trained stats.
+--- What the horse can do now: its trained level in its best event type.
 --- @param trained table
 --- @return number score
 function EqDealer.skillScore(trained)
-    local values = {}
-    for _, stat in ipairs(EqConstants.STAT_KEYS) do table.insert(values, trained[stat] or 0) end
-    table.sort(values, function(a, b) return a > b end)
-    return (values[1] + values[2]) / 2
+    return EqDealer.bestDisciplineScore(trained)
 end
 
 

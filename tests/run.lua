@@ -7370,6 +7370,15 @@ end)()
     check("breeds: no name premium for plain horses", EqBreeds.brandFactor(nil) == 1 and EqBreeds.brandFactor("SHIRE") == 1)
     check("breeds: warmbloods carry a name premium", EqBreeds.brandFactor("EQ_HANOVERIAN") > EqBreeds.brandFactor("THOROUGHBRED"))
 
+    -- Priced on the best event type: tanks are not champions, warmbloods are dear.
+    local function typicalScore(breed)
+        local m = EqBreeds.means(breed)
+        local genes = { stamina = m.stamina, speed = m.speed, agility = m.agility, temperament = m.temperament }
+        return EqDealer.talentScore(EqStats.computeCeilings(genes, m.budget or 1))
+    end
+    check("breeds: a typical Hanoverian outscores a typical Shire", typicalScore("EQ_HANOVERIAN") > typicalScore("SHIRE") + 8)
+    check("breeds: an even horse scores 70 + shift", math.abs(EqDealer.talentScore({ stamina = 70, speed = 70, agility = 70, temperament = 70 }) - 71.5) < 1e-9)
+
     -- Riding by size.
     local std, heavy, pony = EqTraining.handling(50, 50, 50), EqTraining.handling(50, 50, 50, "heavy"), EqTraining.handling(50, 50, 50, "pony")
     check("breeds: heavy horses are slower and turn slower", heavy.speed < std.speed and heavy.turn < std.turn and heavy.acceleration < std.acceleration and heavy.jump == std.jump)
