@@ -5836,6 +5836,34 @@ end)()
     check("ridden: clear round placed by its real penalties", better > 0 and worse == 0 and mineSj.run.phases[1].sheet.ridden
         and mineSj.phasePlaces ~= nil, string.format("%d ahead, %d behind", better, worse))
 
+    -- Rivals answer your round by how much better their horses are (James, 2026-12-23): a Shire
+    -- ridden clear at a championship is beaten by the better horses; a top horse ridden clear wins.
+    local function championshipPlace(rating)
+        local sum, wins = 0, 0
+        for i = 1, 200 do
+            local ev = { discipline = "showJumping", tier = "championship", prize = 1000,
+                hosted = { ridden = { me = { showJumping = { penalties = 0, down = 0, refusals = 0, time = 0 } } } } }
+            for _, r in ipairs(EqCompetition.run(ev, config, { { key = "me", rating = rating, condition = 1, stats = stats } }, EqRandom.new("answer " .. i), 12)) do
+                if r.key == "me" then
+                    sum = sum + r.place
+                    if r.place == 1 then wins = wins + 1 end
+                end
+            end
+        end
+        return sum / 200, wins
+    end
+    local shirePlace, shireWins = championshipPlace(62)
+    local starPlace, starWins = championshipPlace(97)
+    check("ridden: a clear Shire at a championship places low and never wins", shirePlace > 8 and shireWins == 0,
+        string.format("average place %.1f, %d wins", shirePlace, shireWins))
+    check("ridden: a clear top horse at a championship mostly wins", starWins > 100 and starPlace < 2.5,
+        string.format("average place %.1f, %d wins", starPlace, starWins))
+    local cut = EqHosting.answerSheet("showJumping", { penalties = 13, down = 2, refusals = 0, time = 5 }, 6)
+    check("ridden: an answering rival keeps a rail and is a little slow", cut.penalties == 6 and cut.down == 1 and cut.time == 2, string.format("%d down, %.1f time", cut.down, cut.time))
+    cut = EqHosting.answerSheet("showJumping", { penalties = 8, down = 1, refusals = 1, time = 0 }, 0)
+    check("ridden: an answering rival can go clear", cut.penalties == 0 and cut.down == 0 and cut.refusals == 0 and cut.time == 0)
+    check("ridden: an answering dressage rival is only marks", EqHosting.answerSheet("dressage", { penalties = 30 }, 18).penalties == 18)
+
     -- A three-day event: every ridden phase is on the scoresheet with the penalties the rider
     -- was told (James, 2026-11-01: a clear round showed 4 faults at the results).
     local function threeDay(ridden, label)

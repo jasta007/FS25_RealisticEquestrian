@@ -825,3 +825,75 @@ function EqHosting.applyRidden(runners, ridden)
         end
     end
 end
+
+
+-- A rival rated better than the horse you rode does at least as well as your round, the more
+-- surely the bigger the gap (James, 2026-12-23: judge your round against what horses with better
+-- stats would have done, with randomness). RIVAL_SURE_GAP rating points better and it always
+-- does; half that, half the time. Each point better is RIVAL_PER_POINT penalties fewer than
+-- yours, never below 0. On equal penalties the better score wins, as in a jump-off.
+EqHosting.RIVAL_SURE_GAP = 20
+EqHosting.RIVAL_PER_POINT = { dressage = EqHosting.DRESSAGE_SCALE, showJumping = 0.2, crossCountry = 0.4 }
+
+
+--- A rival's sheet cut down to fewer penalties: its fences kept as far as they fit, the rest
+--- time. Pure.
+--- @param name string phase
+--- @param sheet table { penalties, down, refusals, time }
+--- @param penalties number the new total, below the sheet's
+--- @return table sheet
+function EqHosting.answerSheet(name, sheet, penalties)
+    if name == "dressage" then return { penalties = penalties, down = 0, refusals = 0, time = 0 } end
+    local fault = EqHosting.SJ_FAULT
+    local faults = math.max(0, (sheet.penalties or 0) - (sheet.time or 0))
+    local kept = math.min(faults, math.floor(penalties / fault) * fault)
+    local down = math.min(sheet.down or 0, kept / fault)
+    local refusals = math.min(sheet.refusals or 0, kept / fault - down)
+    kept = (down + refusals) * fault
+    return { penalties = penalties, down = down, refusals = refusals,
+        time = math.floor((penalties - kept) * 10 + 0.5) / 10 }
+end
+
+
+--- Let the simulated rivals answer your ridden rounds. Run after applyRidden.
+--- @param runners table list of { key (nil for a rival), rating, run = { phases = { { name, sheet } } } }
+--- @param ridden table horseId -> phase -> sheet
+--- @param rng table EqRandom
+function EqHosting.matchRivals(runners, ridden, rng)
+    -- Per phase, the best round you rode and the rating of the horse that rode it.
+    local best = {}
+    for _, runner in ipairs(runners) do
+        local mine = runner.key ~= nil and ridden[runner.key] or nil
+        if mine ~= nil and runner.run.phases ~= nil then
+            for _, phase in ipairs(runner.run.phases) do
+                local sheet = mine[phase.name]
+                if sheet ~= nil and not sheet.eliminated then
+                    local top = best[phase.name]
+                    if top == nil or sheet.penalties < top.penalties then
+                        best[phase.name] = { penalties = sheet.penalties, rating = runner.rating or 0 }
+                    end
+                end
+            end
+        end
+    end
+    if next(best) == nil then return end
+
+    for _, runner in ipairs(runners) do
+        if runner.key == nil and runner.run.phases ~= nil then
+            local total = 0
+            for _, phase in ipairs(runner.run.phases) do
+                local top = best[phase.name]
+                local gap = top ~= nil and (runner.rating or 0) - top.rating or 0
+                if gap > 0 and phase.sheet ~= nil and rng:next() < math.min(1, gap / EqHosting.RIVAL_SURE_GAP) then
+                    local perPoint = EqHosting.RIVAL_PER_POINT[phase.name] or 0
+                    local answer = math.max(0, math.floor((top.penalties - gap * perPoint) * 10 + 0.5) / 10)
+                    if answer < phase.sheet.penalties then
+                        phase.sheet = EqHosting.answerSheet(phase.name, phase.sheet, answer)
+                    end
+                end
+                total = total + phase.sheet.penalties
+            end
+            runner.run.penalties = math.floor(total * 10 + 0.5) / 10
+        end
+    end
+end
