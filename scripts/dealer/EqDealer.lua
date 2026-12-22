@@ -45,10 +45,12 @@ end
 --- @param genes table stat -> gene, changed in place
 --- @param budgetGene number
 --- @param rng table EqRandom
+--- @param broker number|nil the farm's broker strength 0..1: a broker finds more prospects
 --- @return number budgetGene
 --- @return boolean isProspect
-function EqDealer.maybeProspect(genes, budgetGene, rng)
-    if rng:next() >= EqConstants.PROSPECT_CHANCE then return budgetGene, false end
+function EqDealer.maybeProspect(genes, budgetGene, rng, broker)
+    local chance = EqConstants.PROSPECT_CHANCE * (1 + EqConstants.BROKER_PROSPECT * (broker or 0))
+    if rng:next() >= chance then return budgetGene, false end
 
     local order = {}
     for _, stat in ipairs(EqConstants.STAT_KEYS) do table.insert(order, stat) end

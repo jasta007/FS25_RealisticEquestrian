@@ -127,6 +127,9 @@ EqConstants.RLRM_GENE_LEAN = 0.35
 -- budget get this much more.
 EqConstants.PROSPECT_CHANCE = 0.08
 EqConstants.PROSPECT_BOOST = 0.4
+-- A farm's broker (James, 2026-12-23) finds better horses: up to (1 + BROKER_PROSPECT) x the
+-- prospect chance at full strength.
+EqConstants.BROKER_PROSPECT = 1.5
 
 -- A dealer horse arrives a little green: its starting stats' curve sits this many points lower.
 EqConstants.DEALER_START_SHIFT = -5
@@ -138,6 +141,11 @@ EqConstants.DEALER_SHELF_MIN_TOTAL = 12
 -- With many kinds (a breed pack), each kind's most is DEALER_SHELF_SPREAD / kinds (at least 1),
 -- so 16 RLRM kinds keep 3 each and the Horse Breeds pack's 50-odd get 1 each.
 EqConstants.DEALER_SHELF_SPREAD = 48
+-- ...and more horses and breeds: up to BROKER_EXTRA_STOCK more in all, one more of each kind from
+-- half strength, and the elite breeds (EqBreeds.isElite) stocked in a month with chance
+-- ELITE_STOCK_CHANCE without a broker, up to 1 with a full-strength one.
+EqConstants.BROKER_EXTRA_STOCK = 8
+EqConstants.ELITE_STOCK_CHANCE = 0.3
 
 -- The dealer's view of a stat's potential: usually right, sometimes generous, now and then
 -- modest. Chances and ranges in ceiling points. A potential word spans 15 points, so errors

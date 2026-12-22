@@ -162,7 +162,8 @@ function EqRegistry.rollRecord(id, ageMonths, rlrmQuality, atDealer, breed)
 
     record.genes, record.budgetGene = EqStats.rollGenes(rng, EqBreeds.means(breed))
     record.budgetGene = EqDealer.leanOnRlrm(record.genes, record.budgetGene, rlrmQuality)
-    record.budgetGene = EqDealer.maybeProspect(record.genes, record.budgetGene, rng)
+    local broker = atDealer and EqHorseRecord.brokerStrength ~= nil and EqHorseRecord.brokerStrength() or 0
+    record.budgetGene = EqDealer.maybeProspect(record.genes, record.budgetGene, rng, broker)
 
     local ceilings = record:getCeilings()
     if atDealer then

@@ -7393,6 +7393,29 @@ end)()
     local shelves, total = EqDealerStock.rollShelves(kinds, "2:3"), 0
     for _, n in pairs(shelves) do total = total + n end
     check("breeds: a 52-kind dealer stays modest", total >= EqConstants.DEALER_SHELF_MIN_TOTAL and total <= 52, tostring(total))
+    local elite, eliteKinds = {}, {}
+    for i = 1, 11 do elite["W" .. i] = true; table.insert(kinds, "W" .. i) end
+    local function stock(broker)
+        local all, warm = 0, 0
+        for month = 1, 60 do
+            local shelves = EqDealerStock.rollShelves(kinds, "1:" .. month, nil, nil, broker, elite)
+            for name, n in pairs(shelves) do all = all + n; if elite[name] then warm = warm + n end end
+        end
+        return all / 60, warm / 60
+    end
+    local plainAll, plainWarm = stock(0)
+    local brokerAll, brokerWarm = stock(1)
+    check("breeds: a broker brings more horses", brokerAll > plainAll + 8, string.format("%.1f vs %.1f", brokerAll, plainAll))
+    check("breeds: a broker brings the warmbloods", brokerWarm > 2.5 * plainWarm, string.format("%.1f vs %.1f", brokerWarm, plainWarm))
+    local prospects = { [0] = 0, [1] = 0 }
+    for _, broker in ipairs({ 0, 1 }) do
+        for i = 1, 2000 do
+            local genes = { stamina = 1, speed = 1, agility = 1, temperament = 1 }
+            local _, prospect = EqDealer.maybeProspect(genes, 1, EqRandom.new("p" .. i), broker)
+            if prospect then prospects[broker] = prospects[broker] + 1 end
+        end
+    end
+    check("breeds: a broker finds more prospects", prospects[1] > 2 * prospects[0], prospects[0] .. " vs " .. prospects[1])
 end)()
 
 print(string.format("%d passed, %d failed", passed, failed))

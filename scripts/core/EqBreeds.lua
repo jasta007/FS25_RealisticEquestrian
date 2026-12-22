@@ -107,6 +107,14 @@ function EqBreeds.brandFactor(breed)
 end
 
 
+--- An elite breed (the warmbloods): rare at the dealer without a broker.
+--- @param breed string|nil
+--- @return boolean
+function EqBreeds.isElite(breed)
+    return EqBreeds.brandFactor(breed) >= 1.2
+end
+
+
 --- @param size string|nil "pony", "small", "standard", "heavy"
 --- @return table factors key -> multiplier (missing keys are 1)
 function EqBreeds.sizeHandling(size)
