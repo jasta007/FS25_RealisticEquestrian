@@ -82,17 +82,19 @@ end
 
 --- Roll genes for a horse with no recorded parents.
 --- @param rng table An EqRandom
---- @param means table|nil its breed's gene means (EqBreeds.means); nil = an average horse
+--- @param means table|nil its breed's gene means (EqBreeds.means), with its spread; nil = an
+---     average horse
 --- @return table genes stat key -> gene
 --- @return number budgetGene
 function EqStats.rollGenes(rng, means)
     local genes = {}
+    local sd = EqConstants.ROLL_SD * (means ~= nil and means.spread or 1)
     for _, key in ipairs(EqConstants.STAT_KEYS) do
         local mean = means ~= nil and means[key] or EqConstants.GENE_MEAN
-        genes[key] = EqStats.clampGene(rng:normal(mean, EqConstants.ROLL_SD))
+        genes[key] = EqStats.clampGene(rng:normal(mean, sd))
     end
     local budgetMean = means ~= nil and means.budget or EqConstants.GENE_MEAN
-    local budgetGene = EqStats.clampGene(rng:normal(budgetMean, EqConstants.ROLL_SD))
+    local budgetGene = EqStats.clampGene(rng:normal(budgetMean, sd))
     return genes, budgetGene
 end
 
@@ -107,6 +109,8 @@ end
 --- @return table genes
 --- @return number budgetGene
 function EqStats.breedGenes(dam, sire, breedOffspring, sd, means)
+    -- A pure breed's foals vary less (EqBreeds.PURE_SPREAD).
+    sd = sd * (means ~= nil and means.spread or 1)
     local opts = { sd = sd, min_val = EqConstants.GENE_MIN, max_val = EqConstants.GENE_MAX }
     local genes = {}
 

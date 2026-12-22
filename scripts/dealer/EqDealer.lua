@@ -129,8 +129,8 @@ EqDealer.DISCIPLINE_WEIGHTS = {
     { stamina = 0, speed = 1, agility = 3, temperament = 2 }, -- show jumping
     { stamina = 0, speed = 0, agility = 2, temperament = 3 }, -- dressage
     { stamina = 2, speed = 2, agility = 1, temperament = 1 }, -- cross country
-    { stamina = 2, speed = 3, agility = 0, temperament = 0 }, -- short race
-    { stamina = 3, speed = 2, agility = 0, temperament = 0 }, -- long race
+    { stamina = 1, speed = 3, agility = 0, temperament = 0 }, -- short race
+    { stamina = 2, speed = 3, agility = 0, temperament = 0 }, -- long race
 }
 -- Added to that rating so the average horse scores as it did under the two-best-stats rule
 -- (74.7 against 73.2 over 5000 rolled horses), keeping VALUE_PIVOT and SKILL_PIVOT as they were.
