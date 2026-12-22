@@ -124,7 +124,7 @@ function EqMessages.husbandryFor(farmId, animal)
             first = first or husbandry
             local spec = husbandry.spec_husbandryAnimals
             for _, other in pairs(spec ~= nil and spec.getClusters ~= nil and spec:getClusters() or {}) do
-                if other.isHorse ~= nil and other:isHorse() then return husbandry end
+                if EqBreeds.isHorse(other) then return husbandry end
             end
         end
     end

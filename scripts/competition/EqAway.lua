@@ -43,7 +43,7 @@ end
 --- @param ids table|nil from awayIds, built when nil
 --- @return boolean away
 function EqAway.isAway(animal, ids)
-    if animal == nil or animal.isHorse == nil or not animal:isHorse() then return false end
+    if not EqBreeds.isHorse(animal) then return false end
     local id = EqRegistry.getId(animal)
     return id ~= nil and (ids or EqAway.awayIds())[id] == true
 end
@@ -54,7 +54,7 @@ end
 --- @param ids table|nil from awayIds, built when nil
 --- @return string|nil reason "tooYoung", "quarantine", "away" or "injured", nil when it can be ridden
 function EqAway.rideBlock(animal, ids)
-    if animal == nil or animal.isHorse == nil or not animal:isHorse() then return nil end
+    if not EqBreeds.isHorse(animal) then return nil end
     if EqFoals ~= nil and EqFoals.isTooYoungToRide(animal) then return "tooYoung" end
     local id = EqRegistry.getId(animal)
     if id == nil then return nil end

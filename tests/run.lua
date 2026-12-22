@@ -14,6 +14,7 @@ dofile("scripts/core/EqAge.lua")
 dofile("scripts/core/EqSettings.lua")
 dofile("scripts/core/EqRandom.lua")
 dofile("scripts/core/EqStats.lua")
+dofile("scripts/core/EqBreeds.lua")
 dofile("scripts/training/EqExertion.lua")
 dofile("scripts/training/EqJump.lua")
 dofile("scripts/training/EqTraining.lua")
@@ -7301,6 +7302,91 @@ end)()
     EqAge.relabelRows(cowRows, cow, "value")
     check("age: other animals keep months", cowRows[1].value == "40 months")
     g_i18n = savedI18n
+end)()
+
+
+-- Breeds (Horse Breeds pack support, 2026-12-23)
+;(function()
+    -- Donkeys are horses to the game but not to us; every RLRM horse still is.
+    local savedMission, savedType = g_currentMission, AnimalType
+    AnimalType = AnimalType or { HORSE = 7 }
+    local horseType = AnimalType.HORSE
+    local subTypes = {
+        { name = "HORSE_BAY", typeIndex = horseType, rideableFilename = "horse.xml" },
+        { name = "HORSE_THOROUGHBRED", typeIndex = horseType, rideableFilename = "horseStandard.xml", breed = "THOROUGHBRED" },
+        { name = "JENNY_IRISH", typeIndex = horseType, breed = "IRISH_DONKEY" },
+        { name = "STALLION_CLYDESDALE", typeIndex = horseType, rideableFilename = "horseHeavy.xml", breed = "CLYDESDALE" },
+    }
+    g_currentMission = { animalSystem = { subTypes = subTypes, getSubTypeByIndex = function(_, i) return subTypes[i] end } }
+    EqBreeds.rideableKnown = nil
+    local function animal(i) return { subTypeIndex = i, isHorse = function() return true end, getSubType = function() return subTypes[i] end } end
+    check("breeds: an RLRM horse is a horse", EqBreeds.isHorse(animal(1)))
+    check("breeds: a breed pack horse is a horse", EqBreeds.isHorse(animal(2)))
+    check("breeds: a donkey (no ridden horse) is not", not EqBreeds.isHorse(animal(3)))
+    check("breeds: a cow is not", not EqBreeds.isHorse({ isHorse = function() return false end }))
+    check("breeds: a base cluster without subtype still counts", EqBreeds.isHorse({ isHorse = function() return true end }))
+    check("breeds: breed read from the subtype", EqBreeds.breedOf(animal(2)) == "THOROUGHBRED" and EqBreeds.breedOf(animal(1)) == nil)
+    HorseBreedsData = { subTypes = { STALLION_CLYDESDALE = "heavy" } }
+    check("breeds: size from the Horse Breeds pack", EqBreeds.sizeOf(animal(4)) == "heavy" and EqBreeds.sizeOf(animal(1)) == "standard")
+    HorseBreedsData = nil
+    g_currentMission, AnimalType = savedMission, savedType
+    EqBreeds.rideableKnown = nil
+
+    -- Rolled genes sit around the breed's means; an average breed rolls exactly as before.
+    local function averageGenes(breed, n)
+        local sums = { stamina = 0, speed = 0, agility = 0, temperament = 0 }
+        for i = 1, n do
+            local genes = EqStats.rollGenes(EqRandom.new("breed test " .. i), EqBreeds.means(breed))
+            for k in pairs(sums) do sums[k] = sums[k] + genes[k] / n end
+        end
+        return sums
+    end
+    local tb, shire, plain = averageGenes("THOROUGHBRED", 400), averageGenes("SHIRE", 400), averageGenes(nil, 400)
+    check("breeds: Thoroughbreds roll fast", tb.speed > 1.3 and tb.temperament < 0.85, string.format("%.2f %.2f", tb.speed, tb.temperament))
+    check("breeds: Shires are slow, calm stayers", shire.speed < 0.6 and shire.agility < 0.6 and shire.stamina > 1.35 and shire.temperament > 1.3)
+    check("breeds: average horses unchanged", math.abs(plain.speed - 1) < 0.05)
+    local a1, b1 = EqStats.rollGenes(EqRandom.new("same"))
+    local a2, b2 = EqStats.rollGenes(EqRandom.new("same"), nil)
+    check("breeds: no breed rolls the same genes as before", a1.speed == a2.speed and b1 == b2)
+
+    -- A record remembers its breed and rolls by it; foals regress to their breed.
+    local record = EqRegistry.rollRecord("XX 1 99", 48, nil, false, "EQ_ZANGERSHEIDE")
+    check("breeds: record keeps its breed", record.breed == "EQ_ZANGERSHEIDE")
+    local warm = EqStats.computeCeilings({ stamina = 1.1, speed = 1.2, agility = 1.6, temperament = 1.15 }, 1.6)
+    check("breeds: a typical Zangersheide jumps in the 90s", warm.agility > 90, string.format("%.1f", warm.agility))
+    local mean = EqBreeds.blend("SHIRE", "THOROUGHBRED")
+    check("breeds: a cross regresses to the middle", math.abs(mean.speed - 0.95) < 1e-9 and math.abs(mean.budget - 1) < 1e-9)
+    check("breeds: two plain parents blend to nothing", EqBreeds.blend(nil, nil) == nil)
+    check("breeds: regress toward a breed mean", math.abs(EqStats.regress(1.6, 1.5) - (1.5 + EqConstants.REGRESSION * 0.1)) < 1e-9)
+    local sumSpeed = 0
+    for i = 1, 200 do
+        local genes = EqStats.breedGenes({ genes = { speed = 1.4 }, budgetGene = 1 }, { genes = { speed = 1.4 }, budgetGene = 1 },
+            EqRegistry.plainBreeder(EqRandom.new("foal " .. i)), 0.15, EqBreeds.means("THOROUGHBRED"))
+        sumSpeed = sumSpeed + genes.speed / 200
+    end
+    check("breeds: Thoroughbred lines keep their speed", sumSpeed > 1.35, string.format("%.2f", sumSpeed))
+
+    -- The dealer: a breed's price pays for its usual talent.
+    check("breeds: average pivot unchanged", EqBreeds.talentPivot(nil) == EqConstants.VALUE_PIVOT and EqBreeds.talentPivot("NOT_A_BREED") == EqConstants.VALUE_PIVOT)
+    local zang = EqBreeds.talentPivot("EQ_ZANGERSHEIDE")
+    check("breeds: warmblood pivot is higher", zang > EqConstants.VALUE_PIVOT + 10, string.format("%.1f", zang))
+    local typical = EqBreeds.typicalTalent(EqBreeds.means("EQ_ZANGERSHEIDE"))
+    check("breeds: a typical warmblood's talent is worth its base price", math.abs(EqDealer.talentFactor(typical, zang) - EqDealer.talentFactor(EqBreeds.typicalTalent(nil))) < 1e-9)
+
+    -- Riding by size.
+    local std, heavy, pony = EqTraining.handling(50, 50, 50), EqTraining.handling(50, 50, 50, "heavy"), EqTraining.handling(50, 50, 50, "pony")
+    check("breeds: heavy horses are slower and turn slower", heavy.speed < std.speed and heavy.turn < std.turn and heavy.acceleration < std.acceleration and heavy.jump == std.jump)
+    check("breeds: ponies jump lower", pony.jump < std.jump and pony.speed == std.speed)
+    check("breeds: small horses jump a little lower", EqTraining.handling(50, 50, 50, "small").jump > pony.jump)
+
+    -- Dealer shelves shrink with many kinds.
+    check("breeds: 16 kinds keep 3 each", EqDealerStock.maxEach(16) == 3)
+    check("breeds: 52 kinds get 1 each", EqDealerStock.maxEach(52) == 1)
+    local kinds = {}
+    for i = 1, 52 do table.insert(kinds, "K" .. i) end
+    local shelves, total = EqDealerStock.rollShelves(kinds, "2:3"), 0
+    for _, n in pairs(shelves) do total = total + n end
+    check("breeds: a 52-kind dealer stays modest", total >= EqConstants.DEALER_SHELF_MIN_TOTAL and total <= 52, tostring(total))
 end)()
 
 print(string.format("%d passed, %d failed", passed, failed))

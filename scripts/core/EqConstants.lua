@@ -135,6 +135,9 @@ EqConstants.DEALER_START_SHIFT = -5
 -- month, then topped up at random until the whole stock is at least DEALER_SHELF_MIN_TOTAL.
 EqConstants.DEALER_SHELF_MAX = 3
 EqConstants.DEALER_SHELF_MIN_TOTAL = 12
+-- With many kinds (a breed pack), each kind's most is DEALER_SHELF_SPREAD / kinds (at least 1),
+-- so 16 RLRM kinds keep 3 each and the Horse Breeds pack's 50-odd get 1 each.
+EqConstants.DEALER_SHELF_SPREAD = 48
 
 -- The dealer's view of a stat's potential: usually right, sometimes generous, now and then
 -- modest. Chances and ranges in ceiling points. A potential word spans 15 points, so errors

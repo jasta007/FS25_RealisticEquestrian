@@ -23,7 +23,7 @@ local Log = EqLog
 --- @param item table|nil the list item, with .cluster the RLRM Animal
 function EqListBadge.apply(row, item)
     local animal = item ~= nil and item.cluster or nil
-    if animal == nil or animal.isHorse == nil or not animal:isHorse() then return end
+    if not EqBreeds.isHorse(animal) then return end
     row.eqTired = EqListBadge.isTired(animal)
     if not EqCompetitionManager.awaitingDelivery(animal) then
         -- In quarantine abroad: it isn't in the pasture, so say where it is.

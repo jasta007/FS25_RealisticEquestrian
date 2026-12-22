@@ -201,11 +201,11 @@ function EqStaffManager.stablesOf(farmId)
         local spec = placeable.spec_husbandryAnimals
         if EqBase.installed then
             for _, animal in pairs(EqBase.clustersOf(placeable)) do
-                if animal.isHorse ~= nil and animal:isHorse() then holdsHorses = true end
+                if EqBreeds.isHorse(animal) then holdsHorses = true end
             end
         elseif spec ~= nil and spec.getClusters ~= nil then
             for _, animal in pairs(spec:getClusters() or {}) do
-                if animal.isHorse ~= nil and animal:isHorse() then holdsHorses = true end
+                if EqBreeds.isHorse(animal) then holdsHorses = true end
             end
         end
         local typeIndex = placeable.getAnimalTypeIndex ~= nil and placeable:getAnimalTypeIndex() or nil

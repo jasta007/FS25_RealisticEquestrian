@@ -337,7 +337,7 @@ end
 --- @param animal table
 --- @param riding number|nil the day's riding, when the cluster's own was reset already
 function EqBase.tickHorse(animal, riding)
-    if animal == nil or animal.isHorse == nil or not animal:isHorse() then return end
+    if not EqBreeds.isHorse(animal) then return end
     local environment = g_currentMission ~= nil and g_currentMission.environment or nil
     local today = environment ~= nil and environment.currentMonotonicDay or 0
     local id = EqBase.idOf(animal)

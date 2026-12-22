@@ -24,14 +24,24 @@ local Log = EqLog
 EqDealerStock.cache = nil
 
 
+--- Most horses of one kind: DEALER_SHELF_MAX, less when a breed pack brings many kinds, so the
+--- whole stock stays near what the 16 RLRM colours and genders give. Pure.
+--- @param kinds number how many kinds the dealer sells
+--- @return number maxEach
+function EqDealerStock.maxEach(kinds)
+    if kinds <= 0 then return EqConstants.DEALER_SHELF_MAX end
+    return math.max(1, math.min(EqConstants.DEALER_SHELF_MAX, math.floor(EqConstants.DEALER_SHELF_SPREAD / kinds)))
+end
+
+
 --- Shelf sizes for one month. Pure.
 --- @param kinds table subtype names, in any order
 --- @param seedText string the same text gives the same shelves
---- @param maxEach number|nil default DEALER_SHELF_MAX
+--- @param maxEach number|nil default EqDealerStock.maxEach
 --- @param minTotal number|nil default DEALER_SHELF_MIN_TOTAL
 --- @return table shelves name -> horses
 function EqDealerStock.rollShelves(kinds, seedText, maxEach, minTotal)
-    maxEach = maxEach or EqConstants.DEALER_SHELF_MAX
+    maxEach = maxEach or EqDealerStock.maxEach(#kinds)
     minTotal = minTotal or EqConstants.DEALER_SHELF_MIN_TOTAL
 
     local names = {}

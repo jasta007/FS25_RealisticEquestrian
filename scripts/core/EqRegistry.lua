@@ -65,7 +65,7 @@ end
 --- @param animal table An RLRM Animal
 --- @return table|nil record nil for a non-horse or an animal without an identifier
 function EqRegistry.getOrCreate(animal)
-    if animal == nil or animal.isHorse == nil or not animal:isHorse() then return nil end
+    if not EqBreeds.isHorse(animal) then return nil end
 
     local id = EqRegistry.getId(animal)
     if id == nil then return nil end
@@ -74,7 +74,8 @@ function EqRegistry.getOrCreate(animal)
     if record == nil and EqRegistry.isAtDealer(animal) then
         local held = EqRegistry.dealer[id]
         if held == nil then
-            held = { record = EqRegistry.rollRecord(id, animal.age or 0, EqRegistry.rlrmQuality(animal), true), animal = animal }
+            held = { record = EqRegistry.rollRecord(id, animal.age or 0, EqRegistry.rlrmQuality(animal), true,
+                EqBreeds.breedOf(animal)), animal = animal }
             EqRegistry.dealer[id] = held
         end
         return held.record
@@ -85,11 +86,11 @@ function EqRegistry.getOrCreate(animal)
         record = EqRegistry.promote(id)
     elseif record == nil then
         if EqRegistry.hasKnownParent(animal.motherId) then
-            record = EqRegistry.breedRecord(id, animal.age or 0, animal.motherId, animal.fatherId)
+            record = EqRegistry.breedRecord(id, animal.age or 0, animal.motherId, animal.fatherId, EqBreeds.breedOf(animal))
             Log:debug("EqRegistry: bred record for %s from dam %s and sire %s", id,
                 tostring(animal.motherId), tostring(animal.fatherId))
         else
-            record = EqRegistry.rollRecord(id, animal.age or 0, EqRegistry.rlrmQuality(animal), false)
+            record = EqRegistry.rollRecord(id, animal.age or 0, EqRegistry.rlrmQuality(animal), false, EqBreeds.breedOf(animal))
             Log:debug("EqRegistry: rolled record for %s (age %s)", id, tostring(animal.age))
         end
         EqRegistry.records[id] = record
@@ -101,6 +102,7 @@ function EqRegistry.getOrCreate(animal)
     end
     if isNew then record:markStart(currentDay()) end
 
+    if record.breed == nil then record.breed = EqBreeds.breedOf(animal) end
     record.lastSeenDay = currentDay()
     -- Without RLRM, the name finds the record again for a horse that lost its id (EqBase).
     if EqBase.installed and animal.getName ~= nil then record.name = animal:getName() end
@@ -151,12 +153,14 @@ end
 --- @param ageMonths number
 --- @param rlrmQuality number|nil from rlrmQuality
 --- @param atDealer boolean a dealer horse: green, with the dealer's view of its potential
+--- @param breed string|nil RLRM breed name: its horses are born around the breed's means (EqBreeds)
 --- @return table record
-function EqRegistry.rollRecord(id, ageMonths, rlrmQuality, atDealer)
+function EqRegistry.rollRecord(id, ageMonths, rlrmQuality, atDealer, breed)
     local rng = EqRandom.new(id)
     local record = EqHorseRecord.new(id)
+    record.breed = breed
 
-    record.genes, record.budgetGene = EqStats.rollGenes(rng)
+    record.genes, record.budgetGene = EqStats.rollGenes(rng, EqBreeds.means(breed))
     record.budgetGene = EqDealer.leanOnRlrm(record.genes, record.budgetGene, rlrmQuality)
     record.budgetGene = EqDealer.maybeProspect(record.genes, record.budgetGene, rng)
 
@@ -216,15 +220,18 @@ end
 --- A dealer stallion whose straw is used, or a mare sold before her foal was first seen, so
 --- still breeds true to the stats it showed. The rolled record is not stored.
 --- @param parentId string|nil
---- @return table record-like { genes, budgetGene }
-function EqRegistry.getParentGenes(parentId)
+--- @param breed string|nil the foal's breed: a parent we have no record of is taken to be of it
+--- @return table record-like { genes, budgetGene, breed }
+function EqRegistry.getParentGenes(parentId, breed)
     if not EqRegistry.hasKnownParent(parentId) then
         local average = {}
         for _, stat in ipairs(EqConstants.STAT_KEYS) do average[stat] = EqConstants.GENE_MEAN end
-        return { genes = average, budgetGene = EqConstants.GENE_MEAN }
+        local means = EqBreeds.means(breed)
+        for _, stat in ipairs(EqConstants.STAT_KEYS) do average[stat] = means ~= nil and means[stat] or EqConstants.GENE_MEAN end
+        return { genes = average, budgetGene = means ~= nil and means.budget or EqConstants.GENE_MEAN, breed = breed }
     end
     return EqRegistry.records[parentId] or (EqRegistry.dealer[parentId] ~= nil and EqRegistry.dealer[parentId].record)
-        or EqRegistry.rollRecord(parentId, 0, nil, false)
+        or EqRegistry.rollRecord(parentId, 0, nil, false, breed)
 end
 
 
@@ -248,20 +255,24 @@ end
 --- @param ageMonths number
 --- @param motherId string
 --- @param fatherId string|nil
+--- @param breed string|nil the foal's RLRM breed
 --- @return table record
-function EqRegistry.breedRecord(id, ageMonths, motherId, fatherId)
+function EqRegistry.breedRecord(id, ageMonths, motherId, fatherId, breed)
     local rng = EqRandom.new(id)
     local record = EqHorseRecord.new(id)
+    record.breed = breed
     local breedingMath = EqRLRM.get("BreedingMath")
-    local breed, sd
+    local breeder, sd
     if breedingMath ~= nil then
-        breed, sd = EqRLRM.makeSeededBreeder(breedingMath, rng), breedingMath.SD_CONST
+        breeder, sd = EqRLRM.makeSeededBreeder(breedingMath, rng), breedingMath.SD_CONST
     else
-        breed, sd = EqRegistry.plainBreeder(rng), EqRegistry.PLAIN_SD
+        breeder, sd = EqRegistry.plainBreeder(rng), EqRegistry.PLAIN_SD
     end
 
-    record.genes, record.budgetGene = EqStats.breedGenes(EqRegistry.getParentGenes(motherId),
-        EqRegistry.getParentGenes(fatherId), breed, sd)
+    -- A purebred regresses toward its breed, a cross toward the middle of its parents' breeds.
+    local dam, sire = EqRegistry.getParentGenes(motherId, breed), EqRegistry.getParentGenes(fatherId, breed)
+    local means = EqBreeds.blend(dam.breed or breed, sire.breed or breed)
+    record.genes, record.budgetGene = EqStats.breedGenes(dam, sire, breeder, sd, means)
     for _, stat in ipairs(EqConstants.STAT_KEYS) do record.genes[stat] = EqStats.clampGene(record.genes[stat]) end
     record.budgetGene = EqStats.clampGene(record.budgetGene)
 
