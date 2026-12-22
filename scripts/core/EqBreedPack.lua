@@ -112,6 +112,35 @@ function EqBreedPack.joinPack(packData, loadedNames)
 end
 
 
+--- With the pack on, the plain-colour horses (no breed of the pack's or ours) are no longer sold
+--- (James, 2026-12-23: "never add them to the buy menu"). Horses already owned are unchanged.
+--- Pure apart from its arguments.
+--- @param animalSystem table
+--- @param horseType table
+--- @param packData table the pack's HorseBreedsData
+--- @return number hidden subtypes
+function EqBreedPack.hidePlain(animalSystem, horseType, packData)
+    local hidden = 0
+    for _, index in ipairs(horseType.subTypes or {}) do
+        local subType = animalSystem.subTypes[index]
+        local name = subType ~= nil and subType.name or nil
+        -- donkeys (JACK_/JENNY_) stay on sale
+        if name ~= nil and packData.subTypes[name] == nil and packData.breedOf[name] == nil
+            and string.find(name, "^JACK_") == nil and string.find(name, "^JENNY_") == nil then
+            local any = false
+            for _, visual in ipairs(subType.visuals or {}) do
+                if type(visual.store) == "table" and visual.store.canBeBought then
+                    visual.store.canBeBought = false
+                    any = true
+                end
+            end
+            if any then hidden = hidden + 1 end
+        end
+    end
+    return hidden
+end
+
+
 --- Our breed names, descriptions and fill type titles into RLRM's own text table, where it
 --- looks up pack texts (breed names, and fill type titles loaded under its mod name), and into
 --- the game's global table.
@@ -191,9 +220,10 @@ function EqBreedPack.loadAnimals(animalSystem, modDirectory, bridge)
         end
     end
     EqBreedPack.joinPack(packData, loadedNames)
+    local hidden = EqBreedPack.hidePlain(animalSystem, horseType, packData)
     EqBreeds.rideableKnown = nil
     EqBreedPack.loaded = count > 0
-    Log:info("Breed pack: %d of our horse subtypes loaded on the Horse Breeds pack", count)
+    Log:info("Breed pack: %d of our horse subtypes loaded on the Horse Breeds pack; %d plain-colour kinds off the dealer", count, hidden)
 end
 
 

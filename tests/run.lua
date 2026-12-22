@@ -7061,6 +7061,92 @@ end)()
     EqFoalVisuals.apply(s, "mod/")
     check("foals: applying twice adds no second foal stage", #s.subTypes[2].visuals == 2)
 
+    -- The Horse Breeds pack: our foal in place of its reshaped adult (James, 2026-12-23).
+    check("foals: the pack's config is recognised", EqFoalVisuals.isPackConfig("C:/x/mods/FS25_HorseBreedsRLRM/models/horse/animals.xml", 32)
+        and not EqFoalVisuals.isPackConfig("C:/x/mods/FS25_HorseBreedsRLRM/models/horse/animals.xml", 24)
+        and not EqFoalVisuals.isPackConfig("mods/someMap/horse/animals.xml", 32))
+    check("foals: pack paths made whole", EqFoalVisuals.wholePath("horseStandard.i3d", "C:/m/hb/models/horse/") == "C:/m/hb/models/horse/horseStandard.i3d"
+        and EqFoalVisuals.wholePath("$dataS/a.i3d", "x/") == "$dataS/a.i3d" and EqFoalVisuals.wholePath("C:/a.i3d", "x/") == "C:/a.i3d"
+        and EqFoalVisuals.wholePath("sounds/b.wav", "/p/") == "/p/sounds/b.wav")
+    local model = { filename = "f", variations = { "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8" } }
+    local linked = EqFoalVisuals.linkModel({ textureIndexes = { 5, 6 } }, model)
+    check("foals: a breed's foal keeps only its coats", linked ~= model and #linked.variations == 2 and linked.variations[1] == "v5"
+        and linked.filename == "f" and #model.variations == 8)
+    local packSystem = { subTypes = {} }
+    local packHorse = { animals = {}, subTypes = { 1, 2, 3 } }
+    for i = 1, 41 do packHorse.animals[i] = { index = i, variations = { 1, 2, 3, 4, 5, 6, 7, 8 } } end
+    packSystem.subTypes[1] = { name = "HORSE_GRAY", visuals = { { minAge = 0, visualAnimalIndex = 1, store = { imageFilename = "g", canBeBought = false } } } }
+    packSystem.subTypes[2] = { name = "HORSE_SHIRE", visuals = {
+        { minAge = 0, visualAnimalIndex = 16, textureIndexes = { 6, 5 }, store = { imageFilename = "nb" } },
+        { minAge = 4, visualAnimalIndex = 20, textureIndexes = { 6, 5 }, store = { imageFilename = "fo" } },
+        { minAge = 12, visualAnimalIndex = 24, textureIndexes = { 6, 5 } },
+        { minAge = 24, visualAnimalIndex = 12, textureIndexes = { 6, 5 } } } }
+    packSystem.subTypes[3] = { name = "JENNY_IRISH", visuals = { { minAge = 0, visualAnimalIndex = 25 }, { minAge = 24, visualAnimalIndex = 28 } } }
+    local changed = EqFoalVisuals.redirectPack(packSystem, packHorse, "mod/", 6)
+    local gray, shire, jenny = packSystem.subTypes[1].visuals, packSystem.subTypes[2].visuals, packSystem.subTypes[3].visuals
+    check("foals: a plain-colour horse gets its coat's foal", changed == 2 and #gray == 2 and gray[1].visualAnimalIndex == 33
+        and gray[2].minAge == 6 and gray[1].store.imageFilename == "mod/data/foals/icons/store_foal_grey.dds")
+    check("foals: a pack breed's newborn and foal are ours in its coats", shire[1].visualAnimalIndex == 41 and shire[2].visualAnimalIndex == 41
+        and #shire[1].visualAnimal.variations == 2 and shire[1].visualAnimal.variations[1] == 6
+        and shire[1].store.imageFilename == "mod/data/foals/icons/store_foal_black.dds")
+    check("foals: the pack's yearling starts at the riding age", shire[3].minAge == 6 and shire[3].visualAnimalIndex == 24 and shire[4].minAge == 24)
+    check("foals: donkeys keep their own young", jenny[1].visualAnimalIndex == 25 and #jenny == 2)
+    withMaturing("realistic", function()
+        EqFoalVisuals.sync()
+        check("foals: realistic maturing moves the pack's yearling to a year", shire[3].minAge == 12 and gray[2].minAge == 12)
+    end)
+    EqFoalVisuals.sync()
+
+    -- The extended config, written from the pack's real file when it is around.
+    local packFile = "/mnt/user-data/uploads/mods/FS25_HorseBreedsRLRM/models/horse/animals.xml"
+    if io.open(packFile, "r") ~= nil then
+        local written, savedTo = {}, nil
+        local savedXMLFile = XMLFile
+        XMLFile = { load = function(_, path)
+            local base = TestXML.load(path)
+            local file = {}
+            function file:getString(key) if written[key] ~= nil then return written[key] end return base:getString(key) end
+            function file:setString(key, v) written[key] = v end
+            file.setInt, file.setBool, file.setFloat = file.setString, file.setString, file.setString
+            function file:iterator(path2)
+                local keys = {}
+                base:iterate(path2, function(_, key) table.insert(keys, key) end)
+                local i = 0
+                return function() i = i + 1; if keys[i] then return i, keys[i] end end
+            end
+            function file:saveTo(p) savedTo = p; return true end
+            function file:delete() end
+            return file
+        end }
+        local ok = EqFoalVisuals.writePackConfig(packFile, "C:/mods/req/", "C:/settings/hb.xml")
+        XMLFile = savedXMLFile
+        local folder = "/mnt/user-data/uploads/mods/FS25_HorseBreedsRLRM/models/horse/"
+        check("foals: extended config written", ok and savedTo == "C:/settings/hb.xml")
+        check("foals: the pack's own models get whole paths", written["animalHusbandry.animals.animal(8).assets#filename"] == folder .. "horseStandard.i3d"
+            and written["animalHusbandry.animals.animal(12).locomotion#filename"] == folder .. "locomotionStandardNewborn.xml"
+            and written["animalHusbandry.animals.animal(0).assets#filename"] == "$dataS/character/animals/domesticated/horse/horse.i3d")
+        check("foals: our foals follow its 32 models", written["animalHusbandry.animals.animal(32)#visualAnimalIndex"] == 33
+            and written["animalHusbandry.animals.animal(40)#visualAnimalIndex"] == 41
+            and written["animalHusbandry.animals.animal(40).assets.texture(7)#tileUIndex"] == 3
+            and written["animalHusbandry.animals.animal(40).assets.texture(7)#tileVIndex"] == 1
+            and written["animalHusbandry.animals.animal(32).assets.texture(1)#tileUIndex"] == nil
+            and written["animalHusbandry.animals.animal(32).assets#filename"] == "C:/mods/req/data/foals/foal.i3d")
+        local sampled = false
+        for key, v in pairs(written) do
+            if key:find("soundGroup", 1, true) and type(v) == "string" and v == folder .. "sounds/donkeyBray_01.wav" then sampled = true end
+        end
+        check("foals: the pack's sounds get whole paths", sampled)
+    end
+
+    -- Plain-colour horses off the dealer with the pack (James, 2026-12-23); donkeys and breeds stay.
+    local dealerSystem = { subTypes = {
+        { name = "HORSE_GRAY", visuals = { { store = { canBeBought = true } } } },
+        { name = "HORSE_SHIRE", visuals = { { store = { canBeBought = true } } } },
+        { name = "JENNY_IRISH", visuals = { { store = { canBeBought = true } } } } } }
+    local hiddenKinds = EqBreedPack.hidePlain(dealerSystem, { subTypes = { 1, 2, 3 } }, { subTypes = { HORSE_SHIRE = "heavy" }, breedOf = { HORSE_SHIRE = "SHIRE" } })
+    check("breed pack: plain-colour horses are no longer sold", hiddenKinds == 1 and not dealerSystem.subTypes[1].visuals[1].store.canBeBought
+        and dealerSystem.subTypes[2].visuals[1].store.canBeBought and dealerSystem.subTypes[3].visuals[1].store.canBeBought)
+
     -- RLRM sources after us and overwrites AnimalSystem.loadMapData without calling the original,
     -- so the hook goes in at activation, on top of RLRM's version.
     local savedAS, savedUtils, savedExists = AnimalSystem, Utils, fileExists

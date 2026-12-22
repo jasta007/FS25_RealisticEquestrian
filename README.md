@@ -109,8 +109,9 @@ Welcome popups walk you through the basics the first time you meet a horse and o
   `data/facilities.xml`.
 - **Other animals:** cows, pigs, sheep and the rest are not changed. RLRM's Meat Quality is hidden
   for horses only.
-- **Horse Breeds (FS25_HorseBreedsRLRM by Con_Gan):** supported. Its foals show in the pens,
-  donkeys stay out of riding, training and events, and every breed has its own strengths: a Shire
+- **Horse Breeds (FS25_HorseBreedsRLRM by Con_Gan):** supported. Our foal model shows for its
+  breeds and ours until the riding age, then its yearling; the plain-colour horses are no
+  longer sold (ones you own stay); donkeys stay out of riding, training and events, and every breed has its own strengths: a Shire
   is a tireless, calm tank but will never win a championship race or Grand Prix. Heavy horses
   ride heavier, slower and turn wider; ponies and small horses jump a little lower. With it
   installed, Realistic Equestrian adds twelve breeds of its own: eleven elite warmbloods
