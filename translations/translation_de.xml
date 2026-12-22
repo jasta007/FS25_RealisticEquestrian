@@ -1308,5 +1308,54 @@
         <text name="eq_dt_choiceEvent" text="Turnieraufgabe: zufällig, %s"/>
         <text name="eq_fig_canterSide" text="Galopp %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Galopp %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Belgisches Zuchtbuch, berühmt für Springpferde - Elite-Vermögen und Kraft, stolzer Preis, will regelmäßig geritten werden."/>
+        <text name="eq_fillType_horse_zangersheide" text="Zangersheide Stute"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Zangersheide Hengst"/>
+        <text name="eq_breed_dutch_wb" text="Niederländisches Warmblut"/>
+        <text name="eq_breed_desc_dutch_wb" text="Niederländisches Warmblut, weltweit führend in Dressur und Springen - Elite, teuer, will regelmäßig geritten werden."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Niederländisches Warmblut Stute"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Niederländisches Warmblut Hengst"/>
+        <text name="eq_breed_belgian_wb" text="Belgisches Warmblut"/>
+        <text name="eq_breed_desc_belgian_wb" text="Belgisches Warmblut für den Springsport - Elite, mutig und vorsichtig, stolzer Preis."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Belgisches Warmblut Stute"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Belgisches Warmblut Hengst"/>
+        <text name="eq_breed_holsteiner" text="Holsteiner"/>
+        <text name="eq_breed_desc_holsteiner" text="Deutsches Warmblut aus Holstein, bekannt für große Sprungkraft - Elite und teuer."/>
+        <text name="eq_fillType_horse_holsteiner" text="Holsteiner Stute"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Holsteiner Hengst"/>
+        <text name="eq_breed_hanoverian" text="Hannoveraner"/>
+        <text name="eq_breed_desc_hanoverian" text="Deutsches Warmblut an der Spitze von Dressur und Springen - Elite, gelassen, stolzer Preis."/>
+        <text name="eq_fillType_horse_hanoverian" text="Hannoveraner Stute"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Hannoveraner Hengst"/>
+        <text name="eq_breed_oldenburger" text="Oldenburger"/>
+        <text name="eq_breed_desc_oldenburger" text="Deutsches Warmblut mit eleganten Gängen, stark in der Dressur - Elite, gelassen und teuer."/>
+        <text name="eq_fillType_horse_oldenburger" text="Oldenburger Stute"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Oldenburger Hengst"/>
+        <text name="eq_breed_selle_francais" text="Selle Français"/>
+        <text name="eq_breed_desc_selle_francais" text="Französisches Sportpferd für Springen und Vielseitigkeit - Elite, schnell und mutig, stolzer Preis."/>
+        <text name="eq_fillType_horse_selle_francais" text="Selle Français Stute"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Selle Français Hengst"/>
+        <text name="eq_breed_westphalian" text="Westfale"/>
+        <text name="eq_breed_desc_westphalian" text="Deutsches Warmblut, vielseitig in Dressur und Springen - Elite, ausgeglichen und teuer."/>
+        <text name="eq_fillType_horse_westphalian" text="Westfale Stute"/>
+        <text name="eq_fillType_stallion_westphalian" text="Westfale Hengst"/>
+        <text name="eq_breed_trakehner" text="Trakehner"/>
+        <text name="eq_breed_desc_trakehner" text="Ostpreußisches Warmblut mit viel Vollblut - Elite-Ausdauer für die Vielseitigkeit, teuer."/>
+        <text name="eq_fillType_horse_trakehner" text="Trakehner Stute"/>
+        <text name="eq_fillType_stallion_trakehner" text="Trakehner Hengst"/>
+        <text name="eq_breed_danish_wb" text="Dänisches Warmblut"/>
+        <text name="eq_breed_desc_danish_wb" text="Dänisches Warmblut für die Dressur - Elite, sehr gelassen, stolzer Preis."/>
+        <text name="eq_fillType_horse_danish_wb" text="Dänisches Warmblut Stute"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Dänisches Warmblut Hengst"/>
+        <text name="eq_breed_swedish_wb" text="Schwedisches Warmblut"/>
+        <text name="eq_breed_desc_swedish_wb" text="Schwedisches Warmblut, ein vielseitiges Sportpferd - Elite, vernünftig und teuer."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Schwedisches Warmblut Stute"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Schwedisches Warmblut Hengst"/>
+        <text name="eq_breed_stock_horse" text="Australian Stock Horse"/>
+        <text name="eq_breed_desc_stock_horse" text="Australischer Allrounder aus dem Busch - robust, schnell und willig, mit guter Ausdauer."/>
+        <text name="eq_fillType_horse_stock_horse" text="Australian Stock Horse Stute"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Australian Stock Horse Hengst"/>
     </texts>
 </l10n>

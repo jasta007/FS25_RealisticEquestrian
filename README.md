@@ -109,6 +109,15 @@ Welcome popups walk you through the basics the first time you meet a horse and o
   `data/facilities.xml`.
 - **Other animals:** cows, pigs, sheep and the rest are not changed. RLRM's Meat Quality is hidden
   for horses only.
+- **Horse Breeds (FS25_HorseBreedsRLRM by Con_Gan):** supported. Its foals show in the pens,
+  donkeys stay out of riding, training and events, and every breed has its own strengths: a Shire
+  is a tireless, calm tank but will never win a championship race or Grand Prix. Heavy horses
+  ride heavier, slower and turn wider; ponies and small horses jump a little lower. With it
+  installed, Realistic Equestrian adds twelve breeds of its own: eleven elite warmbloods
+  (Hanoverian, Holsteiner, Oldenburger, Trakehner, Westphalian, Zangersheide, Selle Français and
+  the Dutch, Belgian, Danish and Swedish Warmbloods) and the Australian Stock Horse. The
+  warmbloods are rare at the dealer unless you employ a horse broker, and cost a lot.
+  Horses already in a save keep their stats.
 - **Other horse or animal mods** that replace RLRM's horse handling have not been tested.
 
 ## Known issues

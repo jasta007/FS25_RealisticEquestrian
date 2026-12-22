@@ -1306,5 +1306,54 @@
         <text name="eq_dt_choiceEvent" text="Úloha závodů: náhodná, %s"/>
         <text name="eq_fig_canterSide" text="Cval %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Cval %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Belgická plemenná kniha proslulá skokany - elitní síla a odraz, vysoká cena, potřebuje pravidelné ježdění."/>
+        <text name="eq_fillType_horse_zangersheide" text="Zangersheide (klisna)"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Zangersheide (hřebec)"/>
+        <text name="eq_breed_dutch_wb" text="Holandský teplokrevník"/>
+        <text name="eq_breed_desc_dutch_wb" text="Holandský teplokrevník, světová špička v drezuře a skocích - elita, drahý, potřebuje pravidelné ježdění."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Holandský teplokrevník (klisna)"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Holandský teplokrevník (hřebec)"/>
+        <text name="eq_breed_belgian_wb" text="Belgický teplokrevník"/>
+        <text name="eq_breed_desc_belgian_wb" text="Belgický teplokrevník šlechtěný pro parkur - elita, odvážný a pečlivý, vysoká cena."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Belgický teplokrevník (klisna)"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Belgický teplokrevník (hřebec)"/>
+        <text name="eq_breed_holsteiner" text="Holštýnský kůň"/>
+        <text name="eq_breed_desc_holsteiner" text="Německý teplokrevník z Holštýnska, známý velkou skokovou silou - elita, drahý."/>
+        <text name="eq_fillType_horse_holsteiner" text="Holštýnský kůň (klisna)"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Holštýnský kůň (hřebec)"/>
+        <text name="eq_breed_hanoverian" text="Hannoverský kůň"/>
+        <text name="eq_breed_desc_hanoverian" text="Německý teplokrevník na vrcholu drezury a parkuru - elita, klidný, vysoká cena."/>
+        <text name="eq_fillType_horse_hanoverian" text="Hannoverský kůň (klisna)"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Hannoverský kůň (hřebec)"/>
+        <text name="eq_breed_oldenburger" text="Oldenburský kůň"/>
+        <text name="eq_breed_desc_oldenburger" text="Německý teplokrevník s elegantními chody, silný v drezuře - elita, klidný a drahý."/>
+        <text name="eq_fillType_horse_oldenburger" text="Oldenburský kůň (klisna)"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Oldenburský kůň (hřebec)"/>
+        <text name="eq_breed_selle_francais" text="Selle Français"/>
+        <text name="eq_breed_desc_selle_francais" text="Francouzský sportovní kůň pro parkur a všestrannost - elita, rychlý a odvážný, vysoká cena."/>
+        <text name="eq_fillType_horse_selle_francais" text="Selle Français (klisna)"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Selle Français (hřebec)"/>
+        <text name="eq_breed_westphalian" text="Vestfálský kůň"/>
+        <text name="eq_breed_desc_westphalian" text="Německý teplokrevník, všestranný v drezuře i skocích - elita, vyrovnaný a drahý."/>
+        <text name="eq_fillType_horse_westphalian" text="Vestfálský kůň (klisna)"/>
+        <text name="eq_fillType_stallion_westphalian" text="Vestfálský kůň (hřebec)"/>
+        <text name="eq_breed_trakehner" text="Trakénský kůň"/>
+        <text name="eq_breed_desc_trakehner" text="Východopruský teplokrevník s velkým podílem plnokrevníka - elitní výdrž pro všestrannost, drahý."/>
+        <text name="eq_fillType_horse_trakehner" text="Trakénský kůň (klisna)"/>
+        <text name="eq_fillType_stallion_trakehner" text="Trakénský kůň (hřebec)"/>
+        <text name="eq_breed_danish_wb" text="Dánský teplokrevník"/>
+        <text name="eq_breed_desc_danish_wb" text="Dánský teplokrevník šlechtěný pro drezuru - elita, velmi klidný, vysoká cena."/>
+        <text name="eq_fillType_horse_danish_wb" text="Dánský teplokrevník (klisna)"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Dánský teplokrevník (hřebec)"/>
+        <text name="eq_breed_swedish_wb" text="Švédský teplokrevník"/>
+        <text name="eq_breed_desc_swedish_wb" text="Švédský teplokrevník, všestranný sportovní kůň - elita, rozumný a drahý."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Švédský teplokrevník (klisna)"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Švédský teplokrevník (hřebec)"/>
+        <text name="eq_breed_stock_horse" text="Australský stock horse"/>
+        <text name="eq_breed_desc_stock_horse" text="Australský všestranný kůň z buše - odolný, rychlý a ochotný, s dobrou výdrží."/>
+        <text name="eq_fillType_horse_stock_horse" text="Australský stock horse (klisna)"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Australský stock horse (hřebec)"/>
     </texts>
 </l10n>

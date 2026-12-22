@@ -1308,5 +1308,54 @@
         <text name="eq_dt_choiceEvent" text="Reprise du concours : aléatoire, %s"/>
         <text name="eq_fig_canterSide" text="Galop %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Galop %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Stud-book belge célèbre pour ses sauteurs - moyens et puissance d'élite, prix élevé, à monter régulièrement."/>
+        <text name="eq_fillType_horse_zangersheide" text="Jument Zangersheide"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Étalon Zangersheide"/>
+        <text name="eq_breed_dutch_wb" text="Warmblood néerlandais"/>
+        <text name="eq_breed_desc_dutch_wb" text="Warmblood néerlandais, leader mondial en dressage et en saut - élite, cher, à monter régulièrement."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Jument Warmblood néerlandais"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Étalon Warmblood néerlandais"/>
+        <text name="eq_breed_belgian_wb" text="Warmblood belge"/>
+        <text name="eq_breed_desc_belgian_wb" text="Warmblood belge élevé pour le saut d'obstacles - élite, courageux et soigneux, prix élevé."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Jument Warmblood belge"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Étalon Warmblood belge"/>
+        <text name="eq_breed_holsteiner" text="Holsteiner"/>
+        <text name="eq_breed_desc_holsteiner" text="Warmblood allemand du Holstein, connu pour sa grande puissance au saut - élite et cher."/>
+        <text name="eq_fillType_horse_holsteiner" text="Jument Holsteiner"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Étalon Holsteiner"/>
+        <text name="eq_breed_hanoverian" text="Hanovrien"/>
+        <text name="eq_breed_desc_hanoverian" text="Warmblood allemand au sommet du dressage et du saut - élite, calme, prix élevé."/>
+        <text name="eq_fillType_horse_hanoverian" text="Jument Hanovrien"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Étalon Hanovrien"/>
+        <text name="eq_breed_oldenburger" text="Oldenbourg"/>
+        <text name="eq_breed_desc_oldenburger" text="Warmblood allemand aux allures élégantes, fort en dressage - élite, calme et cher."/>
+        <text name="eq_fillType_horse_oldenburger" text="Jument Oldenbourg"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Étalon Oldenbourg"/>
+        <text name="eq_breed_selle_francais" text="Selle Français"/>
+        <text name="eq_breed_desc_selle_francais" text="Cheval de sport français élevé pour le saut et le concours complet - élite, rapide et audacieux, prix élevé."/>
+        <text name="eq_fillType_horse_selle_francais" text="Jument Selle Français"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Étalon Selle Français"/>
+        <text name="eq_breed_westphalian" text="Westphalien"/>
+        <text name="eq_breed_desc_westphalian" text="Warmblood allemand polyvalent en dressage et en saut - élite, régulier et cher."/>
+        <text name="eq_fillType_horse_westphalian" text="Jument Westphalien"/>
+        <text name="eq_fillType_stallion_westphalian" text="Étalon Westphalien"/>
+        <text name="eq_breed_trakehner" text="Trakehner"/>
+        <text name="eq_breed_desc_trakehner" text="Warmblood de Prusse-Orientale avec beaucoup de sang de Pur-sang - endurance d'élite pour le complet, cher."/>
+        <text name="eq_fillType_horse_trakehner" text="Jument Trakehner"/>
+        <text name="eq_fillType_stallion_trakehner" text="Étalon Trakehner"/>
+        <text name="eq_breed_danish_wb" text="Warmblood danois"/>
+        <text name="eq_breed_desc_danish_wb" text="Warmblood danois élevé pour le dressage - élite, très calme, prix élevé."/>
+        <text name="eq_fillType_horse_danish_wb" text="Jument Warmblood danois"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Étalon Warmblood danois"/>
+        <text name="eq_breed_swedish_wb" text="Warmblood suédois"/>
+        <text name="eq_breed_desc_swedish_wb" text="Warmblood suédois, cheval de sport polyvalent - élite, raisonnable et cher."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Jument Warmblood suédois"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Étalon Warmblood suédois"/>
+        <text name="eq_breed_stock_horse" text="Australian Stock Horse"/>
+        <text name="eq_breed_desc_stock_horse" text="Cheval polyvalent australien du bush - robuste, rapide et volontaire, bonne endurance."/>
+        <text name="eq_fillType_horse_stock_horse" text="Jument Australian Stock Horse"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Étalon Australian Stock Horse"/>
     </texts>
 </l10n>

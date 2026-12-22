@@ -1306,5 +1306,54 @@
         <text name="eq_dt_choiceEvent" text="Program zawodów: losowy, %s"/>
         <text name="eq_fig_canterSide" text="Galop %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Galop %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Belgijska księga stadna słynąca ze skoczków - elitarna moc i zasięg, wysoka cena, wymaga regularnej jazdy."/>
+        <text name="eq_fillType_horse_zangersheide" text="Zangersheide (klacz)"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Zangersheide (ogier)"/>
+        <text name="eq_breed_dutch_wb" text="Holenderski koń gorącokrwisty"/>
+        <text name="eq_breed_desc_dutch_wb" text="Holenderski koń gorącokrwisty, światowy lider w ujeżdżeniu i skokach - elita, drogi, wymaga regularnej jazdy."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Holenderski koń gorącokrwisty (klacz)"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Holenderski koń gorącokrwisty (ogier)"/>
+        <text name="eq_breed_belgian_wb" text="Belgijski koń gorącokrwisty"/>
+        <text name="eq_breed_desc_belgian_wb" text="Belgijski koń gorącokrwisty hodowany do skoków - elita, odważny i staranny, wysoka cena."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Belgijski koń gorącokrwisty (klacz)"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Belgijski koń gorącokrwisty (ogier)"/>
+        <text name="eq_breed_holsteiner" text="Holsztyński"/>
+        <text name="eq_breed_desc_holsteiner" text="Niemiecki koń gorącokrwisty z Holsztynu, znany z wielkiej mocy skoku - elita, drogi."/>
+        <text name="eq_fillType_horse_holsteiner" text="Holsztyński (klacz)"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Holsztyński (ogier)"/>
+        <text name="eq_breed_hanoverian" text="Hanowerski"/>
+        <text name="eq_breed_desc_hanoverian" text="Niemiecki koń gorącokrwisty, czołówka ujeżdżenia i skoków - elita, spokojny, wysoka cena."/>
+        <text name="eq_fillType_horse_hanoverian" text="Hanowerski (klacz)"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Hanowerski (ogier)"/>
+        <text name="eq_breed_oldenburger" text="Oldenburski"/>
+        <text name="eq_breed_desc_oldenburger" text="Niemiecki koń gorącokrwisty o eleganckich chodach, mocny w ujeżdżeniu - elita, spokojny, drogi."/>
+        <text name="eq_fillType_horse_oldenburger" text="Oldenburski (klacz)"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Oldenburski (ogier)"/>
+        <text name="eq_breed_selle_francais" text="Selle Français"/>
+        <text name="eq_breed_desc_selle_francais" text="Francuski koń sportowy do skoków i WKKW - elita, szybki i śmiały, wysoka cena."/>
+        <text name="eq_fillType_horse_selle_francais" text="Selle Français (klacz)"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Selle Français (ogier)"/>
+        <text name="eq_breed_westphalian" text="Westfalski"/>
+        <text name="eq_breed_desc_westphalian" text="Niemiecki koń gorącokrwisty, wszechstronny w ujeżdżeniu i skokach - elita, zrównoważony, drogi."/>
+        <text name="eq_fillType_horse_westphalian" text="Westfalski (klacz)"/>
+        <text name="eq_fillType_stallion_westphalian" text="Westfalski (ogier)"/>
+        <text name="eq_breed_trakehner" text="Trakeński"/>
+        <text name="eq_breed_desc_trakehner" text="Wschodniopruski koń gorącokrwisty z dużym udziałem krwi pełnej - elitarna wytrzymałość do WKKW, drogi."/>
+        <text name="eq_fillType_horse_trakehner" text="Trakeński (klacz)"/>
+        <text name="eq_fillType_stallion_trakehner" text="Trakeński (ogier)"/>
+        <text name="eq_breed_danish_wb" text="Duński koń gorącokrwisty"/>
+        <text name="eq_breed_desc_danish_wb" text="Duński koń gorącokrwisty hodowany do ujeżdżenia - elita, bardzo spokojny, wysoka cena."/>
+        <text name="eq_fillType_horse_danish_wb" text="Duński koń gorącokrwisty (klacz)"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Duński koń gorącokrwisty (ogier)"/>
+        <text name="eq_breed_swedish_wb" text="Szwedzki koń gorącokrwisty"/>
+        <text name="eq_breed_desc_swedish_wb" text="Szwedzki koń gorącokrwisty, wszechstronny koń sportowy - elita, rozsądny, drogi."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Szwedzki koń gorącokrwisty (klacz)"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Szwedzki koń gorącokrwisty (ogier)"/>
+        <text name="eq_breed_stock_horse" text="Australijski koń pasterski"/>
+        <text name="eq_breed_desc_stock_horse" text="Australijski wszechstronny koń z buszu - wytrzymały, szybki i chętny do pracy."/>
+        <text name="eq_fillType_horse_stock_horse" text="Australijski koń pasterski (klacz)"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Australijski koń pasterski (ogier)"/>
     </texts>
 </l10n>

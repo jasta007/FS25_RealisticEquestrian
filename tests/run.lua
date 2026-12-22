@@ -43,6 +43,7 @@ dofile("scripts/competition/EqExperience.lua")
 dofile("scripts/competition/EqRisk.lua")
 dofile("scripts/core/EqLog.lua")
 for _, level in ipairs({ "debug", "info", "warning", "error" }) do EqLog[level] = function() end end
+dofile("scripts/core/EqBreedPack.lua")
 dofile("scripts/competition/EqInjury.lua")
 dofile("scripts/competition/EqQuarantine.lua")
 dofile("scripts/training/EqPoles.lua")
@@ -7355,7 +7356,66 @@ end)()
     local warm = EqStats.computeCeilings({ stamina = 1.1, speed = 1.2, agility = 1.6, temperament = 1.15 }, 1.6)
     check("breeds: a typical Zangersheide jumps in the 90s", warm.agility > 90, string.format("%.1f", warm.agility))
     local mean = EqBreeds.blend("SHIRE", "THOROUGHBRED")
-    check("breeds: a cross regresses to the middle", math.abs(mean.speed - 0.95) < 1e-9 and math.abs(mean.budget - 1) < 1e-9)
+    check("breeds: a cross regresses to the middle", math.abs(mean.speed - 0.9) < 1e-9 and math.abs(mean.budget - 0.85) < 1e-9)
+    check("breeds: a cross varies like any horse, a pure breed less",
+        mean.spread == 1 and EqBreeds.blend("SHIRE", "SHIRE").spread == EqBreeds.PURE_SPREAD and EqBreeds.means("SHIRE").spread == EqBreeds.PURE_SPREAD)
+
+    -- James, 2026-12-23: a maxed-out Shire or Haflinger can't place well at the top, from its
+    -- numbers alone. Fully trained, even the best in 1000 rolled heavies rates below a
+    -- championship's rivals (80-97), before experience and form (+8 each at most).
+    local function topRating(breed, weights)
+        local rng, ratings = EqRandom.new(99), {}
+        for i = 1, 4000 do
+            local genes, budgetGene = EqStats.rollGenes(rng, EqBreeds.means(breed))
+            local c = EqStats.computeCeilings(genes, budgetGene)
+            local total, sum = 0, 0
+            for key, w in pairs(weights) do total = total + w * c[key]; sum = sum + w end
+            ratings[i] = total / sum
+        end
+        table.sort(ratings)
+        return ratings[math.floor(#ratings * 0.999)]
+    end
+    local jumping, race = { speed = 1, agility = 3, temperament = 2 }, { stamina = 2, speed = 3 }
+    for _, breed in ipairs({ "SHIRE", "CLYDESDALE", "PERCHERON" }) do
+        local sj, rc = topRating(breed, jumping), topRating(breed, race)
+        check("breeds: the best of 1000 " .. breed .. "s rates under 73 jumping, 77 racing", sj < 73 and rc < 77,
+            string.format("jumping %.1f, race %.1f", sj, rc))
+    end
+    for _, breed in ipairs({ "HAFLINGER", "IRISH_COB" }) do
+        local rc = topRating(breed, race)
+        check("breeds: a top " .. breed .. " is no racehorse", rc < 77, string.format("race %.1f", rc))
+    end
+    -- Our own breeds join the Horse Breeds pack's tables, and only on the layout they were made for.
+    local horseType = { animals = {} }
+    for i = 1, 32 do horseType.animals[i] = {} end
+    local packData = { subTypes = { HORSE_IRISH_SPORT_HORSE = "standard" },
+        breedOf = { HORSE_IRISH_SPORT_HORSE = "IRISH_SPORT_HORSE", HORSE_QUARTER_HORSE = "QUARTER_HORSE" } }
+    check("breed pack: fits the pack's layout", EqBreedPack.layoutOk(horseType, packData))
+    check("breed pack: an older pack with 12 models is refused", not EqBreedPack.layoutOk({ animals = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 } }, packData))
+    check("breed pack: no pack tables, refused", not EqBreedPack.layoutOk(horseType, nil))
+    EqBreedPack.joinPack(packData, { HORSE_EQ_HANOVERIAN = true, STALLION_EQ_HANOVERIAN = true, HORSE_EQ_STOCK_HORSE = true })
+    check("breed pack: a Hanoverian borrows the Sport Horse look",
+        packData.breedOf.STALLION_EQ_HANOVERIAN == "IRISH_SPORT_HORSE" and packData.subTypes.HORSE_EQ_HANOVERIAN == "standard")
+    check("breed pack: a Stock Horse is small and looks like a Quarter Horse",
+        packData.breedOf.HORSE_EQ_STOCK_HORSE == "QUARTER_HORSE" and EqBreeds.ownSizes.HORSE_EQ_STOCK_HORSE == "small")
+    check("breed pack: a subtype that didn't load stays out", packData.breedOf.HORSE_EQ_TRAKEHNER == nil)
+    for name in pairs(EqBreedPack.BREEDS) do
+        check("breed pack: " .. name .. " has gene means", EqBreeds.means(name) ~= nil)
+    end
+    local en = io.open("translations/translation_en.xml"):read("*a")
+    for _, key in ipairs(EqBreedPack.textKeys()) do
+        check("breed pack: English has " .. key, en:find('name="' .. key .. '"', 1, true) ~= nil)
+    end
+    local animalsXml = io.open("data/breeds/animals.xml"):read("*a")
+    local fillXml = io.open("data/breeds/fillTypes.xml"):read("*a")
+    for name in pairs(EqBreedPack.BREEDS) do
+        for _, prefix in ipairs(EqBreedPack.PREFIXES) do
+            check("breed pack: " .. prefix .. name .. " is a subtype with a fill type",
+                animalsXml:find('subType="' .. prefix .. name .. '"', 1, true) ~= nil and fillXml:find('name="' .. prefix .. name .. '"', 1, true) ~= nil)
+        end
+    end
+
+    check("breeds: the best Thoroughbreds outrace the best Shires by 12+", topRating("THOROUGHBRED", race) > topRating("SHIRE", race) + 12)
     check("breeds: two plain parents blend to nothing", EqBreeds.blend(nil, nil) == nil)
     check("breeds: regress toward a breed mean", math.abs(EqStats.regress(1.6, 1.5) - (1.5 + EqConstants.REGRESSION * 0.1)) < 1e-9)
     local sumSpeed = 0
