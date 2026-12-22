@@ -1355,5 +1355,14 @@
         <text name="eq_breed_desc_stock_horse" text="Australský všestranný kůň z buše - odolný, rychlý a ochotný, s dobrou výdrží."/>
         <text name="eq_fillType_horse_stock_horse" text="Australský stock horse (klisna)"/>
         <text name="eq_fillType_stallion_stock_horse" text="Australský stock horse (hřebec)"/>
+        <!-- Talent and Bloodline on the list cards -->
+        <text name="eq_talent_limited" text="Omezený"/>
+        <text name="eq_talent_ordinary" text="Obyčejný"/>
+        <text name="eq_talent_capable" text="Schopný"/>
+        <text name="eq_talent_gifted" text="Nadaný"/>
+        <text name="eq_talent_exceptional" text="Výjimečný"/>
+        <text name="eq_talent_generational" text="Talent generace"/>
+        <text name="eq_ui_talent" text="Talent: %s"/>
+        <text name="eq_ui_bloodline" text="Původ: %s"/>
     </texts>
 </l10n>

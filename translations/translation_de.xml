@@ -1357,5 +1357,14 @@
         <text name="eq_breed_desc_stock_horse" text="Australischer Allrounder aus dem Busch - robust, schnell und willig, mit guter Ausdauer."/>
         <text name="eq_fillType_horse_stock_horse" text="Australian Stock Horse Stute"/>
         <text name="eq_fillType_stallion_stock_horse" text="Australian Stock Horse Hengst"/>
+        <!-- Talent and Bloodline on the list cards -->
+        <text name="eq_talent_limited" text="Begrenzt"/>
+        <text name="eq_talent_ordinary" text="Gewöhnlich"/>
+        <text name="eq_talent_capable" text="Fähig"/>
+        <text name="eq_talent_gifted" text="Begabt"/>
+        <text name="eq_talent_exceptional" text="Außergewöhnlich"/>
+        <text name="eq_talent_generational" text="Jahrhunderttalent"/>
+        <text name="eq_ui_talent" text="Talent: %s"/>
+        <text name="eq_ui_bloodline" text="Abstammung: %s"/>
     </texts>
 </l10n>

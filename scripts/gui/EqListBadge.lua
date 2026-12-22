@@ -107,6 +107,74 @@ function EqListBadge.moveToTop(cell)
 end
 
 
+-- RLRM's insemination (AI) tab: its cards show the stallion's overall RLRM genetics as one big
+-- word. For a horse that word becomes a smaller "Bloodline: Very good", with "Talent: Gifted"
+-- under it (James, 2026-12-23). The talent is that of the record the stallion's foals inherit
+-- from (EqRegistry.getParentGenes: its record, or the one its identifier rolls to).
+EqListBadge.AI_TEXT_SCALE = 0.62
+EqListBadge.AI_LINE_PX = 17
+EqListBadge.aiRecords = {}
+
+
+--- The record whose genes an AI stallion passes on, cached by id (not stored in the registry).
+--- @param cluster table RLRM Animal
+--- @return table|nil record
+function EqListBadge.aiRecord(cluster)
+    local id = EqRegistry.getId(cluster)
+    if id == nil then return nil end
+    local record = EqRegistry.records[id] or (EqRegistry.dealer[id] ~= nil and EqRegistry.dealer[id].record) or EqListBadge.aiRecords[id]
+    if record == nil then
+        record = EqRegistry.rollRecord(id, 0, nil, false, EqBreeds.breedOf(cluster))
+        EqListBadge.aiRecords[id] = record
+    end
+    return record
+end
+
+
+--- Restyle an AI tab card after RLRM filled it.
+function EqListBadge.aiCard(frame, list, section, index, cell)
+    local price = cell.getAttribute ~= nil and cell:getAttribute("price") or nil
+    if price == nil or price.position == nil or price.textSize == nil or price.setTextSize == nil then return end
+    if price.eqBaseSize == nil then
+        price.eqBaseSize, price.eqBaseY = price.textSize, price.position[2]
+    end
+
+    local cluster = nil
+    if list == frame.animalList and frame.sectionOrder ~= nil and frame.itemsBySection ~= nil then
+        local items = frame.itemsBySection[frame.sectionOrder[section]]
+        local item = items ~= nil and items[index] or nil
+        cluster = item ~= nil and item.cluster or nil
+    end
+    local record = EqBreeds.isHorse(cluster) and EqListBadge.aiRecord(cluster) or nil
+
+    if record == nil then
+        -- another species on a reused card: as RLRM made it
+        price:setTextSize(price.eqBaseSize)
+        price:setPosition(price.position[1], price.eqBaseY)
+        if cell.eqTalent ~= nil then cell.eqTalent:setVisible(false) end
+        return
+    end
+
+    local line = EqListBadge.AI_LINE_PX * (g_pixelSizeScaledY or 0)
+    price:setTextSize(price.eqBaseSize * EqListBadge.AI_TEXT_SCALE)
+    price:setPosition(price.position[1], price.eqBaseY + line * 0.35)
+    price:setText(string.format(g_i18n:getText("eq_ui_bloodline"), price.text or ""))
+
+    local talent = cell.eqTalent
+    if talent == nil and price.clone ~= nil then
+        talent = price:clone(cell)
+        talent.name = "eqTalent"
+        cell.eqTalent = talent
+    end
+    if talent ~= nil then
+        talent:setTextSize(price.eqBaseSize * EqListBadge.AI_TEXT_SCALE)
+        talent:setPosition(price.position[1], price.eqBaseY + line * 0.35 - line)
+        talent:setText(EqTalent.text(record))
+        talent:setVisible(true)
+    end
+end
+
+
 --- @param guarded function main.lua's error guard
 function EqListBadge.install(guarded)
     local query = EqRLRM.get("RLAnimalQuery")
@@ -140,6 +208,18 @@ function EqListBadge.install(guarded)
                 end
                 return result
             end
+        end
+    end
+
+    local ai = EqRLRM.get("RLMenuAIFrame")
+    if ai ~= nil and type(ai.populateCellForItemInSection) == "function" then
+        local populate = ai.populateCellForItemInSection
+        ai.populateCellForItemInSection = function(self, list, section, index, cell, ...)
+            local result = populate(self, list, section, index, cell, ...)
+            if type(cell) == "table" then
+                guarded("AI card talent", function() EqListBadge.aiCard(self, list, section, index, cell) end)
+            end
+            return result
         end
     end
 end

@@ -1355,5 +1355,14 @@
         <text name="eq_breed_desc_stock_horse" text="Australijski wszechstronny koń z buszu - wytrzymały, szybki i chętny do pracy."/>
         <text name="eq_fillType_horse_stock_horse" text="Australijski koń pasterski (klacz)"/>
         <text name="eq_fillType_stallion_stock_horse" text="Australijski koń pasterski (ogier)"/>
+        <!-- Talent and Bloodline on the list cards -->
+        <text name="eq_talent_limited" text="Ograniczony"/>
+        <text name="eq_talent_ordinary" text="Zwyczajny"/>
+        <text name="eq_talent_capable" text="Zdolny"/>
+        <text name="eq_talent_gifted" text="Utalentowany"/>
+        <text name="eq_talent_exceptional" text="Wyjątkowy"/>
+        <text name="eq_talent_generational" text="Talent pokolenia"/>
+        <text name="eq_ui_talent" text="Talent: %s"/>
+        <text name="eq_ui_bloodline" text="Rodowód: %s"/>
     </texts>
 </l10n>

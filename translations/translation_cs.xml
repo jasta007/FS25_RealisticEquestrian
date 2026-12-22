@@ -1355,5 +1355,14 @@
         <text name="eq_breed_desc_stock_horse" text="来自澳大利亚丛林的全能马 - 强健、敏捷、肯干，耐力好。"/>
         <text name="eq_fillType_horse_stock_horse" text="澳大利亚牧马（母马）"/>
         <text name="eq_fillType_stallion_stock_horse" text="澳大利亚牧马（种马）"/>
+        <!-- Talent and Bloodline on the list cards -->
+        <text name="eq_talent_limited" text="有限"/>
+        <text name="eq_talent_ordinary" text="平庸"/>
+        <text name="eq_talent_capable" text="能干"/>
+        <text name="eq_talent_gifted" text="天赋"/>
+        <text name="eq_talent_exceptional" text="杰出"/>
+        <text name="eq_talent_generational" text="一代奇才"/>
+        <text name="eq_ui_talent" text="天赋: %s"/>
+        <text name="eq_ui_bloodline" text="血统: %s"/>
     </texts>
 </l10n>

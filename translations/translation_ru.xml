@@ -1355,5 +1355,14 @@
         <text name="eq_breed_desc_stock_horse" text="Австралийская универсальная лошадь из буша - выносливая, быстрая и старательная."/>
         <text name="eq_fillType_horse_stock_horse" text="Австралийская пастушья (кобыла)"/>
         <text name="eq_fillType_stallion_stock_horse" text="Австралийская пастушья (жеребец)"/>
+        <!-- Talent and Bloodline on the list cards -->
+        <text name="eq_talent_limited" text="Ограниченный"/>
+        <text name="eq_talent_ordinary" text="Обычный"/>
+        <text name="eq_talent_capable" text="Способный"/>
+        <text name="eq_talent_gifted" text="Одарённый"/>
+        <text name="eq_talent_exceptional" text="Исключительный"/>
+        <text name="eq_talent_generational" text="Талант поколения"/>
+        <text name="eq_ui_talent" text="Талант: %s"/>
+        <text name="eq_ui_bloodline" text="Родословная: %s"/>
     </texts>
 </l10n>
