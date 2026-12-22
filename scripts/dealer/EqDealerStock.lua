@@ -165,6 +165,13 @@ function EqDealerStock.shelves(animalSystem)
         if EqBreeds.isElite(subType.breed) then elite[subType.name] = true end
     end
     local shelves = EqDealerStock.rollShelves(names, key, nil, nil, broker, elite)
+    -- A kind no longer for sale (plain-colour horses with Horse Breeds) gets an empty shelf, so
+    -- the hourly trim takes the ones the dealer still had off its list.
+    local horseType = animalSystem:getTypeByIndex(AnimalType.HORSE)
+    for _, index in ipairs(horseType ~= nil and horseType.subTypes or {}) do
+        local subType = animalSystem:getSubTypeByIndex(index)
+        if subType ~= nil and subType.name ~= nil and shelves[subType.name] == nil then shelves[subType.name] = 0 end
+    end
     EqDealerStock.cache = { key = key, shelves = shelves, broker = broker }
 
     local parts, total = {}, 0
