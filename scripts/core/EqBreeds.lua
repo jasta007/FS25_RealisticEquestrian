@@ -50,6 +50,14 @@ EqBreeds.MEANS = {
     EQ_STOCK_HORSE    = { stamina = 1.3,  speed = 1.15, agility = 1.2,  temperament = 1.2,  budget = 1.1 },
 }
 
+-- Name premium on the dealer price for the fancier breeds; stats set the rest of the price.
+EqBreeds.BRAND = {
+    THOROUGHBRED = 1.1, ARABIAN = 1.1,
+    EQ_ZANGERSHEIDE = 1.2, EQ_DUTCH_WB = 1.2, EQ_BELGIAN_WB = 1.2, EQ_HOLSTEINER = 1.2, EQ_HANOVERIAN = 1.2,
+    EQ_OLDENBURGER = 1.2, EQ_SELLE_FRANCAIS = 1.2, EQ_WESTPHALIAN = 1.2, EQ_TRAKEHNER = 1.2,
+    EQ_DANISH_WB = 1.2, EQ_SWEDISH_WB = 1.2,
+}
+
 -- How a size class changes riding, on top of the stats (EqTraining.handling). James 2026-12-23:
 -- heavy horses ride heavier, slower and slower turning; shorter horses jump a little lower.
 EqBreeds.SIZE_HANDLING = {
@@ -91,30 +99,11 @@ function EqBreeds.blend(breedA, breedB)
 end
 
 
---- The talent score (EqDealer.talentScore) of a breed's typical horse, born on its means.
---- @param means table|nil
---- @return number score
-function EqBreeds.typicalTalent(means)
-    local genes = {}
-    for _, key in ipairs(EqConstants.STAT_KEYS) do
-        genes[key] = means ~= nil and means[key] or EqConstants.GENE_MEAN
-    end
-    local ceilings = EqStats.computeCeilings(genes, means ~= nil and means.budget or EqConstants.GENE_MEAN)
-    local values = {}
-    for _, key in ipairs(EqConstants.STAT_KEYS) do table.insert(values, ceilings[key]) end
-    table.sort(values, function(x, y) return x > y end)
-    return (values[1] + values[2]) / 2
-end
-
-
---- Where the dealer prices talent for this breed: a breed's price already pays for its usual
---- talent, so a typical warmblood sells near its breed price and only a better one costs more.
+--- A well-known breed's name is worth a little on top of what its stats fetch (James, 2026-12-23).
 --- @param breed string|nil
---- @return number pivot talent score worth the base price (EqConstants.VALUE_PIVOT for average)
-function EqBreeds.talentPivot(breed)
-    local means = EqBreeds.means(breed)
-    if means == nil then return EqConstants.VALUE_PIVOT end
-    return EqConstants.VALUE_PIVOT + EqBreeds.typicalTalent(means) - EqBreeds.typicalTalent(nil)
+--- @return number factor times the price
+function EqBreeds.brandFactor(breed)
+    return breed ~= nil and EqBreeds.BRAND[breed] or 1
 end
 
 

@@ -132,10 +132,9 @@ end
 
 
 --- @param score number from talentScore
---- @param pivot number|nil talent worth the base price (EqBreeds.talentPivot); default VALUE_PIVOT
 --- @return number factor times the base price
-function EqDealer.talentFactor(score, pivot)
-    local factor = 2 ^ ((score - (pivot or EqConstants.VALUE_PIVOT)) / EqConstants.VALUE_DOUBLING)
+function EqDealer.talentFactor(score)
+    local factor = 2 ^ ((score - EqConstants.VALUE_PIVOT) / EqConstants.VALUE_DOUBLING)
     return EqStats.clamp(factor, EqConstants.VALUE_MIN_FACTOR, EqConstants.VALUE_MAX_FACTOR)
 end
 
@@ -208,13 +207,11 @@ end
 --- @param trained table
 --- @param ageMonths number
 --- @param condition table|nil from EqDealer.condition; nil for a sound, entire horse
---- @param talentPivot number|nil talent worth the base price: a breed's price already pays for
----     its usual talent (EqBreeds.talentPivot); default VALUE_PIVOT
 --- @return number price
-function EqDealer.price(rlrmPrice, basePrice, shownCeilings, trained, ageMonths, condition, talentPivot)
+function EqDealer.price(rlrmPrice, basePrice, shownCeilings, trained, ageMonths, condition)
     condition = condition or { health = 1, soundness = 1, intact = true }
     local weight = EqDealer.potentialWeight(ageMonths)
-    local talent = EqDealer.talentFactor(EqDealer.talentScore(shownCeilings), talentPivot)
+    local talent = EqDealer.talentFactor(EqDealer.talentScore(shownCeilings))
     local performance = weight * talent + (1 - weight) * EqDealer.skillFactor(EqDealer.skillScore(trained))
     local stud = condition.intact and talent * condition.health or 0
     local factor = (1 - EqConstants.STUD_SHARE) * performance * condition.soundness + EqConstants.STUD_SHARE * stud

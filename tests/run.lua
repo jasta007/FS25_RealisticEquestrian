@@ -7366,12 +7366,9 @@ end)()
     end
     check("breeds: Thoroughbred lines keep their speed", sumSpeed > 1.35, string.format("%.2f", sumSpeed))
 
-    -- The dealer: a breed's price pays for its usual talent.
-    check("breeds: average pivot unchanged", EqBreeds.talentPivot(nil) == EqConstants.VALUE_PIVOT and EqBreeds.talentPivot("NOT_A_BREED") == EqConstants.VALUE_PIVOT)
-    local zang = EqBreeds.talentPivot("EQ_ZANGERSHEIDE")
-    check("breeds: warmblood pivot is higher", zang > EqConstants.VALUE_PIVOT + 10, string.format("%.1f", zang))
-    local typical = EqBreeds.typicalTalent(EqBreeds.means("EQ_ZANGERSHEIDE"))
-    check("breeds: a typical warmblood's talent is worth its base price", math.abs(EqDealer.talentFactor(typical, zang) - EqDealer.talentFactor(EqBreeds.typicalTalent(nil))) < 1e-9)
+    -- The dealer: stats set the price, a fancy breed's name adds a little.
+    check("breeds: no name premium for plain horses", EqBreeds.brandFactor(nil) == 1 and EqBreeds.brandFactor("SHIRE") == 1)
+    check("breeds: warmbloods carry a name premium", EqBreeds.brandFactor("EQ_HANOVERIAN") > EqBreeds.brandFactor("THOROUGHBRED"))
 
     -- Riding by size.
     local std, heavy, pony = EqTraining.handling(50, 50, 50), EqTraining.handling(50, 50, 50, "heavy"), EqTraining.handling(50, 50, 50, "pony")
