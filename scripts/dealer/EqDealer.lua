@@ -243,5 +243,6 @@ function EqDealer.price(rlrmPrice, basePrice, shownCeilings, trained, ageMonths,
     local stud = condition.intact and talent * condition.health or 0
     local factor = (1 - EqConstants.STUD_SHARE) * performance * condition.soundness + EqConstants.STUD_SHARE * stud
     local premium = basePrice * (factor - 1) * EqDealer.ageFactor(ageMonths or 0)
-    return math.max(rlrmPrice + premium, rlrmPrice * EqConstants.VALUE_FLOOR)
+    local floor = math.max(rlrmPrice * EqConstants.VALUE_FLOOR, math.min(rlrmPrice, basePrice * EqConstants.VALUE_BASE_FLOOR))
+    return math.max(rlrmPrice + premium, floor)
 end

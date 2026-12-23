@@ -186,8 +186,11 @@ EqConstants.STUD_SHARE = 0.25
 EqConstants.VALUE_INJURED_FACTOR = 0.6
 -- Past its peak a horse's premium shrinks, to this share by AGE_DECLINE.
 EqConstants.VALUE_OLD_FACTOR = 0.3
--- The total never falls below this share of RLRM's own price.
+-- The total never falls below this share of RLRM's own price, nor below RLRM's own price once
+-- that is under VALUE_BASE_FLOOR of the base price: a horse RLRM already prices as near worthless
+-- (poor genetics, thin) isn't cut further (a £153 stallion beside a £4,401 mare, 2026-12-23).
 EqConstants.VALUE_FLOOR = 0.3
+EqConstants.VALUE_BASE_FLOOR = 0.1
 
 -- COMPETITION LOAD
 

@@ -7071,6 +7071,51 @@ end)()
     g_i18n = savedI18n
 end)()
 
+-- Buy list card (James, 2026-12-23): smaller price, one small Bloodline and Talent line under it.
+;(function()
+    local savedI18n, savedIsHorse, savedGet, savedGetOrCreate = g_i18n, EqBreeds.isHorse, EqRLRM.get, EqRegistry.getOrCreate
+    local english = {}
+    for name, text in io.open("translations/translation_en.xml"):read("*a"):gmatch('<text name="([^"]+)" text="([^"]*)"') do english[name] = text end
+    english.rl_ui_genetics_veryBad = "Very bad"
+    g_i18n = { getText = function(_, key) return english[key] or key end }
+    local savedEnv = EqRLRM.env
+    EqRLRM.env = nil
+    local function element(text, y)
+        local e = { text = text, textSize = 0.02, position = { 0.1, y }, visible = true }
+        function e:setTextSize(v) self.textSize = v end
+        function e:setPosition(x, yy) self.position = { x, yy } end
+        function e:setText(t) self.text = t end
+        function e:setVisible(v) self.visible = v end
+        function e:clone(parent) local c = element(self.text, self.position[2]); c.textSize = self.textSize; return c end
+        return e
+    end
+    g_pixelSizeScaledY = 0.001
+    local horse, cow = { kind = "horse" }, { kind = "cow" }
+    EqBreeds.isHorse = function(c) return c == horse end
+    EqRLRM.get = function(name) if name == "RLAIStockService" then return { getQualityLabel = function() return "rl_ui_genetics_veryBad" end } end return savedGet(name) end
+    local dealerHorse = EqRegistry.rollRecord("XX 1 779", 60, nil, true, "IRISH_DRAUGHT")
+    EqRegistry.getOrCreate = function(c) return c == horse and dealerHorse or nil end
+    local frame = { animalList = "list", sectionOrder = { "HORSE" }, itemsBySection = { HORSE = { { cluster = horse }, { cluster = cow } } } }
+    local price = element("£ 4,401", -0.05)
+    local cell = { getAttribute = function(_, name) return name == "price" and price or nil end }
+    EqListBadge.buyCard(frame, "list", 1, 1, cell)
+    check("buy card: the price stays, a little smaller", price.text == "£ 4,401" and price.textSize < 0.02 and price.textSize >= 0.015)
+    local line = cell.eqTalent
+    check("buy card: bloodline and talent on one small line under the price", line ~= nil and line.visible
+        and line.text:find("^Bloodline: Very bad  ·  Talent: ") ~= nil and line.text:sub(-1) == "?"
+        and line.position[2] < price.position[2] and line.textSize < price.textSize, line and line.text)
+    EqListBadge.buyCard(frame, "list", 1, 2, cell)
+    check("buy card: other species as RLRM made it", price.textSize == 0.02 and price.position[2] == -0.05 and not line.visible)
+    g_i18n, EqBreeds.isHorse, EqRLRM.get, EqRegistry.getOrCreate, EqRLRM.env = savedI18n, savedIsHorse, savedGet, savedGetOrCreate, savedEnv
+
+    -- A horse RLRM already prices near its minimum isn't cut to a third of that.
+    local ceilings = { dressage = 50, showJumping = 50, crossCountry = 50, raceShort = 50, raceLong = 50, stamina = 50, speed = 50, agility = 50, temperament = 50 }
+    local trained = { stamina = 10, speed = 10, agility = 10, temperament = 10 }
+    local cheap = EqDealer.price(510, 6200, ceilings, trained, 60)
+    check("price: a near-worthless horse keeps RLRM's own price", math.abs(cheap - 510) < 1, tostring(cheap))
+    check("price: a normal poor horse can still be discounted", EqDealer.price(4000, 6200, ceilings, trained, 60) < 4000)
+end)()
+
 -- Foals in the pen (EqFoalVisuals): foal config shape and the 0-6 month foal stage.
 ;(function()
     EqLog = EqLog or { info = function() end, debug = function() end, warning = function() end }
