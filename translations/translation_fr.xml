@@ -1357,14 +1357,5 @@
         <text name="eq_breed_desc_stock_horse" text="Cheval polyvalent australien du bush - robuste, rapide et volontaire, bonne endurance."/>
         <text name="eq_fillType_horse_stock_horse" text="Jument Australian Stock Horse"/>
         <text name="eq_fillType_stallion_stock_horse" text="Étalon Australian Stock Horse"/>
-        <!-- Talent and Bloodline on the list cards -->
-        <text name="eq_talent_limited" text="Limité"/>
-        <text name="eq_talent_ordinary" text="Ordinaire"/>
-        <text name="eq_talent_capable" text="Capable"/>
-        <text name="eq_talent_gifted" text="Doué"/>
-        <text name="eq_talent_exceptional" text="Exceptionnel"/>
-        <text name="eq_talent_generational" text="Générationnel"/>
-        <text name="eq_ui_talent" text="Talent : %s"/>
-        <text name="eq_ui_bloodline" text="Lignée : %s"/>
     </texts>
 </l10n>

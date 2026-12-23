@@ -1355,14 +1355,5 @@
         <text name="eq_breed_desc_stock_horse" text="Tuttofare australiano del bush - robusto, veloce e volenteroso, con buona resistenza."/>
         <text name="eq_fillType_horse_stock_horse" text="Fattrice Australian Stock Horse"/>
         <text name="eq_fillType_stallion_stock_horse" text="Stallone Australian Stock Horse"/>
-        <!-- Talent and Bloodline on the list cards -->
-        <text name="eq_talent_limited" text="Limitato"/>
-        <text name="eq_talent_ordinary" text="Ordinario"/>
-        <text name="eq_talent_capable" text="Capace"/>
-        <text name="eq_talent_gifted" text="Dotato"/>
-        <text name="eq_talent_exceptional" text="Eccezionale"/>
-        <text name="eq_talent_generational" text="Generazionale"/>
-        <text name="eq_ui_talent" text="Talento: %s"/>
-        <text name="eq_ui_bloodline" text="Linea di sangue: %s"/>
     </texts>
 </l10n>

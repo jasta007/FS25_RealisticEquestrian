@@ -1355,14 +1355,5 @@
         <text name="eq_breed_desc_stock_horse" text="Australian all-rounder from the bush - hardy, quick and willing, with good stamina."/>
         <text name="eq_fillType_horse_stock_horse" text="Australian Stock Horse Mare"/>
         <text name="eq_fillType_stallion_stock_horse" text="Australian Stock Horse Stallion"/>
-        <!-- Talent and Bloodline on the list cards -->
-        <text name="eq_talent_limited" text="Limited"/>
-        <text name="eq_talent_ordinary" text="Ordinary"/>
-        <text name="eq_talent_capable" text="Capable"/>
-        <text name="eq_talent_gifted" text="Gifted"/>
-        <text name="eq_talent_exceptional" text="Exceptional"/>
-        <text name="eq_talent_generational" text="Generational"/>
-        <text name="eq_ui_talent" text="Talent: %s"/>
-        <text name="eq_ui_bloodline" text="Bloodline: %s"/>
     </texts>
 </l10n>

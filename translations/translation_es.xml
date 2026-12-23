@@ -1357,14 +1357,5 @@
         <text name="eq_breed_desc_stock_horse" text="Polivalente australiano del bush - resistente, rápido y dispuesto, con buena resistencia."/>
         <text name="eq_fillType_horse_stock_horse" text="Yegua Australian Stock Horse"/>
         <text name="eq_fillType_stallion_stock_horse" text="Semental Australian Stock Horse"/>
-        <!-- Talent and Bloodline on the list cards -->
-        <text name="eq_talent_limited" text="Limitado"/>
-        <text name="eq_talent_ordinary" text="Corriente"/>
-        <text name="eq_talent_capable" text="Capaz"/>
-        <text name="eq_talent_gifted" text="Dotado"/>
-        <text name="eq_talent_exceptional" text="Excepcional"/>
-        <text name="eq_talent_generational" text="Generacional"/>
-        <text name="eq_ui_talent" text="Talento: %s"/>
-        <text name="eq_ui_bloodline" text="Linaje: %s"/>
     </texts>
 </l10n>

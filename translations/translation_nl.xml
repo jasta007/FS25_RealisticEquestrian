@@ -1355,14 +1355,5 @@
         <text name="eq_breed_desc_stock_horse" text="Australische alleskunner uit de bush - taai, snel en gewillig, met goede conditie."/>
         <text name="eq_fillType_horse_stock_horse" text="Australian Stock Horse (merrie)"/>
         <text name="eq_fillType_stallion_stock_horse" text="Australian Stock Horse (hengst)"/>
-        <!-- Talent and Bloodline on the list cards -->
-        <text name="eq_talent_limited" text="Beperkt"/>
-        <text name="eq_talent_ordinary" text="Gewoon"/>
-        <text name="eq_talent_capable" text="Bekwaam"/>
-        <text name="eq_talent_gifted" text="Begaafd"/>
-        <text name="eq_talent_exceptional" text="Uitzonderlijk"/>
-        <text name="eq_talent_generational" text="Generatietalent"/>
-        <text name="eq_ui_talent" text="Talent: %s"/>
-        <text name="eq_ui_bloodline" text="Afstamming: %s"/>
     </texts>
 </l10n>

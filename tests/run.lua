@@ -64,7 +64,6 @@ dofile("scripts/core/EqRole.lua")
 dofile("scripts/core/EqStatLog.lua")
 dofile("scripts/training/EqFeed.lua")
 dofile("scripts/dealer/EqDealer.lua")
-dofile("scripts/core/EqTalent.lua")
 dofile("scripts/dealer/EqDealerStock.lua")
 dofile("scripts/core/EqRegistry.lua")
 dofile("scripts/core/EqFreshStart.lua")
@@ -7011,109 +7010,6 @@ end)()
     check("listbadge: no Zzz for a rested horse", #EqListBadge.addStatusIcons({}, { eqTired = false }) == 0)
     local atlas = io.open("gui/eqMenuIcons.xml"):read("*a")
     check("listbadge: atlas has the zzz slice", atlas:find('id="zzz"', 1, true) ~= nil)
-end)()
-
--- Talent on the cards (James, 2026-12-23): potential by its best event type, "?" while estimated.
-;(function()
-    local savedI18n = g_i18n
-    local english = {}
-    for name, text in io.open("translations/translation_en.xml"):read("*a"):gmatch('<text name="([^"]+)" text="([^"]*)"') do english[name] = text end
-    g_i18n = { getText = function(_, key) return english[key] or key end }
-    check("talent: bands from Limited to Generational", EqTalent.keyFor(60) == "eq_talent_limited" and EqTalent.keyFor(70) == "eq_talent_ordinary"
-        and EqTalent.keyFor(75) == "eq_talent_capable" and EqTalent.keyFor(80) == "eq_talent_gifted"
-        and EqTalent.keyFor(85) == "eq_talent_exceptional" and EqTalent.keyFor(95) == "eq_talent_generational")
-    local function median(breed)
-        local rng, scores = EqRandom.new(31), {}
-        for i = 1, 1001 do
-            local genes, budgetGene = EqStats.rollGenes(rng, EqBreeds.means(breed))
-            scores[i] = EqDealer.talentScore(EqStats.computeCeilings(genes, budgetGene))
-        end
-        table.sort(scores)
-        return EqTalent.keyFor(scores[501])
-    end
-    check("talent: a typical plain horse is Capable, a Thoroughbred Gifted, a Hanoverian Exceptional",
-        median(nil) == "eq_talent_capable" and median("THOROUGHBRED") == "eq_talent_gifted" and median("EQ_HANOVERIAN") == "eq_talent_exceptional",
-        string.format("%s %s %s", median(nil), median("THOROUGHBRED"), median("EQ_HANOVERIAN")))
-    local dealerHorse = EqRegistry.rollRecord("XX 1 777", 48, nil, true, "THOROUGHBRED")
-    local _, estimated = EqTalent.of(dealerHorse)
-    dealerHorse.revealed = true
-    local _, revealedNow = EqTalent.of(dealerHorse)
-    check("talent: a dealer's estimate shows as one until revealed", estimated and not revealedNow)
-    check("talent: the card text", EqTalent.text(dealerHorse):find("Talent: ", 1, true) == 1 and EqTalent.text(dealerHorse):sub(-1) ~= "?")
-
-    -- RLRM's AI tab card: the big rating becomes a small Bloodline line with Talent under it.
-    local function element(text, y)
-        local e = { text = text, textSize = 0.02, position = { 0.1, y }, visible = true }
-        function e:setTextSize(v) self.textSize = v end
-        function e:setPosition(x, yy) self.position = { x, yy } end
-        function e:setText(t) self.text = t end
-        function e:setVisible(v) self.visible = v end
-        function e:clone(parent) local c = element(self.text, self.position[2]); c.textSize = self.textSize; parent.added = c; return c end
-        return e
-    end
-    local savedIsHorse, savedRecord = EqBreeds.isHorse, EqListBadge.aiRecord
-    g_pixelSizeScaledY = 0.001
-    local horseCluster, cowCluster = { kind = "horse" }, { kind = "cow" }
-    EqBreeds.isHorse = function(c) return c == horseCluster end
-    EqListBadge.aiRecord = function() return EqRegistry.rollRecord("XX 1 778", 0, nil, false, "EQ_HANOVERIAN") end
-    local frame = { animalList = "list", sectionOrder = { "HORSE" }, itemsBySection = { HORSE = { { cluster = horseCluster }, { cluster = cowCluster } } } }
-    local price = element("Very good", -0.05)
-    local cell = { getAttribute = function(_, name) return name == "price" and price or nil end }
-    EqListBadge.aiCard(frame, "list", 1, 1, cell)
-    check("ai card: bloodline line, smaller", price.text == "Bloodline: Very good" and price.textSize < 0.02)
-    check("ai card: talent line under it", cell.eqTalent ~= nil and cell.eqTalent.visible and cell.eqTalent.text:find("Talent: ", 1, true) == 1
-        and cell.eqTalent.position[2] < price.position[2])
-    price.text = "Good"
-    EqListBadge.aiCard(frame, "list", 1, 2, cell)
-    check("ai card: another species on the same card is as RLRM made it", price.text == "Good" and price.textSize == 0.02
-        and price.position[2] == -0.05 and not cell.eqTalent.visible)
-    EqBreeds.isHorse, EqListBadge.aiRecord = savedIsHorse, savedRecord
-    g_i18n = savedI18n
-end)()
-
--- Buy list card (James, 2026-12-23): smaller price, one small Bloodline and Talent line under it.
-;(function()
-    local savedI18n, savedIsHorse, savedGet, savedGetOrCreate = g_i18n, EqBreeds.isHorse, EqRLRM.get, EqRegistry.getOrCreate
-    local english = {}
-    for name, text in io.open("translations/translation_en.xml"):read("*a"):gmatch('<text name="([^"]+)" text="([^"]*)"') do english[name] = text end
-    english.rl_ui_genetics_veryBad = "Very bad"
-    g_i18n = { getText = function(_, key) return english[key] or key end }
-    local savedEnv = EqRLRM.env
-    EqRLRM.env = nil
-    local function element(text, y)
-        local e = { text = text, textSize = 0.02, position = { 0.1, y }, visible = true }
-        function e:setTextSize(v) self.textSize = v end
-        function e:setPosition(x, yy) self.position = { x, yy } end
-        function e:setText(t) self.text = t end
-        function e:setVisible(v) self.visible = v end
-        function e:clone(parent) local c = element(self.text, self.position[2]); c.textSize = self.textSize; return c end
-        return e
-    end
-    g_pixelSizeScaledY = 0.001
-    local horse, cow = { kind = "horse" }, { kind = "cow" }
-    EqBreeds.isHorse = function(c) return c == horse end
-    EqRLRM.get = function(name) if name == "RLAIStockService" then return { getQualityLabel = function() return "rl_ui_genetics_veryBad" end } end return savedGet(name) end
-    local dealerHorse = EqRegistry.rollRecord("XX 1 779", 60, nil, true, "IRISH_DRAUGHT")
-    EqRegistry.getOrCreate = function(c) return c == horse and dealerHorse or nil end
-    local frame = { animalList = "list", sectionOrder = { "HORSE" }, itemsBySection = { HORSE = { { cluster = horse }, { cluster = cow } } } }
-    local price = element("£ 4,401", -0.05)
-    local cell = { getAttribute = function(_, name) return name == "price" and price or nil end }
-    EqListBadge.buyCard(frame, "list", 1, 1, cell)
-    check("buy card: the price stays, a little smaller", price.text == "£ 4,401" and price.textSize < 0.02 and price.textSize >= 0.015)
-    local line = cell.eqTalent
-    check("buy card: bloodline and talent on one small line under the price", line ~= nil and line.visible
-        and line.text:find("^Bloodline: Very bad  ·  Talent: ") ~= nil and line.text:sub(-1) == "?"
-        and line.position[2] < price.position[2] and line.textSize < price.textSize, line and line.text)
-    EqListBadge.buyCard(frame, "list", 1, 2, cell)
-    check("buy card: other species as RLRM made it", price.textSize == 0.02 and price.position[2] == -0.05 and not line.visible)
-    g_i18n, EqBreeds.isHorse, EqRLRM.get, EqRegistry.getOrCreate, EqRLRM.env = savedI18n, savedIsHorse, savedGet, savedGetOrCreate, savedEnv
-
-    -- A horse RLRM already prices near its minimum isn't cut to a third of that.
-    local ceilings = { dressage = 50, showJumping = 50, crossCountry = 50, raceShort = 50, raceLong = 50, stamina = 50, speed = 50, agility = 50, temperament = 50 }
-    local trained = { stamina = 10, speed = 10, agility = 10, temperament = 10 }
-    local cheap = EqDealer.price(510, 6200, ceilings, trained, 60)
-    check("price: a near-worthless horse keeps RLRM's own price", math.abs(cheap - 510) < 1, tostring(cheap))
-    check("price: a normal poor horse can still be discounted", EqDealer.price(4000, 6200, ceilings, trained, 60) < 4000)
 end)()
 
 -- Foals in the pen (EqFoalVisuals): foal config shape and the 0-6 month foal stage.
