@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116">
     <author>Jasta007</author>
-    <version>1.2.0.0</version>
+    <version>1.3.0.0</version>
     <title>
         <en>Realistic Equestrian</en>
     </title>
@@ -15,17 +15,14 @@ Works on its own or with Realistic Livestock - Ritter version (FS25_RealisticLiv
 
 Strongly recommended: Riding Hall 2k26 (FS25_RidingHall), for show jumps you can buy and place. Clearing them trains more agility than jumping fences.
 
-Changelog 1.2.0.0:
-- New: Realistic Livestock is now optional. Without it, horses get their own Equestrian menu (Right Shift + O, or the Equestrian button on a horse stable's Animals page) with Horses, Events, Staff, Messages and Settings tabs
-- New: dressage test levels. Pick your own, a random or a standardized test (Ctrl + N) at seven levels from Novice to Grand Prix (Ctrl + M)
-- New: Ctrl + A/D rides a pirouette at a walk or trot and a volte at a canter; Ctrl + Shift + A/D rides a canter pirouette
-- Horse ages read in years and months
-- Sponsors ask you to own 1 to 3 of their machines, fewer for expensive brands
-- The Lizard plinth can be built from stones, wood chips or straw
-- Show jumps and cross country pieces count as fences in both course types
-- The dealer stocks 0 to 3 horses of each colour and gender, at least 12 in all
-- Fixed: a pause or menu in the saddle no longer ends a dressage test, and no false crash after a rein back
-- Start arch logos fit between the white corner strips
+Changelog 1.3.0.0:
+- New: support for Horse Breeds (FS25_HorseBreedsRLRM by Con_Gan). Every breed has its own strengths: heavy horses are tireless, calm tanks but slower, and ponies jump a little lower. Donkeys stay out of riding, training and events
+- New: with Horse Breeds installed, twelve breeds of our own: eleven elite warmbloods (rare at the dealer without a horse broker, and expensive) and the Australian Stock Horse
+- Our foal model shows for Horse Breeds horses until the riding age; plain-colour horses are no longer sold with the pack (ones you own stay)
+- Dealer prices follow a horse's best event type, and no horse is sold for next to nothing
+- Hosted events: rivals are rated against your horse, so a better horse can beat your round
+- Events tab chance words are spread wider (more Contenders), with a bit more luck on the day
+- Horses already in a save keep their stats
 
 Made by Jasta007.]]>
         </en>
@@ -38,17 +35,14 @@ Läuft eigenständig oder mit Realistic Livestock in der Ritter-Version (FS25_Re
 
 Dringend empfohlen: Riding Hall 2k26 (FS25_RidingHall) für Springhindernisse, die Sie kaufen und aufstellen können. Über sie zu springen trainiert die Wendigkeit stärker als Sprünge über Zäune.
 
-Changelog 1.2.0.0:
-- Neu: Realistic Livestock ist jetzt optional. Ohne es haben Pferde ihr eigenes Reitsport-Menü (Rechts-Shift + O oder die Schaltfläche Reitsport auf der Tiere-Seite eines Pferdestalls) mit den Reitern Pferde, Turniere, Personal, Nachrichten und Einstellungen
-- Neu: Dressurprüfungs-Stufen. Wähle eine eigene, eine zufällige oder eine Standardprüfung (Strg + N) in sieben Stufen von Novice bis Grand Prix (Strg + M)
-- Neu: Strg + A/D reitet im Schritt oder Trab eine Pirouette und im Galopp eine Volte; Strg + Umschalt + A/D reitet eine Galopppirouette
-- Das Alter der Pferde wird in Jahren und Monaten angezeigt
-- Sponsoren verlangen 1 bis 3 ihrer Maschinen, bei teuren Marken weniger
-- Der Lizard-Sockel lässt sich aus Steinen, Hackschnitzeln oder Stroh bauen
-- Springhindernisse und Geländehindernisse zählen in beiden Parcoursarten als Hindernis
-- Der Händler hat 0 bis 3 Pferde je Farbe und Geschlecht, mindestens 12 insgesamt
-- Behoben: Pause oder Menü im Sattel beendet keine Dressurprüfung mehr, kein falscher Sturz nach dem Rückwärtsrichten
-- Die Logos am Startbogen passen zwischen die weißen Eckstreifen
+Changelog 1.3.0.0:
+- Neu: Unterstützung für Horse Breeds (FS25_HorseBreedsRLRM von Con_Gan). Jede Rasse hat eigene Stärken: Kaltblüter sind unermüdliche, ruhige Kraftpakete, aber langsamer, und Ponys springen etwas niedriger. Esel bleiben vom Reiten, Training und Turnieren ausgeschlossen
+- Neu: mit Horse Breeds zwölf eigene Rassen: elf Elite-Warmblüter (beim Händler ohne Pferdemakler selten und teuer) und das Australian Stock Horse
+- Unser Fohlenmodell erscheint bei Horse-Breeds-Pferden bis zum Reitalter; einfarbige Pferde werden mit dem Paket nicht mehr verkauft (eigene bleiben)
+- Händlerpreise richten sich nach der besten Turnierart eines Pferdes, und kein Pferd wird mehr fast verschenkt
+- Eigene Turniere: Konkurrenten werden mit deinem Pferd verglichen, ein besseres Pferd kann deine Runde schlagen
+- Die Erfolgsaussichten im Turniere-Reiter sind breiter verteilt (mehr Anwärter), mit etwas mehr Tagesglück
+- Pferde in bestehenden Spielständen behalten ihre Werte
 
 Von Jasta007.]]>
         </de>
@@ -61,17 +55,14 @@ Fonctionne seul ou avec Realistic Livestock, version Ritter (FS25_RealisticLives
 
 Vivement recommandé : Riding Hall 2k26 (FS25_RidingHall), pour des obstacles de saut à acheter et à placer. Les franchir entraîne davantage l'agilité que sauter des clôtures.
 
-Changelog 1.2.0.0 :
-- Nouveau : Realistic Livestock devient facultatif. Sans lui, les chevaux ont leur propre menu Équitation (Maj droite + O, ou le bouton Équitation sur la page Animaux d'une écurie) avec les onglets Chevaux, Concours, Personnel, Messages et Paramètres
-- Nouveau : niveaux de reprise de dressage. Choisissez votre propre reprise, une reprise aléatoire ou une reprise standard (Ctrl + N) sur sept niveaux, de Novice à Grand Prix (Ctrl + M)
-- Nouveau : Ctrl + A/D exécute une pirouette au pas ou au trot et une volte au galop ; Ctrl + Maj + A/D une pirouette au galop
-- L'âge des chevaux s'affiche en années et en mois
-- Les sponsors demandent de posséder 1 à 3 de leurs machines, moins pour les marques chères
-- Le socle Lizard peut être construit en pierres, copeaux de bois ou paille
-- Les obstacles de saut et de cross comptent comme obstacles dans les deux types de parcours
-- Le marchand propose 0 à 3 chevaux par robe et par sexe, au moins 12 au total
-- Corrigé : une pause ou un menu en selle ne met plus fin à une reprise de dressage, plus de fausse chute après un reculer
-- Les logos de l'arche de départ tiennent entre les bandes blanches des coins
+Changelog 1.3.0.0 :
+- Nouveau : prise en charge de Horse Breeds (FS25_HorseBreedsRLRM par Con_Gan). Chaque race a ses points forts : les chevaux de trait sont des chars infatigables et calmes mais plus lents, et les poneys sautent un peu moins haut. Les ânes restent exclus de la monte, de l'entraînement et des compétitions
+- Nouveau : avec Horse Breeds, douze races à nous : onze demi-sang d'élite (rares chez le marchand sans courtier en chevaux, et chers) et l'Australian Stock Horse
+- Notre modèle de poulain s'affiche pour les chevaux Horse Breeds jusqu'à l'âge de monte ; les chevaux de couleur unie ne sont plus vendus avec le pack (ceux que vous possédez restent)
+- Les prix du marchand suivent la meilleure discipline du cheval, et aucun cheval n'est plus bradé
+- Événements organisés : les concurrents sont comparés à votre cheval, un meilleur cheval peut battre votre parcours
+- Les mots de chances de l'onglet Compétitions sont plus étalés (plus de Prétendants), avec un peu plus de chance le jour J
+- Les chevaux d'une partie existante gardent leurs compétences
 
 Par Jasta007.]]>
         </fr>
@@ -84,17 +75,14 @@ Funciona solo o con Realistic Livestock, versión de Ritter (FS25_RealisticLives
 
 Muy recomendado: Riding Hall 2k26 (FS25_RidingHall), para obstáculos de salto que puedes comprar y colocar. Saltarlos entrena más la agilidad que saltar vallas.
 
-Changelog 1.2.0.0:
-- Nuevo: Realistic Livestock ya es opcional. Sin él, los caballos tienen su propio menú de Equitación (Mayús derecha + O, o el botón Equitación en la página Animales de un establo) con las pestañas Caballos, Pruebas, Personal, Mensajes y Ajustes
-- Nuevo: niveles de prueba de doma. Elige tu propia prueba, una aleatoria o una estándar (Ctrl + N) en siete niveles, de Novice a Grand Prix (Ctrl + M)
-- Nuevo: Ctrl + A/D hace una pirueta al paso o al trote y una volta al galope; Ctrl + Mayús + A/D una pirueta al galope
-- La edad de los caballos se muestra en años y meses
-- Los patrocinadores piden tener de 1 a 3 de sus máquinas, menos en marcas caras
-- El pedestal Lizard se puede construir con piedras, astillas de madera o paja
-- Los obstáculos de salto y de cross cuentan como obstáculos en ambos tipos de recorrido
-- El tratante tiene de 0 a 3 caballos por capa y sexo, al menos 12 en total
-- Corregido: una pausa o un menú en la silla ya no termina una prueba de doma, ni hay caída falsa tras un paso atrás
-- Los logotipos del arco de salida caben entre las franjas blancas de las esquinas
+Changelog 1.3.0.0:
+- Nuevo: compatibilidad con Horse Breeds (FS25_HorseBreedsRLRM de Con_Gan). Cada raza tiene sus puntos fuertes: los caballos de tiro son tanques incansables y tranquilos pero más lentos, y los ponis saltan un poco menos. Los burros quedan fuera de la monta, el entrenamiento y las pruebas
+- Nuevo: con Horse Breeds, doce razas propias: once caballos de sangre caliente de élite (raros en el tratante sin un corredor de caballos, y caros) y el Australian Stock Horse
+- Nuestro modelo de potro aparece en los caballos de Horse Breeds hasta la edad de monta; los caballos de color liso ya no se venden con el paquete (los tuyos se quedan)
+- Los precios del tratante siguen la mejor disciplina del caballo, y ningún caballo se vende casi regalado
+- Pruebas organizadas: los rivales se comparan con tu caballo, y uno mejor puede superar tu recorrido
+- Las palabras de probabilidad de la pestaña Pruebas están más repartidas (más Aspirantes), con algo más de suerte el día de la prueba
+- Los caballos de una partida existente conservan sus habilidades
 
 Por Jasta007.]]>
         </es>

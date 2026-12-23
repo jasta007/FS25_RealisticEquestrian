@@ -19,7 +19,7 @@ local Log = EqLog
 --- @param cluster table RLRM Animal
 --- @return string|nil role nil for anything but a horse
 function EqRoleMenu.roleOf(cluster)
-    if cluster.isHorse == nil or not cluster:isHorse() then return nil end
+    if not EqBreeds.isHorse(cluster) then return nil end
     return EqRole.shown(EqRegistry.getOrCreate(cluster))
 end
 
@@ -34,7 +34,7 @@ end
 --- @return table|nil animal the selected horse
 local function selectedHorse(frame)
     local animal = frame.getSelectedAnimal ~= nil and frame:getSelectedAnimal() or nil
-    if animal == nil or animal.isHorse == nil or not animal:isHorse() then return nil end
+    if not EqBreeds.isHorse(animal) then return nil end
     return animal
 end
 

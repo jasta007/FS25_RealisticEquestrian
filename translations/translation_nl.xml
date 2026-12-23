@@ -1306,5 +1306,54 @@
         <text name="eq_dt_choiceEvent" text="Wedstrijdproef: willekeurig, %s"/>
         <text name="eq_fig_canterSide" text="Galop %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Galop %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Belgisch stamboek, beroemd om springpaarden - elite vermogen en kracht, flinke prijs, moet vaak gereden worden."/>
+        <text name="eq_fillType_horse_zangersheide" text="Zangersheide (merrie)"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Zangersheide (hengst)"/>
+        <text name="eq_breed_dutch_wb" text="KWPN"/>
+        <text name="eq_breed_desc_dutch_wb" text="Nederlands warmbloed, wereldtop in dressuur en springen - elite, duur, moet vaak gereden worden."/>
+        <text name="eq_fillType_horse_dutch_wb" text="KWPN (merrie)"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="KWPN (hengst)"/>
+        <text name="eq_breed_belgian_wb" text="Belgisch Warmbloed"/>
+        <text name="eq_breed_desc_belgian_wb" text="Belgisch warmbloed gefokt voor springen - elite, moedig en voorzichtig, flinke prijs."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Belgisch Warmbloed (merrie)"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Belgisch Warmbloed (hengst)"/>
+        <text name="eq_breed_holsteiner" text="Holsteiner"/>
+        <text name="eq_breed_desc_holsteiner" text="Duits warmbloed uit Holstein, bekend om grote springkracht - elite en duur."/>
+        <text name="eq_fillType_horse_holsteiner" text="Holsteiner (merrie)"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Holsteiner (hengst)"/>
+        <text name="eq_breed_hanoverian" text="Hannoveraan"/>
+        <text name="eq_breed_desc_hanoverian" text="Duits warmbloed aan de top van dressuur en springen - elite, rustig, flinke prijs."/>
+        <text name="eq_fillType_horse_hanoverian" text="Hannoveraan (merrie)"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Hannoveraan (hengst)"/>
+        <text name="eq_breed_oldenburger" text="Oldenburger"/>
+        <text name="eq_breed_desc_oldenburger" text="Duits warmbloed met elegante gangen, sterk in dressuur - elite, rustig en duur."/>
+        <text name="eq_fillType_horse_oldenburger" text="Oldenburger (merrie)"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Oldenburger (hengst)"/>
+        <text name="eq_breed_selle_francais" text="Selle Français"/>
+        <text name="eq_breed_desc_selle_francais" text="Frans sportpaard gefokt voor springen en eventing - elite, snel en moedig, flinke prijs."/>
+        <text name="eq_fillType_horse_selle_francais" text="Selle Français (merrie)"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Selle Français (hengst)"/>
+        <text name="eq_breed_westphalian" text="Westfaler"/>
+        <text name="eq_breed_desc_westphalian" text="Duits warmbloed, veelzijdig in dressuur en springen - elite, stabiel en duur."/>
+        <text name="eq_fillType_horse_westphalian" text="Westfaler (merrie)"/>
+        <text name="eq_fillType_stallion_westphalian" text="Westfaler (hengst)"/>
+        <text name="eq_breed_trakehner" text="Trakehner"/>
+        <text name="eq_breed_desc_trakehner" text="Oost-Pruisisch warmbloed met veel volbloed - elite conditie voor eventing, duur."/>
+        <text name="eq_fillType_horse_trakehner" text="Trakehner (merrie)"/>
+        <text name="eq_fillType_stallion_trakehner" text="Trakehner (hengst)"/>
+        <text name="eq_breed_danish_wb" text="Deens Warmbloed"/>
+        <text name="eq_breed_desc_danish_wb" text="Deens warmbloed gefokt voor dressuur - elite, heel rustig, flinke prijs."/>
+        <text name="eq_fillType_horse_danish_wb" text="Deens Warmbloed (merrie)"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Deens Warmbloed (hengst)"/>
+        <text name="eq_breed_swedish_wb" text="Zweeds Warmbloed"/>
+        <text name="eq_breed_desc_swedish_wb" text="Zweeds warmbloed, een veelzijdig sportpaard - elite, verstandig en duur."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Zweeds Warmbloed (merrie)"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Zweeds Warmbloed (hengst)"/>
+        <text name="eq_breed_stock_horse" text="Australian Stock Horse"/>
+        <text name="eq_breed_desc_stock_horse" text="Australische alleskunner uit de bush - taai, snel en gewillig, met goede conditie."/>
+        <text name="eq_fillType_horse_stock_horse" text="Australian Stock Horse (merrie)"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Australian Stock Horse (hengst)"/>
     </texts>
 </l10n>

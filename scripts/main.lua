@@ -22,6 +22,8 @@ source(modDirectory .. "scripts/core/EqBase.lua")
 source(modDirectory .. "scripts/core/EqMessages.lua")
 source(modDirectory .. "scripts/core/EqConstants.lua")
 source(modDirectory .. "scripts/core/EqAge.lua")
+source(modDirectory .. "scripts/core/EqBreeds.lua")
+source(modDirectory .. "scripts/core/EqBreedPack.lua")
 source(modDirectory .. "scripts/core/EqSettings.lua")
 source(modDirectory .. "scripts/core/EqRandom.lua")
 source(modDirectory .. "scripts/core/EqStats.lua")
@@ -200,6 +202,11 @@ function EqMain.activate()
     -- here, after every mod is sourced, as RLRM replaces AnimalSystem.loadMapData outright.
     -- Needs nothing from RLRM, so it goes in with or without it.
     guarded("foal visuals hook", function() EqFoalVisuals.install(guarded, modDirectory) end)
+
+    -- Our own breeds, only on the Horse Breeds pack: hooks RLRM's breed pack loader.
+    if EqMain.isActive and not EqMain.withoutRLRM then
+        guarded("breed pack hook", function() EqBreedPack.install(guarded, modDirectory) end)
+    end
 
     if EqMain.isActive and EqRLRM.features.infoDisplay then
         guarded("info display hooks", function() EqInfoDisplay.install(guarded) end)

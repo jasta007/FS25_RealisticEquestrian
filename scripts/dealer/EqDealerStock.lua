@@ -24,33 +24,51 @@ local Log = EqLog
 EqDealerStock.cache = nil
 
 
+--- Most horses of one kind: DEALER_SHELF_MAX, less when a breed pack brings many kinds, so the
+--- whole stock stays near what the 16 RLRM colours and genders give. Pure.
+--- @param kinds number how many kinds the dealer sells
+--- @return number maxEach
+function EqDealerStock.maxEach(kinds)
+    if kinds <= 0 then return EqConstants.DEALER_SHELF_MAX end
+    return math.max(1, math.min(EqConstants.DEALER_SHELF_MAX, math.floor(EqConstants.DEALER_SHELF_SPREAD / kinds)))
+end
+
+
 --- Shelf sizes for one month. Pure.
 --- @param kinds table subtype names, in any order
 --- @param seedText string the same text gives the same shelves
---- @param maxEach number|nil default DEALER_SHELF_MAX
+--- @param maxEach number|nil default EqDealerStock.maxEach
 --- @param minTotal number|nil default DEALER_SHELF_MIN_TOTAL
+--- @param broker number|nil the farm's broker strength 0..1: more horses and the elite breeds
+--- @param elite table|nil name -> true for elite kinds, stocked only some months without a broker
 --- @return table shelves name -> horses
-function EqDealerStock.rollShelves(kinds, seedText, maxEach, minTotal)
-    maxEach = maxEach or EqConstants.DEALER_SHELF_MAX
-    minTotal = minTotal or EqConstants.DEALER_SHELF_MIN_TOTAL
+function EqDealerStock.rollShelves(kinds, seedText, maxEach, minTotal, broker, elite)
+    broker = broker or 0
+    elite = elite or {}
+    maxEach = (maxEach or EqDealerStock.maxEach(#kinds)) + (broker >= 0.5 and 1 or 0)
+    minTotal = (minTotal or EqConstants.DEALER_SHELF_MIN_TOTAL) + math.floor(EqConstants.BROKER_EXTRA_STOCK * broker + 0.5)
 
     local names = {}
     for _, name in ipairs(kinds) do table.insert(names, name) end
     table.sort(names)
 
     local rng = EqRandom.new("dealer shelves " .. seedText)
-    local shelves, total = {}, 0
+    local eliteChance = EqConstants.ELITE_STOCK_CHANCE + (1 - EqConstants.ELITE_STOCK_CHANCE) * broker
+    local shelves, total, closed = {}, 0, {}
     for _, name in ipairs(names) do
         local size = math.min(math.floor(rng:next() * (maxEach + 1)), maxEach)
+        if elite[name] and rng:next() >= eliteChance then size, closed[name] = 0, true end
         shelves[name] = size
         total = total + size
     end
 
-    minTotal = math.min(minTotal, #names * maxEach)
+    local openKinds = 0
+    for _, name in ipairs(names) do if not closed[name] then openKinds = openKinds + 1 end end
+    minTotal = math.min(minTotal, openKinds * maxEach)
     while total < minTotal do
         local open = {}
         for _, name in ipairs(names) do
-            if shelves[name] < maxEach then table.insert(open, name) end
+            if shelves[name] < maxEach and not closed[name] then table.insert(open, name) end
         end
         local name = open[math.min(math.floor(rng:next() * #open) + 1, #open)]
         shelves[name] = shelves[name] + 1
@@ -135,13 +153,26 @@ function EqDealerStock.shelves(animalSystem)
     local environment = g_currentMission ~= nil and g_currentMission.environment or nil
     local key = string.format("%s:%s", tostring(environment ~= nil and environment.currentYear or 1),
         tostring(environment ~= nil and environment.currentPeriod or 1))
+    -- A broker hired or let go mid-month reshapes the stock (by tenths, so it stays put otherwise).
+    local broker = EqHorseRecord.brokerStrength ~= nil and EqHorseRecord.brokerStrength() or 0
+    broker = math.floor(broker * 10 + 0.5) / 10
     local cache = EqDealerStock.cache
-    if cache ~= nil and cache.key == key then return cache.shelves end
+    if cache ~= nil and cache.key == key and (cache.broker or 0) == broker then return cache.shelves end
 
-    local names = {}
-    for _, subType in ipairs(EqDealerStock.horseSubTypes(animalSystem)) do table.insert(names, subType.name) end
-    local shelves = EqDealerStock.rollShelves(names, key)
-    EqDealerStock.cache = { key = key, shelves = shelves }
+    local names, elite = {}, {}
+    for _, subType in ipairs(EqDealerStock.horseSubTypes(animalSystem)) do
+        table.insert(names, subType.name)
+        if EqBreeds.isElite(subType.breed) then elite[subType.name] = true end
+    end
+    local shelves = EqDealerStock.rollShelves(names, key, nil, nil, broker, elite)
+    -- A kind no longer for sale (plain-colour horses with Horse Breeds) gets an empty shelf, so
+    -- the hourly trim takes the ones the dealer still had off its list.
+    local horseType = animalSystem:getTypeByIndex(AnimalType.HORSE)
+    for _, index in ipairs(horseType ~= nil and horseType.subTypes or {}) do
+        local subType = animalSystem:getSubTypeByIndex(index)
+        if subType ~= nil and subType.name ~= nil and shelves[subType.name] == nil then shelves[subType.name] = 0 end
+    end
+    EqDealerStock.cache = { key = key, shelves = shelves, broker = broker }
 
     local parts, total = {}, 0
     for _, name in ipairs(names) do

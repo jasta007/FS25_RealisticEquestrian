@@ -648,7 +648,7 @@ end
 function EqHostManager.horseIdOf(vehicle)
     local spec = vehicle ~= nil and vehicle.spec_rideable or nil
     local cluster = spec ~= nil and spec.cluster or nil
-    if cluster == nil or cluster.isHorse == nil or not cluster:isHorse() then return nil end
+    if not EqBreeds.isHorse(cluster) then return nil end
     return EqRegistry.getId(cluster)
 end
 

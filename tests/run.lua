@@ -14,6 +14,7 @@ dofile("scripts/core/EqAge.lua")
 dofile("scripts/core/EqSettings.lua")
 dofile("scripts/core/EqRandom.lua")
 dofile("scripts/core/EqStats.lua")
+dofile("scripts/core/EqBreeds.lua")
 dofile("scripts/training/EqExertion.lua")
 dofile("scripts/training/EqJump.lua")
 dofile("scripts/training/EqTraining.lua")
@@ -42,6 +43,7 @@ dofile("scripts/competition/EqExperience.lua")
 dofile("scripts/competition/EqRisk.lua")
 dofile("scripts/core/EqLog.lua")
 for _, level in ipairs({ "debug", "info", "warning", "error" }) do EqLog[level] = function() end end
+dofile("scripts/core/EqBreedPack.lua")
 dofile("scripts/competition/EqInjury.lua")
 dofile("scripts/competition/EqQuarantine.lua")
 dofile("scripts/training/EqPoles.lua")
@@ -5834,6 +5836,34 @@ end)()
     check("ridden: clear round placed by its real penalties", better > 0 and worse == 0 and mineSj.run.phases[1].sheet.ridden
         and mineSj.phasePlaces ~= nil, string.format("%d ahead, %d behind", better, worse))
 
+    -- Rivals answer your round by how much better their horses are (James, 2026-12-23): a Shire
+    -- ridden clear at a championship is beaten by the better horses; a top horse ridden clear wins.
+    local function championshipPlace(rating)
+        local sum, wins = 0, 0
+        for i = 1, 200 do
+            local ev = { discipline = "showJumping", tier = "championship", prize = 1000,
+                hosted = { ridden = { me = { showJumping = { penalties = 0, down = 0, refusals = 0, time = 0 } } } } }
+            for _, r in ipairs(EqCompetition.run(ev, config, { { key = "me", rating = rating, condition = 1, stats = stats } }, EqRandom.new("answer " .. i), 12)) do
+                if r.key == "me" then
+                    sum = sum + r.place
+                    if r.place == 1 then wins = wins + 1 end
+                end
+            end
+        end
+        return sum / 200, wins
+    end
+    local shirePlace, shireWins = championshipPlace(62)
+    local starPlace, starWins = championshipPlace(97)
+    check("ridden: a clear Shire at a championship places low and never wins", shirePlace > 8 and shireWins == 0,
+        string.format("average place %.1f, %d wins", shirePlace, shireWins))
+    check("ridden: a clear top horse at a championship mostly wins", starWins > 100 and starPlace < 2.5,
+        string.format("average place %.1f, %d wins", starPlace, starWins))
+    local cut = EqHosting.answerSheet("showJumping", { penalties = 13, down = 2, refusals = 0, time = 5 }, 6)
+    check("ridden: an answering rival keeps a rail and is a little slow", cut.penalties == 6 and cut.down == 1 and cut.time == 2, string.format("%d down, %.1f time", cut.down, cut.time))
+    cut = EqHosting.answerSheet("showJumping", { penalties = 8, down = 1, refusals = 1, time = 0 }, 0)
+    check("ridden: an answering rival can go clear", cut.penalties == 0 and cut.down == 0 and cut.refusals == 0 and cut.time == 0)
+    check("ridden: an answering dressage rival is only marks", EqHosting.answerSheet("dressage", { penalties = 30 }, 18).penalties == 18)
+
     -- A three-day event: every ridden phase is on the scoresheet with the penalties the rider
     -- was told (James, 2026-11-01: a clear round showed 4 faults at the results).
     local function threeDay(ridden, label)
@@ -6982,6 +7012,15 @@ end)()
     check("listbadge: atlas has the zzz slice", atlas:find('id="zzz"', 1, true) ~= nil)
 end)()
 
+-- A horse RLRM already prices near its minimum isn't cut to a third of that (2026-12-23).
+;(function()
+    local ceilings = { dressage = 50, showJumping = 50, crossCountry = 50, raceShort = 50, raceLong = 50, stamina = 50, speed = 50, agility = 50, temperament = 50 }
+    local trained = { stamina = 10, speed = 10, agility = 10, temperament = 10 }
+    local cheap = EqDealer.price(510, 6200, ceilings, trained, 60)
+    check("price: a near-worthless horse keeps RLRM's own price", math.abs(cheap - 510) < 1, tostring(cheap))
+    check("price: a normal poor horse can still be discounted", EqDealer.price(4000, 6200, ceilings, trained, 60) < 4000)
+end)()
+
 -- Foals in the pen (EqFoalVisuals): foal config shape and the 0-6 month foal stage.
 ;(function()
     EqLog = EqLog or { info = function() end, debug = function() end, warning = function() end }
@@ -7030,6 +7069,92 @@ end)()
     check("foals: a map's own horse config is left alone", #s2.subTypes[1].visuals == 1 and horse2.animals[1] == "a1")
     EqFoalVisuals.apply(s, "mod/")
     check("foals: applying twice adds no second foal stage", #s.subTypes[2].visuals == 2)
+
+    -- The Horse Breeds pack: our foal in place of its reshaped adult (James, 2026-12-23).
+    check("foals: the pack's config is recognised", EqFoalVisuals.isPackConfig("C:/x/mods/FS25_HorseBreedsRLRM/models/horse/animals.xml", 32)
+        and not EqFoalVisuals.isPackConfig("C:/x/mods/FS25_HorseBreedsRLRM/models/horse/animals.xml", 24)
+        and not EqFoalVisuals.isPackConfig("mods/someMap/horse/animals.xml", 32))
+    check("foals: pack paths made whole", EqFoalVisuals.wholePath("horseStandard.i3d", "C:/m/hb/models/horse/") == "C:/m/hb/models/horse/horseStandard.i3d"
+        and EqFoalVisuals.wholePath("$dataS/a.i3d", "x/") == "$dataS/a.i3d" and EqFoalVisuals.wholePath("C:/a.i3d", "x/") == "C:/a.i3d"
+        and EqFoalVisuals.wholePath("sounds/b.wav", "/p/") == "/p/sounds/b.wav")
+    local model = { filename = "f", variations = { "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8" } }
+    local linked = EqFoalVisuals.linkModel({ textureIndexes = { 5, 6 } }, model)
+    check("foals: a breed's foal keeps only its coats", linked ~= model and #linked.variations == 2 and linked.variations[1] == "v5"
+        and linked.filename == "f" and #model.variations == 8)
+    local packSystem = { subTypes = {} }
+    local packHorse = { animals = {}, subTypes = { 1, 2, 3 } }
+    for i = 1, 41 do packHorse.animals[i] = { index = i, variations = { 1, 2, 3, 4, 5, 6, 7, 8 } } end
+    packSystem.subTypes[1] = { name = "HORSE_GRAY", visuals = { { minAge = 0, visualAnimalIndex = 1, store = { imageFilename = "g", canBeBought = false } } } }
+    packSystem.subTypes[2] = { name = "HORSE_SHIRE", visuals = {
+        { minAge = 0, visualAnimalIndex = 16, textureIndexes = { 6, 5 }, store = { imageFilename = "nb" } },
+        { minAge = 4, visualAnimalIndex = 20, textureIndexes = { 6, 5 }, store = { imageFilename = "fo" } },
+        { minAge = 12, visualAnimalIndex = 24, textureIndexes = { 6, 5 } },
+        { minAge = 24, visualAnimalIndex = 12, textureIndexes = { 6, 5 } } } }
+    packSystem.subTypes[3] = { name = "JENNY_IRISH", visuals = { { minAge = 0, visualAnimalIndex = 25 }, { minAge = 24, visualAnimalIndex = 28 } } }
+    local changed = EqFoalVisuals.redirectPack(packSystem, packHorse, "mod/", 6)
+    local gray, shire, jenny = packSystem.subTypes[1].visuals, packSystem.subTypes[2].visuals, packSystem.subTypes[3].visuals
+    check("foals: a plain-colour horse gets its coat's foal", changed == 2 and #gray == 2 and gray[1].visualAnimalIndex == 33
+        and gray[2].minAge == 6 and gray[1].store.imageFilename == "mod/data/foals/icons/store_foal_grey.dds")
+    check("foals: a pack breed's newborn and foal are ours in its coats", shire[1].visualAnimalIndex == 41 and shire[2].visualAnimalIndex == 41
+        and #shire[1].visualAnimal.variations == 2 and shire[1].visualAnimal.variations[1] == 6
+        and shire[1].store.imageFilename == "mod/data/foals/icons/store_foal_black.dds")
+    check("foals: the pack's yearling starts at the riding age", shire[3].minAge == 6 and shire[3].visualAnimalIndex == 24 and shire[4].minAge == 24)
+    check("foals: donkeys keep their own young", jenny[1].visualAnimalIndex == 25 and #jenny == 2)
+    withMaturing("realistic", function()
+        EqFoalVisuals.sync()
+        check("foals: realistic maturing moves the pack's yearling to a year", shire[3].minAge == 12 and gray[2].minAge == 12)
+    end)
+    EqFoalVisuals.sync()
+
+    -- The extended config, written from the pack's real file when it is around.
+    local packFile = "/mnt/user-data/uploads/mods/FS25_HorseBreedsRLRM/models/horse/animals.xml"
+    if io.open(packFile, "r") ~= nil then
+        local written, savedTo = {}, nil
+        local savedXMLFile = XMLFile
+        XMLFile = { load = function(_, path)
+            local base = TestXML.load(path)
+            local file = {}
+            function file:getString(key) if written[key] ~= nil then return written[key] end return base:getString(key) end
+            function file:setString(key, v) written[key] = v end
+            file.setInt, file.setBool, file.setFloat = file.setString, file.setString, file.setString
+            function file:iterator(path2)
+                local keys = {}
+                base:iterate(path2, function(_, key) table.insert(keys, key) end)
+                local i = 0
+                return function() i = i + 1; if keys[i] then return i, keys[i] end end
+            end
+            function file:saveTo(p) savedTo = p; return true end
+            function file:delete() end
+            return file
+        end }
+        local ok = EqFoalVisuals.writePackConfig(packFile, "C:/mods/req/", "C:/settings/hb.xml")
+        XMLFile = savedXMLFile
+        local folder = "/mnt/user-data/uploads/mods/FS25_HorseBreedsRLRM/models/horse/"
+        check("foals: extended config written", ok and savedTo == "C:/settings/hb.xml")
+        check("foals: the pack's own models get whole paths", written["animalHusbandry.animals.animal(8).assets#filename"] == folder .. "horseStandard.i3d"
+            and written["animalHusbandry.animals.animal(12).locomotion#filename"] == folder .. "locomotionStandardNewborn.xml"
+            and written["animalHusbandry.animals.animal(0).assets#filename"] == "$dataS/character/animals/domesticated/horse/horse.i3d")
+        check("foals: our foals follow its 32 models", written["animalHusbandry.animals.animal(32)#visualAnimalIndex"] == 33
+            and written["animalHusbandry.animals.animal(40)#visualAnimalIndex"] == 41
+            and written["animalHusbandry.animals.animal(40).assets.texture(7)#tileUIndex"] == 3
+            and written["animalHusbandry.animals.animal(40).assets.texture(7)#tileVIndex"] == 1
+            and written["animalHusbandry.animals.animal(32).assets.texture(1)#tileUIndex"] == nil
+            and written["animalHusbandry.animals.animal(32).assets#filename"] == "C:/mods/req/data/foals/foal.i3d")
+        local sampled = false
+        for key, v in pairs(written) do
+            if key:find("soundGroup", 1, true) and type(v) == "string" and v == folder .. "sounds/donkeyBray_01.wav" then sampled = true end
+        end
+        check("foals: the pack's sounds get whole paths", sampled)
+    end
+
+    -- Plain-colour horses off the dealer with the pack (James, 2026-12-23); donkeys and breeds stay.
+    local dealerSystem = { subTypes = {
+        { name = "HORSE_GRAY", visuals = { { store = { canBeBought = true } } } },
+        { name = "HORSE_SHIRE", visuals = { { store = { canBeBought = true } } } },
+        { name = "JENNY_IRISH", visuals = { { store = { canBeBought = true } } } } } }
+    local hiddenKinds = EqBreedPack.hidePlain(dealerSystem, { subTypes = { 1, 2, 3 } }, { subTypes = { HORSE_SHIRE = "heavy" }, breedOf = { HORSE_SHIRE = "SHIRE" } })
+    check("breed pack: plain-colour horses are no longer sold", hiddenKinds == 1 and not dealerSystem.subTypes[1].visuals[1].store.canBeBought
+        and dealerSystem.subTypes[2].visuals[1].store.canBeBought and dealerSystem.subTypes[3].visuals[1].store.canBeBought)
 
     -- RLRM sources after us and overwrites AnimalSystem.loadMapData without calling the original,
     -- so the hook goes in at activation, on top of RLRM's version.
@@ -7301,6 +7426,179 @@ end)()
     EqAge.relabelRows(cowRows, cow, "value")
     check("age: other animals keep months", cowRows[1].value == "40 months")
     g_i18n = savedI18n
+end)()
+
+
+-- Breeds (Horse Breeds pack support, 2026-12-23)
+;(function()
+    -- Donkeys are horses to the game but not to us; every RLRM horse still is.
+    local savedMission, savedType = g_currentMission, AnimalType
+    AnimalType = AnimalType or { HORSE = 7 }
+    local horseType = AnimalType.HORSE
+    local subTypes = {
+        { name = "HORSE_BAY", typeIndex = horseType, rideableFilename = "horse.xml" },
+        { name = "HORSE_THOROUGHBRED", typeIndex = horseType, rideableFilename = "horseStandard.xml", breed = "THOROUGHBRED" },
+        { name = "JENNY_IRISH", typeIndex = horseType, breed = "IRISH_DONKEY" },
+        { name = "STALLION_CLYDESDALE", typeIndex = horseType, rideableFilename = "horseHeavy.xml", breed = "CLYDESDALE" },
+    }
+    g_currentMission = { animalSystem = { subTypes = subTypes, getSubTypeByIndex = function(_, i) return subTypes[i] end } }
+    EqBreeds.rideableKnown = nil
+    local function animal(i) return { subTypeIndex = i, isHorse = function() return true end, getSubType = function() return subTypes[i] end } end
+    check("breeds: an RLRM horse is a horse", EqBreeds.isHorse(animal(1)))
+    check("breeds: a breed pack horse is a horse", EqBreeds.isHorse(animal(2)))
+    check("breeds: a donkey (no ridden horse) is not", not EqBreeds.isHorse(animal(3)))
+    check("breeds: a cow is not", not EqBreeds.isHorse({ isHorse = function() return false end }))
+    check("breeds: a base cluster without subtype still counts", EqBreeds.isHorse({ isHorse = function() return true end }))
+    check("breeds: breed read from the subtype", EqBreeds.breedOf(animal(2)) == "THOROUGHBRED" and EqBreeds.breedOf(animal(1)) == nil)
+    HorseBreedsData = { subTypes = { STALLION_CLYDESDALE = "heavy" } }
+    check("breeds: size from the Horse Breeds pack", EqBreeds.sizeOf(animal(4)) == "heavy" and EqBreeds.sizeOf(animal(1)) == "standard")
+    HorseBreedsData = nil
+    g_currentMission, AnimalType = savedMission, savedType
+    EqBreeds.rideableKnown = nil
+
+    -- Rolled genes sit around the breed's means; an average breed rolls exactly as before.
+    local function averageGenes(breed, n)
+        local sums = { stamina = 0, speed = 0, agility = 0, temperament = 0 }
+        for i = 1, n do
+            local genes = EqStats.rollGenes(EqRandom.new("breed test " .. i), EqBreeds.means(breed))
+            for k in pairs(sums) do sums[k] = sums[k] + genes[k] / n end
+        end
+        return sums
+    end
+    local tb, shire, plain = averageGenes("THOROUGHBRED", 400), averageGenes("SHIRE", 400), averageGenes(nil, 400)
+    check("breeds: Thoroughbreds roll fast", tb.speed > 1.3 and tb.temperament < 0.85, string.format("%.2f %.2f", tb.speed, tb.temperament))
+    check("breeds: Shires are slow, calm stayers", shire.speed < 0.6 and shire.agility < 0.6 and shire.stamina > 1.35 and shire.temperament > 1.3)
+    check("breeds: average horses unchanged", math.abs(plain.speed - 1) < 0.05)
+    local a1, b1 = EqStats.rollGenes(EqRandom.new("same"))
+    local a2, b2 = EqStats.rollGenes(EqRandom.new("same"), nil)
+    check("breeds: no breed rolls the same genes as before", a1.speed == a2.speed and b1 == b2)
+
+    -- A record remembers its breed and rolls by it; foals regress to their breed.
+    local record = EqRegistry.rollRecord("XX 1 99", 48, nil, false, "EQ_ZANGERSHEIDE")
+    check("breeds: record keeps its breed", record.breed == "EQ_ZANGERSHEIDE")
+    local warm = EqStats.computeCeilings({ stamina = 1.1, speed = 1.2, agility = 1.6, temperament = 1.15 }, 1.6)
+    check("breeds: a typical Zangersheide jumps in the 90s", warm.agility > 90, string.format("%.1f", warm.agility))
+    local mean = EqBreeds.blend("SHIRE", "THOROUGHBRED")
+    check("breeds: a cross regresses to the middle", math.abs(mean.speed - 0.9) < 1e-9 and math.abs(mean.budget - 0.85) < 1e-9)
+    check("breeds: a cross varies like any horse, a pure breed less",
+        mean.spread == 1 and EqBreeds.blend("SHIRE", "SHIRE").spread == EqBreeds.PURE_SPREAD and EqBreeds.means("SHIRE").spread == EqBreeds.PURE_SPREAD)
+
+    -- James, 2026-12-23: a maxed-out Shire or Haflinger can't place well at the top, from its
+    -- numbers alone. Fully trained, even the best in 1000 rolled heavies rates below a
+    -- championship's rivals (80-97), before experience and form (+8 each at most).
+    local function topRating(breed, weights)
+        local rng, ratings = EqRandom.new(99), {}
+        for i = 1, 4000 do
+            local genes, budgetGene = EqStats.rollGenes(rng, EqBreeds.means(breed))
+            local c = EqStats.computeCeilings(genes, budgetGene)
+            local total, sum = 0, 0
+            for key, w in pairs(weights) do total = total + w * c[key]; sum = sum + w end
+            ratings[i] = total / sum
+        end
+        table.sort(ratings)
+        return ratings[math.floor(#ratings * 0.999)]
+    end
+    local jumping, race = { speed = 1, agility = 3, temperament = 2 }, { stamina = 2, speed = 3 }
+    for _, breed in ipairs({ "SHIRE", "CLYDESDALE", "PERCHERON" }) do
+        local sj, rc = topRating(breed, jumping), topRating(breed, race)
+        check("breeds: the best of 1000 " .. breed .. "s rates under 73 jumping, 77 racing", sj < 73 and rc < 77,
+            string.format("jumping %.1f, race %.1f", sj, rc))
+    end
+    for _, breed in ipairs({ "HAFLINGER", "IRISH_COB" }) do
+        local rc = topRating(breed, race)
+        check("breeds: a top " .. breed .. " is no racehorse", rc < 77, string.format("race %.1f", rc))
+    end
+    -- Our own breeds join the Horse Breeds pack's tables, and only on the layout they were made for.
+    local horseType = { animals = {} }
+    for i = 1, 32 do horseType.animals[i] = {} end
+    local packData = { subTypes = { HORSE_IRISH_SPORT_HORSE = "standard" },
+        breedOf = { HORSE_IRISH_SPORT_HORSE = "IRISH_SPORT_HORSE", HORSE_QUARTER_HORSE = "QUARTER_HORSE" } }
+    check("breed pack: fits the pack's layout", EqBreedPack.layoutOk(horseType, packData))
+    check("breed pack: an older pack with 12 models is refused", not EqBreedPack.layoutOk({ animals = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 } }, packData))
+    check("breed pack: no pack tables, refused", not EqBreedPack.layoutOk(horseType, nil))
+    EqBreedPack.joinPack(packData, { HORSE_EQ_HANOVERIAN = true, STALLION_EQ_HANOVERIAN = true, HORSE_EQ_STOCK_HORSE = true })
+    check("breed pack: a Hanoverian borrows the Sport Horse look",
+        packData.breedOf.STALLION_EQ_HANOVERIAN == "IRISH_SPORT_HORSE" and packData.subTypes.HORSE_EQ_HANOVERIAN == "standard")
+    check("breed pack: a Stock Horse is small and looks like a Quarter Horse",
+        packData.breedOf.HORSE_EQ_STOCK_HORSE == "QUARTER_HORSE" and EqBreeds.ownSizes.HORSE_EQ_STOCK_HORSE == "small")
+    check("breed pack: a subtype that didn't load stays out", packData.breedOf.HORSE_EQ_TRAKEHNER == nil)
+    for name in pairs(EqBreedPack.BREEDS) do
+        check("breed pack: " .. name .. " has gene means", EqBreeds.means(name) ~= nil)
+    end
+    local en = io.open("translations/translation_en.xml"):read("*a")
+    for _, key in ipairs(EqBreedPack.textKeys()) do
+        check("breed pack: English has " .. key, en:find('name="' .. key .. '"', 1, true) ~= nil)
+    end
+    local animalsXml = io.open("data/breeds/animals.xml"):read("*a")
+    local fillXml = io.open("data/breeds/fillTypes.xml"):read("*a")
+    for name in pairs(EqBreedPack.BREEDS) do
+        for _, prefix in ipairs(EqBreedPack.PREFIXES) do
+            check("breed pack: " .. prefix .. name .. " is a subtype with a fill type",
+                animalsXml:find('subType="' .. prefix .. name .. '"', 1, true) ~= nil and fillXml:find('name="' .. prefix .. name .. '"', 1, true) ~= nil)
+        end
+    end
+
+    check("breeds: the best Thoroughbreds outrace the best Shires by 12+", topRating("THOROUGHBRED", race) > topRating("SHIRE", race) + 12)
+    check("breeds: two plain parents blend to nothing", EqBreeds.blend(nil, nil) == nil)
+    check("breeds: regress toward a breed mean", math.abs(EqStats.regress(1.6, 1.5) - (1.5 + EqConstants.REGRESSION * 0.1)) < 1e-9)
+    local sumSpeed = 0
+    for i = 1, 200 do
+        local genes = EqStats.breedGenes({ genes = { speed = 1.4 }, budgetGene = 1 }, { genes = { speed = 1.4 }, budgetGene = 1 },
+            EqRegistry.plainBreeder(EqRandom.new("foal " .. i)), 0.15, EqBreeds.means("THOROUGHBRED"))
+        sumSpeed = sumSpeed + genes.speed / 200
+    end
+    check("breeds: Thoroughbred lines keep their speed", sumSpeed > 1.35, string.format("%.2f", sumSpeed))
+
+    -- The dealer: stats set the price, a fancy breed's name adds a little.
+    check("breeds: no name premium for plain horses", EqBreeds.brandFactor(nil) == 1 and EqBreeds.brandFactor("SHIRE") == 1)
+    check("breeds: warmbloods carry a name premium", EqBreeds.brandFactor("EQ_HANOVERIAN") > EqBreeds.brandFactor("THOROUGHBRED"))
+
+    -- Priced on the best event type: tanks are not champions, warmbloods are dear.
+    local function typicalScore(breed)
+        local m = EqBreeds.means(breed)
+        local genes = { stamina = m.stamina, speed = m.speed, agility = m.agility, temperament = m.temperament }
+        return EqDealer.talentScore(EqStats.computeCeilings(genes, m.budget or 1))
+    end
+    check("breeds: a typical Hanoverian outscores a typical Shire", typicalScore("EQ_HANOVERIAN") > typicalScore("SHIRE") + 8)
+    check("breeds: an even horse scores 70 + shift", math.abs(EqDealer.talentScore({ stamina = 70, speed = 70, agility = 70, temperament = 70 }) - 71.5) < 1e-9)
+
+    -- Riding by size.
+    local std, heavy, pony = EqTraining.handling(50, 50, 50), EqTraining.handling(50, 50, 50, "heavy"), EqTraining.handling(50, 50, 50, "pony")
+    check("breeds: heavy horses are slower and turn slower", heavy.speed < std.speed and heavy.turn < std.turn and heavy.acceleration < std.acceleration and heavy.jump == std.jump)
+    check("breeds: ponies jump lower", pony.jump < std.jump and pony.speed == std.speed)
+    check("breeds: small horses jump a little lower", EqTraining.handling(50, 50, 50, "small").jump > pony.jump)
+
+    -- Dealer shelves shrink with many kinds.
+    check("breeds: 16 kinds keep 3 each", EqDealerStock.maxEach(16) == 3)
+    check("breeds: 52 kinds get 1 each", EqDealerStock.maxEach(52) == 1)
+    local kinds = {}
+    for i = 1, 52 do table.insert(kinds, "K" .. i) end
+    local shelves, total = EqDealerStock.rollShelves(kinds, "2:3"), 0
+    for _, n in pairs(shelves) do total = total + n end
+    check("breeds: a 52-kind dealer stays modest", total >= EqConstants.DEALER_SHELF_MIN_TOTAL and total <= 52, tostring(total))
+    local elite, eliteKinds = {}, {}
+    for i = 1, 11 do elite["W" .. i] = true; table.insert(kinds, "W" .. i) end
+    local function stock(broker)
+        local all, warm = 0, 0
+        for month = 1, 60 do
+            local shelves = EqDealerStock.rollShelves(kinds, "1:" .. month, nil, nil, broker, elite)
+            for name, n in pairs(shelves) do all = all + n; if elite[name] then warm = warm + n end end
+        end
+        return all / 60, warm / 60
+    end
+    local plainAll, plainWarm = stock(0)
+    local brokerAll, brokerWarm = stock(1)
+    check("breeds: a broker brings more horses", brokerAll > plainAll + 8, string.format("%.1f vs %.1f", brokerAll, plainAll))
+    check("breeds: a broker brings the warmbloods", brokerWarm > 2.5 * plainWarm, string.format("%.1f vs %.1f", brokerWarm, plainWarm))
+    local prospects = { [0] = 0, [1] = 0 }
+    for _, broker in ipairs({ 0, 1 }) do
+        for i = 1, 2000 do
+            local genes = { stamina = 1, speed = 1, agility = 1, temperament = 1 }
+            local _, prospect = EqDealer.maybeProspect(genes, 1, EqRandom.new("p" .. i), broker)
+            if prospect then prospects[broker] = prospects[broker] + 1 end
+        end
+    end
+    check("breeds: a broker finds more prospects", prospects[1] > 2 * prospects[0], prospects[0] .. " vs " .. prospects[1])
 end)()
 
 print(string.format("%d passed, %d failed", passed, failed))

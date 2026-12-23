@@ -127,6 +127,9 @@ EqConstants.RLRM_GENE_LEAN = 0.35
 -- budget get this much more.
 EqConstants.PROSPECT_CHANCE = 0.08
 EqConstants.PROSPECT_BOOST = 0.4
+-- A farm's broker (James, 2026-12-23) finds better horses: up to (1 + BROKER_PROSPECT) x the
+-- prospect chance at full strength.
+EqConstants.BROKER_PROSPECT = 1.5
 
 -- A dealer horse arrives a little green: its starting stats' curve sits this many points lower.
 EqConstants.DEALER_START_SHIFT = -5
@@ -135,6 +138,14 @@ EqConstants.DEALER_START_SHIFT = -5
 -- month, then topped up at random until the whole stock is at least DEALER_SHELF_MIN_TOTAL.
 EqConstants.DEALER_SHELF_MAX = 3
 EqConstants.DEALER_SHELF_MIN_TOTAL = 12
+-- With many kinds (a breed pack), each kind's most is DEALER_SHELF_SPREAD / kinds (at least 1),
+-- so 16 RLRM kinds keep 3 each and the Horse Breeds pack's 50-odd get 1 each.
+EqConstants.DEALER_SHELF_SPREAD = 48
+-- ...and more horses and breeds: up to BROKER_EXTRA_STOCK more in all, one more of each kind from
+-- half strength, and the elite breeds (EqBreeds.isElite) stocked in a month with chance
+-- ELITE_STOCK_CHANCE without a broker, up to 1 with a full-strength one.
+EqConstants.BROKER_EXTRA_STOCK = 8
+EqConstants.ELITE_STOCK_CHANCE = 0.3
 
 -- The dealer's view of a stat's potential: usually right, sometimes generous, now and then
 -- modest. Chances and ranges in ceiling points. A potential word spans 15 points, so errors
@@ -175,8 +186,11 @@ EqConstants.STUD_SHARE = 0.25
 EqConstants.VALUE_INJURED_FACTOR = 0.6
 -- Past its peak a horse's premium shrinks, to this share by AGE_DECLINE.
 EqConstants.VALUE_OLD_FACTOR = 0.3
--- The total never falls below this share of RLRM's own price.
+-- The total never falls below this share of RLRM's own price, nor below RLRM's own price once
+-- that is under VALUE_BASE_FLOOR of the base price: a horse RLRM already prices as near worthless
+-- (poor genetics, thin) isn't cut further (a £153 stallion beside a £4,401 mare, 2026-12-23).
 EqConstants.VALUE_FLOOR = 0.3
+EqConstants.VALUE_BASE_FLOOR = 0.1
 
 -- COMPETITION LOAD
 

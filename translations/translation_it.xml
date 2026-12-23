@@ -1306,5 +1306,54 @@
         <text name="eq_dt_choiceEvent" text="Ripresa della gara: casuale, %s"/>
         <text name="eq_fig_canterSide" text="Galoppo %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Galoppo %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Libro genealogico belga famoso per i saltatori - potenza e mezzi d'élite, prezzo alto, va montato spesso."/>
+        <text name="eq_fillType_horse_zangersheide" text="Fattrice Zangersheide"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Stallone Zangersheide"/>
+        <text name="eq_breed_dutch_wb" text="Sella olandese"/>
+        <text name="eq_breed_desc_dutch_wb" text="Sella olandese, leader mondiale nel dressage e nel salto - élite, costoso, va montato spesso."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Fattrice Sella olandese"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Stallone Sella olandese"/>
+        <text name="eq_breed_belgian_wb" text="Sella belga"/>
+        <text name="eq_breed_desc_belgian_wb" text="Sella belga allevato per il salto ostacoli - élite, coraggioso e attento, prezzo alto."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Fattrice Sella belga"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Stallone Sella belga"/>
+        <text name="eq_breed_holsteiner" text="Holsteiner"/>
+        <text name="eq_breed_desc_holsteiner" text="Sangue caldo tedesco dell'Holstein, noto per la grande potenza nel salto - élite e costoso."/>
+        <text name="eq_fillType_horse_holsteiner" text="Fattrice Holsteiner"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Stallone Holsteiner"/>
+        <text name="eq_breed_hanoverian" text="Hannoveriano"/>
+        <text name="eq_breed_desc_hanoverian" text="Sangue caldo tedesco, al vertice di dressage e salto - élite, calmo, prezzo alto."/>
+        <text name="eq_fillType_horse_hanoverian" text="Fattrice Hannoveriano"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Stallone Hannoveriano"/>
+        <text name="eq_breed_oldenburger" text="Oldenburg"/>
+        <text name="eq_breed_desc_oldenburger" text="Sangue caldo tedesco dalle andature eleganti, forte nel dressage - élite, calmo e costoso."/>
+        <text name="eq_fillType_horse_oldenburger" text="Fattrice Oldenburg"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Stallone Oldenburg"/>
+        <text name="eq_breed_selle_francais" text="Sella francese"/>
+        <text name="eq_breed_desc_selle_francais" text="Cavallo sportivo francese allevato per salto e completo - élite, veloce e audace, prezzo alto."/>
+        <text name="eq_fillType_horse_selle_francais" text="Fattrice Sella francese"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Stallone Sella francese"/>
+        <text name="eq_breed_westphalian" text="Westfalen"/>
+        <text name="eq_breed_desc_westphalian" text="Sangue caldo tedesco, versatile nel dressage e nel salto - élite, costante e costoso."/>
+        <text name="eq_fillType_horse_westphalian" text="Fattrice Westfalen"/>
+        <text name="eq_fillType_stallion_westphalian" text="Stallone Westfalen"/>
+        <text name="eq_breed_trakehner" text="Trakehner"/>
+        <text name="eq_breed_desc_trakehner" text="Sangue caldo della Prussia orientale con molto sangue Purosangue - resistenza d'élite per il completo, costoso."/>
+        <text name="eq_fillType_horse_trakehner" text="Fattrice Trakehner"/>
+        <text name="eq_fillType_stallion_trakehner" text="Stallone Trakehner"/>
+        <text name="eq_breed_danish_wb" text="Sella danese"/>
+        <text name="eq_breed_desc_danish_wb" text="Sella danese allevato per il dressage - élite, molto calmo, prezzo alto."/>
+        <text name="eq_fillType_horse_danish_wb" text="Fattrice Sella danese"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Stallone Sella danese"/>
+        <text name="eq_breed_swedish_wb" text="Sella svedese"/>
+        <text name="eq_breed_desc_swedish_wb" text="Sella svedese, cavallo sportivo completo - élite, giudizioso e costoso."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Fattrice Sella svedese"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Stallone Sella svedese"/>
+        <text name="eq_breed_stock_horse" text="Australian Stock Horse"/>
+        <text name="eq_breed_desc_stock_horse" text="Tuttofare australiano del bush - robusto, veloce e volenteroso, con buona resistenza."/>
+        <text name="eq_fillType_horse_stock_horse" text="Fattrice Australian Stock Horse"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Stallone Australian Stock Horse"/>
     </texts>
 </l10n>

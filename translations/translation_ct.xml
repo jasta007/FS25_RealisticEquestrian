@@ -1306,5 +1306,54 @@
         <text name="eq_dt_choiceEvent" text="賽事路線：隨機，%s"/>
         <text name="eq_fig_canterSide" text="跑步 %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="跑步 %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="贊格舍德馬"/>
+        <text name="eq_breed_desc_zangersheide" text="以障礙馬聞名的比利時血統簿 - 精英級的力量，價格高昂，需要經常騎乘。"/>
+        <text name="eq_fillType_horse_zangersheide" text="贊格舍德馬（母馬）"/>
+        <text name="eq_fillType_stallion_zangersheide" text="贊格舍德馬（種馬）"/>
+        <text name="eq_breed_dutch_wb" text="荷蘭溫血馬"/>
+        <text name="eq_breed_desc_dutch_wb" text="荷蘭溫血馬，盛裝舞步和障礙賽的世界領先者 - 精英，昂貴，需要經常騎乘。"/>
+        <text name="eq_fillType_horse_dutch_wb" text="荷蘭溫血馬（母馬）"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="荷蘭溫血馬（種馬）"/>
+        <text name="eq_breed_belgian_wb" text="比利時溫血馬"/>
+        <text name="eq_breed_desc_belgian_wb" text="為場地障礙賽培育的比利時溫血馬 - 精英，勇敢細心，價格高昂。"/>
+        <text name="eq_fillType_horse_belgian_wb" text="比利時溫血馬（母馬）"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="比利時溫血馬（種馬）"/>
+        <text name="eq_breed_holsteiner" text="荷爾斯泰因馬"/>
+        <text name="eq_breed_desc_holsteiner" text="來自荷爾斯泰因的德國溫血馬，以強大的跳躍力著稱 - 精英，昂貴。"/>
+        <text name="eq_fillType_horse_holsteiner" text="荷爾斯泰因馬（母馬）"/>
+        <text name="eq_fillType_stallion_holsteiner" text="荷爾斯泰因馬（種馬）"/>
+        <text name="eq_breed_hanoverian" text="漢諾威馬"/>
+        <text name="eq_breed_desc_hanoverian" text="盛裝舞步和障礙賽頂尖的德國溫血馬 - 精英，沉穩，價格高昂。"/>
+        <text name="eq_fillType_horse_hanoverian" text="漢諾威馬（母馬）"/>
+        <text name="eq_fillType_stallion_hanoverian" text="漢諾威馬（種馬）"/>
+        <text name="eq_breed_oldenburger" text="奧爾登堡馬"/>
+        <text name="eq_breed_desc_oldenburger" text="步態優雅、擅長盛裝舞步的德國溫血馬 - 精英，沉穩，昂貴。"/>
+        <text name="eq_fillType_horse_oldenburger" text="奧爾登堡馬（母馬）"/>
+        <text name="eq_fillType_stallion_oldenburger" text="奧爾登堡馬（種馬）"/>
+        <text name="eq_breed_selle_francais" text="法國騎乘馬"/>
+        <text name="eq_breed_desc_selle_francais" text="為障礙賽和三項賽培育的法國運動馬 - 精英，敏捷大膽，價格高昂。"/>
+        <text name="eq_fillType_horse_selle_francais" text="法國騎乘馬（母馬）"/>
+        <text name="eq_fillType_stallion_selle_francais" text="法國騎乘馬（種馬）"/>
+        <text name="eq_breed_westphalian" text="威斯特伐利亞馬"/>
+        <text name="eq_breed_desc_westphalian" text="盛裝舞步和障礙賽都很全面的德國溫血馬 - 精英，穩定，昂貴。"/>
+        <text name="eq_fillType_horse_westphalian" text="威斯特伐利亞馬（母馬）"/>
+        <text name="eq_fillType_stallion_westphalian" text="威斯特伐利亞馬（種馬）"/>
+        <text name="eq_breed_trakehner" text="特雷克納馬"/>
+        <text name="eq_breed_desc_trakehner" text="帶有大量純血馬血統的東普魯士溫血馬 - 三項賽所需的精英耐力，昂貴。"/>
+        <text name="eq_fillType_horse_trakehner" text="特雷克納馬（母馬）"/>
+        <text name="eq_fillType_stallion_trakehner" text="特雷克納馬（種馬）"/>
+        <text name="eq_breed_danish_wb" text="丹麥溫血馬"/>
+        <text name="eq_breed_desc_danish_wb" text="為盛裝舞步培育的丹麥溫血馬 - 精英，非常沉穩，價格高昂。"/>
+        <text name="eq_fillType_horse_danish_wb" text="丹麥溫血馬（母馬）"/>
+        <text name="eq_fillType_stallion_danish_wb" text="丹麥溫血馬（種馬）"/>
+        <text name="eq_breed_swedish_wb" text="瑞典溫血馬"/>
+        <text name="eq_breed_desc_swedish_wb" text="瑞典溫血馬，全能運動馬 - 精英，明智，昂貴。"/>
+        <text name="eq_fillType_horse_swedish_wb" text="瑞典溫血馬（母馬）"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="瑞典溫血馬（種馬）"/>
+        <text name="eq_breed_stock_horse" text="澳大利亞牧馬"/>
+        <text name="eq_breed_desc_stock_horse" text="來自澳大利亞叢林的全能馬 - 強健、敏捷、肯幹，耐力好。"/>
+        <text name="eq_fillType_horse_stock_horse" text="澳大利亞牧馬（母馬）"/>
+        <text name="eq_fillType_stallion_stock_horse" text="澳大利亞牧馬（種馬）"/>
     </texts>
 </l10n>

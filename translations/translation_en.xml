@@ -1306,5 +1306,54 @@
         <text name="eq_dt_choiceEvent" text="Event test: random, %s"/>
         <text name="eq_fig_canterSide" text="Canter %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Canter %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Belgian studbook famed for show jumpers - elite scope and power, hefty price, needs regular riding."/>
+        <text name="eq_fillType_horse_zangersheide" text="Zangersheide Mare"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Zangersheide Stallion"/>
+        <text name="eq_breed_dutch_wb" text="Dutch Warmblood"/>
+        <text name="eq_breed_desc_dutch_wb" text="Dutch warmblood, a world leader in dressage and jumping - elite, expensive, needs regular riding."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Dutch Warmblood Mare"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Dutch Warmblood Stallion"/>
+        <text name="eq_breed_belgian_wb" text="Belgian Warmblood"/>
+        <text name="eq_breed_desc_belgian_wb" text="Belgian warmblood bred for show jumping - elite, brave and careful, hefty price."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Belgian Warmblood Mare"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Belgian Warmblood Stallion"/>
+        <text name="eq_breed_holsteiner" text="Holsteiner"/>
+        <text name="eq_breed_desc_holsteiner" text="German warmblood from Holstein, known for big jumping power - elite and expensive."/>
+        <text name="eq_fillType_horse_holsteiner" text="Holsteiner Mare"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Holsteiner Stallion"/>
+        <text name="eq_breed_hanoverian" text="Hanoverian"/>
+        <text name="eq_breed_desc_hanoverian" text="German warmblood, at the top of dressage and show jumping - elite, calm, hefty price."/>
+        <text name="eq_fillType_horse_hanoverian" text="Hanoverian Mare"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Hanoverian Stallion"/>
+        <text name="eq_breed_oldenburger" text="Oldenburger"/>
+        <text name="eq_breed_desc_oldenburger" text="German warmblood with elegant paces, strong in dressage - elite, calm and expensive."/>
+        <text name="eq_fillType_horse_oldenburger" text="Oldenburger Mare"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Oldenburger Stallion"/>
+        <text name="eq_breed_selle_francais" text="Selle Français"/>
+        <text name="eq_breed_desc_selle_francais" text="French sport horse bred for show jumping and eventing - elite, quick and bold, hefty price."/>
+        <text name="eq_fillType_horse_selle_francais" text="Selle Français Mare"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Selle Français Stallion"/>
+        <text name="eq_breed_westphalian" text="Westphalian"/>
+        <text name="eq_breed_desc_westphalian" text="German warmblood, versatile in dressage and jumping - elite, steady and expensive."/>
+        <text name="eq_fillType_horse_westphalian" text="Westphalian Mare"/>
+        <text name="eq_fillType_stallion_westphalian" text="Westphalian Stallion"/>
+        <text name="eq_breed_trakehner" text="Trakehner"/>
+        <text name="eq_breed_desc_trakehner" text="East Prussian warmblood with lots of Thoroughbred blood - elite stamina for eventing, expensive."/>
+        <text name="eq_fillType_horse_trakehner" text="Trakehner Mare"/>
+        <text name="eq_fillType_stallion_trakehner" text="Trakehner Stallion"/>
+        <text name="eq_breed_danish_wb" text="Danish Warmblood"/>
+        <text name="eq_breed_desc_danish_wb" text="Danish warmblood bred for dressage - elite, very calm, hefty price."/>
+        <text name="eq_fillType_horse_danish_wb" text="Danish Warmblood Mare"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Danish Warmblood Stallion"/>
+        <text name="eq_breed_swedish_wb" text="Swedish Warmblood"/>
+        <text name="eq_breed_desc_swedish_wb" text="Swedish warmblood, an all-round sport horse - elite, sensible and expensive."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Swedish Warmblood Mare"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Swedish Warmblood Stallion"/>
+        <text name="eq_breed_stock_horse" text="Australian Stock Horse"/>
+        <text name="eq_breed_desc_stock_horse" text="Australian all-rounder from the bush - hardy, quick and willing, with good stamina."/>
+        <text name="eq_fillType_horse_stock_horse" text="Australian Stock Horse Mare"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Australian Stock Horse Stallion"/>
     </texts>
 </l10n>
