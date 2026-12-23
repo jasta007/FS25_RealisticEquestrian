@@ -7012,6 +7012,15 @@ end)()
     check("listbadge: atlas has the zzz slice", atlas:find('id="zzz"', 1, true) ~= nil)
 end)()
 
+-- A horse RLRM already prices near its minimum isn't cut to a third of that (2026-12-23).
+;(function()
+    local ceilings = { dressage = 50, showJumping = 50, crossCountry = 50, raceShort = 50, raceLong = 50, stamina = 50, speed = 50, agility = 50, temperament = 50 }
+    local trained = { stamina = 10, speed = 10, agility = 10, temperament = 10 }
+    local cheap = EqDealer.price(510, 6200, ceilings, trained, 60)
+    check("price: a near-worthless horse keeps RLRM's own price", math.abs(cheap - 510) < 1, tostring(cheap))
+    check("price: a normal poor horse can still be discounted", EqDealer.price(4000, 6200, ceilings, trained, 60) < 4000)
+end)()
+
 -- Foals in the pen (EqFoalVisuals): foal config shape and the 0-6 month foal stage.
 ;(function()
     EqLog = EqLog or { info = function() end, debug = function() end, warning = function() end }
