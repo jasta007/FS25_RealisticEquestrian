@@ -219,7 +219,7 @@ end
 function EqWelcome.onDiseaseDialogDraw(dialog)
     if not EqMain.isActive then return end
     local animal = dialog.animal
-    local isHorse = animal ~= nil and animal.isHorse ~= nil and animal:isHorse()
+    local isHorse = EqBreeds.isHorse(animal)
     if isHorse and not EqWelcome.hasSeen("diseases")
         and not (EqTrainingHud.isHelpShowing() and EqTrainingHud.place == "dialog") then
         EqWelcome.show("diseases", "dialog")

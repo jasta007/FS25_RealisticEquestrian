@@ -354,7 +354,10 @@ function EqCompetition.run(event, config, entrants, rng, field)
     local phasePlaces = nil
     if phases ~= nil then
         EqPerformance.scorePenalties(runners, phases, rng)
-        if ridden ~= nil and EqHosting ~= nil then EqHosting.applyRidden(runners, ridden) end
+        if ridden ~= nil and EqHosting ~= nil then
+            EqHosting.applyRidden(runners, ridden)
+            EqHosting.matchRivals(runners, ridden, rng)
+        end
         table.sort(runners, function(a, b) return EqPerformance.penaltyOrder(a, b) end)
         phasePlaces = EqPerformance.phasePlaces(runners, phases)
     else

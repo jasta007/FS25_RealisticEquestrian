@@ -334,7 +334,7 @@ EqInfoDisplay.statusText = statusText
 --- @param animal table|nil
 --- @return boolean
 local function isHorse(animal)
-    return animal ~= nil and animal.isHorse ~= nil and animal:isHorse()
+    return EqBreeds.isHorse(animal)
 end
 
 

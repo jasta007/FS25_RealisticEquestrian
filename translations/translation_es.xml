@@ -1308,5 +1308,54 @@
         <text name="eq_dt_choiceEvent" text="Reprise del concurso: aleatoria, %s"/>
         <text name="eq_fig_canterSide" text="Galope %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Galope %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Libro genealógico belga famoso por sus saltadores - potencia y capacidad de élite, precio elevado, necesita montarse a menudo."/>
+        <text name="eq_fillType_horse_zangersheide" text="Yegua Zangersheide"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Semental Zangersheide"/>
+        <text name="eq_breed_dutch_wb" text="Pura Sangre Holandés"/>
+        <text name="eq_breed_desc_dutch_wb" text="Caballo de sangre caliente holandés, líder mundial en doma y salto - élite, caro, necesita montarse a menudo."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Yegua Pura Sangre Holandés"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Semental Pura Sangre Holandés"/>
+        <text name="eq_breed_belgian_wb" text="Pura Sangre Belga"/>
+        <text name="eq_breed_desc_belgian_wb" text="Caballo de sangre caliente belga criado para el salto - élite, valiente y cuidadoso, precio elevado."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Yegua Pura Sangre Belga"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Semental Pura Sangre Belga"/>
+        <text name="eq_breed_holsteiner" text="Holsteiner"/>
+        <text name="eq_breed_desc_holsteiner" text="Sangre caliente alemán de Holstein, conocido por su gran potencia de salto - élite y caro."/>
+        <text name="eq_fillType_horse_holsteiner" text="Yegua Holsteiner"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Semental Holsteiner"/>
+        <text name="eq_breed_hanoverian" text="Hannoveriano"/>
+        <text name="eq_breed_desc_hanoverian" text="Sangre caliente alemán, en la cima de la doma y el salto - élite, tranquilo, precio elevado."/>
+        <text name="eq_fillType_horse_hanoverian" text="Yegua Hannoveriano"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Semental Hannoveriano"/>
+        <text name="eq_breed_oldenburger" text="Oldenburgo"/>
+        <text name="eq_breed_desc_oldenburger" text="Sangre caliente alemán de aires elegantes, fuerte en doma - élite, tranquilo y caro."/>
+        <text name="eq_fillType_horse_oldenburger" text="Yegua Oldenburgo"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Semental Oldenburgo"/>
+        <text name="eq_breed_selle_francais" text="Silla Francés"/>
+        <text name="eq_breed_desc_selle_francais" text="Caballo de deporte francés criado para salto y concurso completo - élite, rápido y audaz, precio elevado."/>
+        <text name="eq_fillType_horse_selle_francais" text="Yegua Silla Francés"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Semental Silla Francés"/>
+        <text name="eq_breed_westphalian" text="Westfaliano"/>
+        <text name="eq_breed_desc_westphalian" text="Sangre caliente alemán, versátil en doma y salto - élite, constante y caro."/>
+        <text name="eq_fillType_horse_westphalian" text="Yegua Westfaliano"/>
+        <text name="eq_fillType_stallion_westphalian" text="Semental Westfaliano"/>
+        <text name="eq_breed_trakehner" text="Trakehner"/>
+        <text name="eq_breed_desc_trakehner" text="Sangre caliente de Prusia Oriental con mucha sangre de Pura Sangre - resistencia de élite para el completo, caro."/>
+        <text name="eq_fillType_horse_trakehner" text="Yegua Trakehner"/>
+        <text name="eq_fillType_stallion_trakehner" text="Semental Trakehner"/>
+        <text name="eq_breed_danish_wb" text="Pura Sangre Danés"/>
+        <text name="eq_breed_desc_danish_wb" text="Sangre caliente danés criado para la doma - élite, muy tranquilo, precio elevado."/>
+        <text name="eq_fillType_horse_danish_wb" text="Yegua Pura Sangre Danés"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Semental Pura Sangre Danés"/>
+        <text name="eq_breed_swedish_wb" text="Pura Sangre Sueco"/>
+        <text name="eq_breed_desc_swedish_wb" text="Sangre caliente sueco, caballo de deporte polivalente - élite, sensato y caro."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Yegua Pura Sangre Sueco"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Semental Pura Sangre Sueco"/>
+        <text name="eq_breed_stock_horse" text="Australian Stock Horse"/>
+        <text name="eq_breed_desc_stock_horse" text="Polivalente australiano del bush - resistente, rápido y dispuesto, con buena resistencia."/>
+        <text name="eq_fillType_horse_stock_horse" text="Yegua Australian Stock Horse"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Semental Australian Stock Horse"/>
     </texts>
 </l10n>

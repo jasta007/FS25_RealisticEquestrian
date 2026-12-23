@@ -641,16 +641,19 @@ end
 --- @param speed number|nil trained speed
 --- @param agility number|nil trained agility
 --- @param temperament number|nil trained temperament
+--- @param size string|nil the horse's size class (EqBreeds.sizeOf): heavy horses ride heavier,
+---   ponies and small horses jump lower (EqBreeds.SIZE_HANDLING)
 --- @return table { speed, jump, turn, acceleration, brake, crashHalt } multipliers on the base game's
 ---   top speeds, jump height, turn rate, acceleration and deceleration, and on our crash halt
-function EqTraining.handling(speed, agility, temperament)
+function EqTraining.handling(speed, agility, temperament, size)
     local limits = EqTraining.HANDLING
+    local bySize = EqBreeds ~= nil and EqBreeds.sizeHandling(size) or {}
     return {
-        speed = handlingShare(limits.speed, speed),
-        jump = handlingShare(limits.jump, agility),
-        turn = handlingShare(limits.turn, agility) * handlingShare(limits.turnTemperament, temperament),
-        acceleration = handlingShare(limits.acceleration, temperament),
-        brake = handlingShare(limits.brake, agility) * handlingShare(limits.brakeTemperament, temperament),
+        speed = handlingShare(limits.speed, speed) * (bySize.speed or 1),
+        jump = handlingShare(limits.jump, agility) * (bySize.jump or 1),
+        turn = handlingShare(limits.turn, agility) * handlingShare(limits.turnTemperament, temperament) * (bySize.turn or 1),
+        acceleration = handlingShare(limits.acceleration, temperament) * (bySize.acceleration or 1),
+        brake = handlingShare(limits.brake, agility) * handlingShare(limits.brakeTemperament, temperament) * (bySize.brake or 1),
         crashHalt = handlingShare(limits.crashHalt, temperament),
     }
 end

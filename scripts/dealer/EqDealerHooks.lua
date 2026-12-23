@@ -31,6 +31,7 @@ function EqDealerHooks.priceFor(animal, rlrmPrice)
     if record == nil or base == nil then return rlrmPrice end
     local price = EqDealer.price(rlrmPrice, base, record:getDealerCeilings(), record.trained, animal.age or 0,
         EqDealer.condition(animal, record))
+    price = price * EqBreeds.brandFactor(record.breed or EqBreeds.breedOf(animal))
     return price * EqDealerHooks.brokerFactor(animal, record)
 end
 

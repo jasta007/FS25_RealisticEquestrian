@@ -78,13 +78,13 @@
             <check stat="agility" difficulty="1" weight="2.5" tag="hardest"/>
         </discipline>
         <discipline name="eventing"      stamina="2" speed="2" agility="2" temperament="2" weakestShare="0.5" outdoor="true"  racing="false" elimination="0.08" injury="0.02" related="showJumping dressage crossCountry" story="eventing" phases="dressage showJumping crossCountry"/>
-        <discipline name="raceShort"     stamina="2" speed="3" agility="0" temperament="0" weakestShare="0"   outdoor="true"  racing="true" elimination="0.01" injury="0.015" related="raceLong" story="race">
+        <discipline name="raceShort"     stamina="1" speed="3" agility="0" temperament="0" weakestShare="0"   outdoor="true"  racing="true" elimination="0.01" injury="0.015" related="raceLong" story="race">
             <check stat="temperament" difficulty="0.1" weight="1"/>
             <check stat="stamina" difficulty="0.3" weight="1"/>
             <check stat="speed" difficulty="0.4" weight="1.5"/>
             <check stat="speed" difficulty="0.9" weight="2.5" tag="finish"/>
         </discipline>
-        <discipline name="raceLong"      stamina="3" speed="2" agility="0" temperament="0" weakestShare="0"   outdoor="true"  racing="true" elimination="0.02" injury="0.02" related="raceShort steeplechase" story="race">
+        <discipline name="raceLong"      stamina="2" speed="3" agility="0" temperament="0" weakestShare="0"   outdoor="true"  racing="true" elimination="0.02" injury="0.02" related="raceShort steeplechase" story="race">
             <check stat="temperament" difficulty="0.1" weight="1"/>
             <check stat="speed" difficulty="0.4" weight="1"/>
             <check stat="stamina" difficulty="0.4" weight="1.5"/>

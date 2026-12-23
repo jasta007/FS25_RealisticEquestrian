@@ -64,7 +64,7 @@ function EqDelivery.awaitingIn(trailer)
     local horses = {}
     if trailer == nil or trailer.spec_livestockTrailer == nil or trailer.getClusters == nil then return horses end
     for _, animal in pairs(trailer:getClusters() or {}) do
-        if animal.isHorse ~= nil and animal:isHorse() and EqCompetitionManager.awaitingDelivery(animal) then
+        if EqBreeds.isHorse(animal) and EqCompetitionManager.awaitingDelivery(animal) then
             table.insert(horses, animal)
         end
     end

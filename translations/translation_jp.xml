@@ -1306,5 +1306,54 @@
         <text name="eq_dt_choiceEvent" text="競技会の経路：ランダム、%s"/>
         <text name="eq_fig_canterSide" text="駈歩 %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="駈歩 %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="ツァンガーシェイド"/>
+        <text name="eq_breed_desc_zangersheide" text="障害馬で名高いベルギーの血統登録 - エリート級のパワー、高価、定期的な騎乗が必要。"/>
+        <text name="eq_fillType_horse_zangersheide" text="ツァンガーシェイド（牝馬）"/>
+        <text name="eq_fillType_stallion_zangersheide" text="ツァンガーシェイド（牡馬）"/>
+        <text name="eq_breed_dutch_wb" text="オランダ温血種"/>
+        <text name="eq_breed_desc_dutch_wb" text="馬場馬術と障害で世界トップのオランダ温血種 - エリート、高価、定期的な騎乗が必要。"/>
+        <text name="eq_fillType_horse_dutch_wb" text="オランダ温血種（牝馬）"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="オランダ温血種（牡馬）"/>
+        <text name="eq_breed_belgian_wb" text="ベルギー温血種"/>
+        <text name="eq_breed_desc_belgian_wb" text="障害飛越のために育てられたベルギー温血種 - エリート、勇敢で慎重、高価。"/>
+        <text name="eq_fillType_horse_belgian_wb" text="ベルギー温血種（牝馬）"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="ベルギー温血種（牡馬）"/>
+        <text name="eq_breed_holsteiner" text="ホルスタイナー"/>
+        <text name="eq_breed_desc_holsteiner" text="ホルシュタイン産のドイツ温血種、大きな跳躍力で有名 - エリート、高価。"/>
+        <text name="eq_fillType_horse_holsteiner" text="ホルスタイナー（牝馬）"/>
+        <text name="eq_fillType_stallion_holsteiner" text="ホルスタイナー（牡馬）"/>
+        <text name="eq_breed_hanoverian" text="ハノーバー"/>
+        <text name="eq_breed_desc_hanoverian" text="馬場馬術と障害の頂点に立つドイツ温血種 - エリート、落ち着いている、高価。"/>
+        <text name="eq_fillType_horse_hanoverian" text="ハノーバー（牝馬）"/>
+        <text name="eq_fillType_stallion_hanoverian" text="ハノーバー（牡馬）"/>
+        <text name="eq_breed_oldenburger" text="オルデンブルク"/>
+        <text name="eq_breed_desc_oldenburger" text="優雅な歩様で馬場馬術に強いドイツ温血種 - エリート、落ち着いている、高価。"/>
+        <text name="eq_fillType_horse_oldenburger" text="オルデンブルク（牝馬）"/>
+        <text name="eq_fillType_stallion_oldenburger" text="オルデンブルク（牡馬）"/>
+        <text name="eq_breed_selle_francais" text="セルフランセ"/>
+        <text name="eq_breed_desc_selle_francais" text="障害と総合馬術のためのフランスの競技馬 - エリート、速くて大胆、高価。"/>
+        <text name="eq_fillType_horse_selle_francais" text="セルフランセ（牝馬）"/>
+        <text name="eq_fillType_stallion_selle_francais" text="セルフランセ（牡馬）"/>
+        <text name="eq_breed_westphalian" text="ウェストファーレン"/>
+        <text name="eq_breed_desc_westphalian" text="馬場馬術と障害の両方に強いドイツ温血種 - エリート、安定している、高価。"/>
+        <text name="eq_fillType_horse_westphalian" text="ウェストファーレン（牝馬）"/>
+        <text name="eq_fillType_stallion_westphalian" text="ウェストファーレン（牡馬）"/>
+        <text name="eq_breed_trakehner" text="トラケナー"/>
+        <text name="eq_breed_desc_trakehner" text="サラブレッドの血を多く引く東プロイセンの温血種 - 総合馬術向けのエリート級スタミナ、高価。"/>
+        <text name="eq_fillType_horse_trakehner" text="トラケナー（牝馬）"/>
+        <text name="eq_fillType_stallion_trakehner" text="トラケナー（牡馬）"/>
+        <text name="eq_breed_danish_wb" text="デンマーク温血種"/>
+        <text name="eq_breed_desc_danish_wb" text="馬場馬術のために育てられたデンマーク温血種 - エリート、とても落ち着いている、高価。"/>
+        <text name="eq_fillType_horse_danish_wb" text="デンマーク温血種（牝馬）"/>
+        <text name="eq_fillType_stallion_danish_wb" text="デンマーク温血種（牡馬）"/>
+        <text name="eq_breed_swedish_wb" text="スウェーデン温血種"/>
+        <text name="eq_breed_desc_swedish_wb" text="万能な競技馬のスウェーデン温血種 - エリート、賢明、高価。"/>
+        <text name="eq_fillType_horse_swedish_wb" text="スウェーデン温血種（牝馬）"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="スウェーデン温血種（牡馬）"/>
+        <text name="eq_breed_stock_horse" text="オーストラリアン・ストックホース"/>
+        <text name="eq_breed_desc_stock_horse" text="ブッシュ育ちのオーストラリアの万能馬 - 丈夫で速く、意欲的でスタミナも十分。"/>
+        <text name="eq_fillType_horse_stock_horse" text="オーストラリアン・ストックホース（牝馬）"/>
+        <text name="eq_fillType_stallion_stock_horse" text="オーストラリアン・ストックホース（牡馬）"/>
     </texts>
 </l10n>

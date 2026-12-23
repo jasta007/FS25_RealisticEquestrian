@@ -233,14 +233,14 @@ function EqRLRM.listHorsesForFarm(farmId)
         if EqBase.installed then
             -- Base clusters don't say where they live, so each is told here (EqBase.farmOf).
             for _, animal in pairs(EqBase.clustersOf(husbandry)) do
-                if animal.isHorse ~= nil and animal:isHorse() then
+                if EqBreeds.isHorse(animal) then
                     EqBase.place(animal, farmId, husbandry)
                     table.insert(horses, animal)
                 end
             end
         elseif spec ~= nil and spec.getClusters ~= nil then
             for _, animal in pairs(spec:getClusters() or {}) do
-                if animal.isHorse ~= nil and animal:isHorse() then table.insert(horses, animal) end
+                if EqBreeds.isHorse(animal) then table.insert(horses, animal) end
             end
         end
     end
@@ -249,7 +249,7 @@ function EqRLRM.listHorsesForFarm(farmId)
     local vehicleSystem = g_currentMission ~= nil and g_currentMission.vehicleSystem or nil
     for _, vehicle in ipairs(vehicleSystem ~= nil and vehicleSystem.vehicles or {}) do
         local animal = vehicle.spec_rideable ~= nil and vehicle.spec_rideable.cluster or nil
-        if animal ~= nil and animal.isHorse ~= nil and animal:isHorse() and vehicle:getOwnerFarmId() == farmId then
+        if EqBreeds.isHorse(animal) and vehicle:getOwnerFarmId() == farmId then
             local listed = false
             for _, horse in ipairs(horses) do
                 if horse == animal then listed = true end
@@ -275,7 +275,7 @@ function EqRLRM.listHorsesInTrailers(farmId)
         if vehicle.spec_livestockTrailer ~= nil and vehicle.getClusters ~= nil
             and vehicle.getOwnerFarmId ~= nil and vehicle:getOwnerFarmId() == farmId then
             for _, animal in pairs(vehicle:getClusters() or {}) do
-                if animal.isHorse ~= nil and animal:isHorse() then
+                if EqBreeds.isHorse(animal) then
                     if EqBase.installed then EqBase.place(animal, farmId, nil) end
                     table.insert(horses, animal)
                 end

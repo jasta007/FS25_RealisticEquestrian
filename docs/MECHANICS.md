@@ -965,6 +965,12 @@ Championship loses money unless a sponsor pays for it (see Sponsors below).
   Your horses enter with one **Enter** button: no fee, no transport, and they stay at home. It
   counts toward Entries per month, and results come at the end of the month with the other
   monthly events.
+- **Rivals answer your round:** a round you ride keeps your own penalties, and each simulated
+  rival rated better than the horse you rode does at least as well: always when it is 20 or more
+  points better, half the time at 10, and 0.2 penalties fewer a rating point in show jumping, 0.4
+  in cross country, 0.8 in dressage, never below 0. On equal penalties the better horse wins, as
+  in a jump-off. So a clear round on a Shire at a championship is beaten by the real jumpers,
+  while a clear round on a top horse usually wins (James, 2026-12-23).
 - **The event month:** your stables and feed are checked when the event opens and every day
   after (courses and arenas no longer are, see below). If either is short (including that day's feed for the visitors) you get a warning; still short
   the next day, the event is cancelled and your reputation drops 15. Each day the visitors eat

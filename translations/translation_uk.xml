@@ -1308,5 +1308,54 @@
         <text name="eq_dt_choiceEvent" text="Тест змагань: випадковий, %s"/>
         <text name="eq_fig_canterSide" text="Галоп %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Галоп %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Цангерсхайде"/>
+        <text name="eq_breed_desc_zangersheide" text="Бельгійська племінна книга, відома конкурними кіньми - елітна потужність, висока ціна, потрібні регулярні проїздки."/>
+        <text name="eq_fillType_horse_zangersheide" text="Цангерсхайде (кобила)"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Цангерсхайде (жеребець)"/>
+        <text name="eq_breed_dutch_wb" text="Голландська теплокровна"/>
+        <text name="eq_breed_desc_dutch_wb" text="Голландська теплокровна, світовий лідер у виїздці та конкурі - еліта, дорого, потрібні регулярні проїздки."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Голландська теплокровна (кобила)"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Голландська теплокровна (жеребець)"/>
+        <text name="eq_breed_belgian_wb" text="Бельгійська теплокровна"/>
+        <text name="eq_breed_desc_belgian_wb" text="Бельгійська теплокровна для конкуру - еліта, смілива й уважна, висока ціна."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Бельгійська теплокровна (кобила)"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Бельгійська теплокровна (жеребець)"/>
+        <text name="eq_breed_holsteiner" text="Гольштинська"/>
+        <text name="eq_breed_desc_holsteiner" text="Німецька теплокровна з Гольштейна, відома потужним стрибком - еліта, дорого."/>
+        <text name="eq_fillType_horse_holsteiner" text="Гольштинська (кобила)"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Гольштинська (жеребець)"/>
+        <text name="eq_breed_hanoverian" text="Ганноверська"/>
+        <text name="eq_breed_desc_hanoverian" text="Німецька теплокровна, вершина виїздки та конкуру - еліта, спокійна, висока ціна."/>
+        <text name="eq_fillType_horse_hanoverian" text="Ганноверська (кобила)"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Ганноверська (жеребець)"/>
+        <text name="eq_breed_oldenburger" text="Ольденбурзька"/>
+        <text name="eq_breed_desc_oldenburger" text="Німецька теплокровна з елегантними алюрами, сильна у виїздці - еліта, спокійна, дорого."/>
+        <text name="eq_fillType_horse_oldenburger" text="Ольденбурзька (кобила)"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Ольденбурзька (жеребець)"/>
+        <text name="eq_breed_selle_francais" text="Французька верхова"/>
+        <text name="eq_breed_desc_selle_francais" text="Французький спортивний кінь для конкуру й триборства - еліта, швидкий і сміливий, висока ціна."/>
+        <text name="eq_fillType_horse_selle_francais" text="Французька верхова (кобила)"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Французька верхова (жеребець)"/>
+        <text name="eq_breed_westphalian" text="Вестфальська"/>
+        <text name="eq_breed_desc_westphalian" text="Німецька теплокровна, універсальна у виїздці та конкурі - еліта, врівноважена, дорого."/>
+        <text name="eq_fillType_horse_westphalian" text="Вестфальська (кобила)"/>
+        <text name="eq_fillType_stallion_westphalian" text="Вестфальська (жеребець)"/>
+        <text name="eq_breed_trakehner" text="Тракененська"/>
+        <text name="eq_breed_desc_trakehner" text="Східнопрусська теплокровна з великою часткою чистокровної крові - елітна витривалість для триборства, дорого."/>
+        <text name="eq_fillType_horse_trakehner" text="Тракененська (кобила)"/>
+        <text name="eq_fillType_stallion_trakehner" text="Тракененська (жеребець)"/>
+        <text name="eq_breed_danish_wb" text="Данська теплокровна"/>
+        <text name="eq_breed_desc_danish_wb" text="Данська теплокровна для виїздки - еліта, дуже спокійна, висока ціна."/>
+        <text name="eq_fillType_horse_danish_wb" text="Данська теплокровна (кобила)"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Данська теплокровна (жеребець)"/>
+        <text name="eq_breed_swedish_wb" text="Шведська теплокровна"/>
+        <text name="eq_breed_desc_swedish_wb" text="Шведська теплокровна, універсальний спортивний кінь - еліта, розсудлива, дорого."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Шведська теплокровна (кобила)"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Шведська теплокровна (жеребець)"/>
+        <text name="eq_breed_stock_horse" text="Австралійська пастуша"/>
+        <text name="eq_breed_desc_stock_horse" text="Австралійський універсальний кінь із бушу - витривалий, швидкий і старанний."/>
+        <text name="eq_fillType_horse_stock_horse" text="Австралійська пастуша (кобила)"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Австралійська пастуша (жеребець)"/>
     </texts>
 </l10n>

@@ -61,7 +61,7 @@ end
 --- @param task string|nil "exercise" or "grooming" when the worker did that task
 function EqLooseHorses.noteRound(animal, task)
     if EqLooseHorses.busy or g_currentMission == nil or not g_currentMission:getIsServer() then return end
-    if animal == nil or animal.isHorse == nil or not animal:isHorse() then return end
+    if not EqBreeds.isHorse(animal) then return end
     local placeable = penOf(animal)
     if placeable == nil then return end
 
@@ -96,7 +96,7 @@ function EqLooseHorses.findLoose()
         local animal = spec ~= nil and spec.cluster or nil
         local ridden = vehicle.getIsControlled ~= nil and vehicle:getIsControlled()
         local deleting = vehicle.isDeleted or vehicle.isDeleting
-        if animal ~= nil and animal.uniqueId ~= nil and animal.isHorse ~= nil and animal:isHorse()
+        if animal ~= nil and animal.uniqueId ~= nil and EqBreeds.isHorse(animal)
             and not ridden and not deleting then
             table.insert(loose, { vehicle = vehicle, animal = animal, farmId = vehicle:getOwnerFarmId() })
         end

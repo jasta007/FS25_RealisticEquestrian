@@ -60,7 +60,7 @@ end
 --- @param animal table|nil RLRM Animal
 --- @return boolean true for a horse too young to be ridden
 function EqFoals.isTooYoungToRide(animal)
-    if animal == nil or animal.isHorse == nil or not animal:isHorse() then return false end
+    if not EqBreeds.isHorse(animal) then return false end
     local age = animal.age
     if age == nil and animal.getAge ~= nil then age = animal:getAge() end
     return age ~= nil and age >= 0 and age < EqFoals.rideAge()

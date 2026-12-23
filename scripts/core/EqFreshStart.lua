@@ -23,7 +23,7 @@ local Log = EqLog
 --- @param animal table RLRM Animal
 --- @return boolean true for a horse the map placed with no age and no health
 function EqFreshStart.isMapPlaceholder(animal)
-    if animal == nil or animal.isDead or animal.isHorse == nil or not animal:isHorse() then return false end
+    if animal == nil or animal.isDead or not EqBreeds.isHorse(animal) then return false end
     local motherId = animal.motherId
     local hasMother = motherId ~= nil and motherId ~= "" and motherId ~= "-1" and motherId ~= -1
     return (animal.age or 0) == 0

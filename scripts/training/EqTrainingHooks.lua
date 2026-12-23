@@ -105,7 +105,8 @@ local function getRiddenId(spec)
     if cluster == nil then return nil end
     if spec.eqCluster ~= cluster then
         spec.eqCluster = cluster
-        spec.eqId = (cluster.isHorse ~= nil and cluster:isHorse()) and EqRegistry.getId(cluster) or nil
+        spec.eqSize = nil
+        spec.eqId = EqBreeds.isHorse(cluster) and EqRegistry.getId(cluster) or nil
     end
     return spec.eqId
 end
@@ -608,7 +609,11 @@ end
 --- @param sheet table the horse's training sheet (its exertion sets the gallop's pace)
 local function tuneRiding(spec, gait, record, sheet)
     local trained = record ~= nil and record.trained or {}
-    local handling = EqTraining.handling(trained.speed, trained.agility, trained.temperament)
+    if spec.eqSize == nil then
+        spec.eqSize = EqBreeds.sizeOf(spec.cluster)
+        Log:info("Riding size: %s", spec.eqSize)
+    end
+    local handling = EqTraining.handling(trained.speed, trained.agility, trained.temperament, spec.eqSize)
     if type(spec.jumpHeight) == "number" then
         spec.eqBaseJumpHeight = spec.eqBaseJumpHeight or spec.jumpHeight
         -- The gallop's jump, which a collected jump is measured against.
@@ -844,7 +849,7 @@ function EqTrainingHooks.onUpdateRiding(vehicle, dt)
     EqTrainingHooks.stepJump(vehicle, spec, dt)
     if spec.eqBaseTurnSpeed ~= nil and airborne ~= spec.eqAirborne then
         local trained = record ~= nil and record.trained or {}
-        local handling = EqTraining.handling(trained.speed, trained.agility, trained.temperament)
+        local handling = EqTraining.handling(trained.speed, trained.agility, trained.temperament, spec.eqSize)
         spec.maxTurnSpeed = spec.eqBaseTurnSpeed * handling.turn * (airborne and EqTrainingHooks.AIR_TURN_SHARE or 1)
     end
     -- After a drop, does the horse leave the ground again (a bounce that replays the landing)?

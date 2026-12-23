@@ -84,7 +84,7 @@ function EqAnimalsPageButton.isHorsePen(husbandry)
     local horseType = AnimalType ~= nil and AnimalType.HORSE or nil
     if horseType ~= nil and husbandry.getAnimalTypeIndex ~= nil and husbandry:getAnimalTypeIndex() == horseType then return true end
     for _, animal in pairs(EqBase.clustersOf(husbandry)) do
-        if animal.isHorse ~= nil and animal:isHorse() then return true end
+        if EqBreeds.isHorse(animal) then return true end
     end
     return false
 end

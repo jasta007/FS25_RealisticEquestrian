@@ -1306,5 +1306,54 @@
         <text name="eq_dt_choiceEvent" text="Prova do evento: aleatória, %s"/>
         <text name="eq_fig_canterSide" text="Galope %s-%s"/>
         <text name="eq_fig_canterDiagonal" text="Galope %s-X-%s"/>
+        <!-- Our own horse breeds, only with the Horse Breeds pack (EqBreedPack) -->
+        <text name="eq_breed_zangersheide" text="Zangersheide"/>
+        <text name="eq_breed_desc_zangersheide" text="Livro genealógico belga famoso por seus saltadores - força e alcance de elite, preço alto, precisa ser montado sempre."/>
+        <text name="eq_fillType_horse_zangersheide" text="Égua Zangersheide"/>
+        <text name="eq_fillType_stallion_zangersheide" text="Garanhão Zangersheide"/>
+        <text name="eq_breed_dutch_wb" text="Brasileiro de Hipismo holandês"/>
+        <text name="eq_breed_desc_dutch_wb" text="Sangue quente holandês, líder mundial em adestramento e salto - elite, caro, precisa ser montado sempre."/>
+        <text name="eq_fillType_horse_dutch_wb" text="Égua Brasileiro de Hipismo holandês"/>
+        <text name="eq_fillType_stallion_dutch_wb" text="Garanhão Brasileiro de Hipismo holandês"/>
+        <text name="eq_breed_belgian_wb" text="Warmblood belga"/>
+        <text name="eq_breed_desc_belgian_wb" text="Sangue quente belga criado para o salto - elite, corajoso e cuidadoso, preço alto."/>
+        <text name="eq_fillType_horse_belgian_wb" text="Égua Warmblood belga"/>
+        <text name="eq_fillType_stallion_belgian_wb" text="Garanhão Warmblood belga"/>
+        <text name="eq_breed_holsteiner" text="Holsteiner"/>
+        <text name="eq_breed_desc_holsteiner" text="Sangue quente alemão de Holstein, conhecido pela grande força no salto - elite e caro."/>
+        <text name="eq_fillType_horse_holsteiner" text="Égua Holsteiner"/>
+        <text name="eq_fillType_stallion_holsteiner" text="Garanhão Holsteiner"/>
+        <text name="eq_breed_hanoverian" text="Hanoveriano"/>
+        <text name="eq_breed_desc_hanoverian" text="Sangue quente alemão, no topo do adestramento e do salto - elite, calmo, preço alto."/>
+        <text name="eq_fillType_horse_hanoverian" text="Égua Hanoveriano"/>
+        <text name="eq_fillType_stallion_hanoverian" text="Garanhão Hanoveriano"/>
+        <text name="eq_breed_oldenburger" text="Oldenburgo"/>
+        <text name="eq_breed_desc_oldenburger" text="Sangue quente alemão de andamentos elegantes, forte no adestramento - elite, calmo e caro."/>
+        <text name="eq_fillType_horse_oldenburger" text="Égua Oldenburgo"/>
+        <text name="eq_fillType_stallion_oldenburger" text="Garanhão Oldenburgo"/>
+        <text name="eq_breed_selle_francais" text="Sela Francesa"/>
+        <text name="eq_breed_desc_selle_francais" text="Cavalo de esporte francês criado para salto e CCE - elite, rápido e ousado, preço alto."/>
+        <text name="eq_fillType_horse_selle_francais" text="Égua Sela Francesa"/>
+        <text name="eq_fillType_stallion_selle_francais" text="Garanhão Sela Francesa"/>
+        <text name="eq_breed_westphalian" text="Westfaliano"/>
+        <text name="eq_breed_desc_westphalian" text="Sangue quente alemão, versátil no adestramento e no salto - elite, constante e caro."/>
+        <text name="eq_fillType_horse_westphalian" text="Égua Westfaliano"/>
+        <text name="eq_fillType_stallion_westphalian" text="Garanhão Westfaliano"/>
+        <text name="eq_breed_trakehner" text="Trakehner"/>
+        <text name="eq_breed_desc_trakehner" text="Sangue quente da Prússia Oriental com muito sangue Puro-Sangue - resistência de elite para o CCE, caro."/>
+        <text name="eq_fillType_horse_trakehner" text="Égua Trakehner"/>
+        <text name="eq_fillType_stallion_trakehner" text="Garanhão Trakehner"/>
+        <text name="eq_breed_danish_wb" text="Warmblood dinamarquês"/>
+        <text name="eq_breed_desc_danish_wb" text="Sangue quente dinamarquês criado para o adestramento - elite, muito calmo, preço alto."/>
+        <text name="eq_fillType_horse_danish_wb" text="Égua Warmblood dinamarquês"/>
+        <text name="eq_fillType_stallion_danish_wb" text="Garanhão Warmblood dinamarquês"/>
+        <text name="eq_breed_swedish_wb" text="Warmblood sueco"/>
+        <text name="eq_breed_desc_swedish_wb" text="Sangue quente sueco, cavalo de esporte completo - elite, sensato e caro."/>
+        <text name="eq_fillType_horse_swedish_wb" text="Égua Warmblood sueco"/>
+        <text name="eq_fillType_stallion_swedish_wb" text="Garanhão Warmblood sueco"/>
+        <text name="eq_breed_stock_horse" text="Australian Stock Horse"/>
+        <text name="eq_breed_desc_stock_horse" text="Cavalo versátil australiano do interior - resistente, rápido e disposto, com boa resistência."/>
+        <text name="eq_fillType_horse_stock_horse" text="Égua Australian Stock Horse"/>
+        <text name="eq_fillType_stallion_stock_horse" text="Garanhão Australian Stock Horse"/>
     </texts>
 </l10n>
