@@ -14,11 +14,15 @@ local Log = EqLog
 
 
 --- @param animal table RLRM Animal (a horse)
---- @return number|nil base the subtype's base price at the horse's age
+--- @return number|nil base what we value the horse from (EqDealer.referenceBase)
+--- @return number|nil curve the subtype's own price at this age
 local function basePrice(animal)
     local subType = animal.getSubType ~= nil and animal:getSubType() or nil
     if subType == nil or subType.sellPrice == nil then return nil end
-    return subType.sellPrice:get(math.max(animal.age or 0, 0))
+    local curve = subType.sellPrice
+    local function at(age) return curve:get(math.max(age, 0)) end
+    local age = math.max(animal.age or 0, 0)
+    return EqDealer.referenceBase(at, age, subType.name), at(age)
 end
 
 
@@ -54,8 +58,16 @@ end
 function EqDealerHooks.install(guarded)
     local animalHorse = EqRLRM.get("AnimalHorse")
     local original = animalHorse.getHorseSellPrice
-    animalHorse.getHorseSellPrice = function(animal, ...)
-        local price = original(animal, ...)
+    animalHorse.getHorseSellPrice = function(animal, sellPrice, ...)
+        -- RLRM's price starts from the subtype's curve at this age; start it from ours instead.
+        local base = sellPrice
+        guarded("horse base price", function()
+            local reference, curve = basePrice(animal)
+            if reference ~= nil and curve ~= nil and curve > 0 and reference > curve and type(sellPrice) == "number" then
+                base = sellPrice * reference / curve
+            end
+        end)
+        local price = original(animal, base, ...)
         local result = price
         guarded("horse price", function() result = EqDealerHooks.priceFor(animal, price) end)
         return result

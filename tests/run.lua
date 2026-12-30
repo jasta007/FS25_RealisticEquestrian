@@ -7698,6 +7698,27 @@ end)()
     if saved.specialty ~= nil then EqCompetitionManager.specialtyText = saved.specialty end
 end)()
 
+-- RLRM 1.5 horse prices: the base we value a horse from never falls with age, and plain horses keep RLRM 1.4 prices.
+;(function()
+    local new15 = { { 0, 400 }, { 6, 1750 }, { 24, 2350 }, { 36, 2950 }, { 60, 4000 }, { 120, 4000 }, { 144, 3350 },
+        { 180, 2350 }, { 216, 1350 }, { 240, 870 }, { 300, 400 } }
+    local function curve15(age) return EqDealer.keysAt(new15, age) end
+    check("prices: keys interpolate", EqDealer.keysAt(EqDealer.PLAIN_PRICE_KEYS.female, 48) == 5250)
+    check("prices: keys flat after the last", EqDealer.keysAt(EqDealer.PLAIN_PRICE_KEYS.male, 200) == 6000)
+    check("prices: plain mare uses 1.4 keys", EqDealer.plainKeys("HORSE_SEAL_BROWN") == EqDealer.PLAIN_PRICE_KEYS.female)
+    check("prices: plain stallion uses 1.4 keys", EqDealer.plainKeys("STALLION_DUN") == EqDealer.PLAIN_PRICE_KEYS.male)
+    check("prices: breed horses keep their own curve", EqDealer.plainKeys("HORSE_THOROUGHBRED") == nil
+        and EqDealer.plainKeys(nil) == nil and EqDealer.plainKeys("JENNY_POITOU") == nil)
+    check("prices: plain 8 year old mare back at 5500", EqDealer.referenceBase(curve15, 96, "HORSE_BAY") == 5500)
+    check("prices: plain 18 year old mare not cut", EqDealer.referenceBase(curve15, 216, "HORSE_BAY") == 5500)
+    check("prices: plain foal keeps RLRM 1.5's higher foal price", EqDealer.referenceBase(curve15, 6, "HORSE_BAY") == 1750)
+    check("prices: a breed's curve holds its peak", EqDealer.referenceBase(curve15, 216, "HORSE_ARABIAN") == 4000)
+    check("prices: a rising curve is unchanged", EqDealer.referenceBase(curve15, 30, "HORSE_ARABIAN") == curve15(30))
+    local old14 = function(age) return EqDealer.keysAt(EqDealer.PLAIN_PRICE_KEYS.female, age) end
+    check("prices: RLRM 1.4 plain prices unchanged", EqDealer.referenceBase(old14, 150, "HORSE_GRAY") == 5500
+        and EqDealer.referenceBase(old14, 20, "HORSE_GRAY") == old14(20))
+end)()
+
 print(string.format("%d passed, %d failed", passed, failed))
 os.exit(failed == 0 and 0 or 1)
 
