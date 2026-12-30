@@ -94,6 +94,8 @@ end
 local function recentGains(record)
     return record:getRecentGains(EqCompetitionManager.month or 0)
 end
+EqInfoDisplay.recentGains = recentGains
+EqInfoDisplay.statTitle = statTitle
 
 
 -- Our ladder for a stat's potential (its ceiling), in RLRM's words and colours, since potential
@@ -232,6 +234,7 @@ end
 local function isUnvetted(record)
     return record.advertised ~= nil and not record.revealed
 end
+EqInfoDisplay.isUnvetted = isUnvetted
 
 
 --- @param trained number
@@ -248,7 +251,7 @@ end
 --- @param record table
 --- @param animal table|nil RLRM Animal
 --- @return string|nil text "Injured, 3 month(s)", "In quarantine, 1 round(s)", "Retired" or "Settling in", nil for a horse in work
-local function statusText(record, animal)
+function EqInfoDisplay.statusText(record, animal)
     if record.injury ~= nil then return string.format(g_i18n:getText("eq_status_injured"), EqInjury.monthsLeft(record, animal) or 1) end
     if EqQuarantine.isIn(record) then return string.format(g_i18n:getText("eq_status_quarantine"), EqQuarantine.timeText(EqQuarantine.roundsLeft(record))) end
     if record.retired then return g_i18n:getText("eq_status_retired") end
@@ -266,7 +269,7 @@ function EqInfoDisplay.addHorseInfos(animal, infos)
     local record = EqRegistry.getOrCreate(animal)
     if record == nil then return end
 
-    local status = statusText(record, animal)
+    local status = EqInfoDisplay.statusText(record, animal)
     if status ~= nil then
         table.insert(infos, { title = g_i18n:getText("eq_status_title"), text = "", value = 0, ratio = 0,
             valueText = status, eqBlock = true })
@@ -322,13 +325,12 @@ local function fillSkillsBox(record, box, animal)
     local formText = EqCompetitionManager.formText(EqCompetitionManager.formFor(record))
     if formText ~= nil then box:addLine(g_i18n:getText("eq_form_title"), formText) end
     if unvetted then box:addLine(g_i18n:getText("eq_ui_potentialTitle"), g_i18n:getText("eq_ui_potentialDealer")) end
-    local status = statusText(record, animal)
+    local status = EqInfoDisplay.statusText(record, animal)
     if status ~= nil then box:addLine(g_i18n:getText("eq_status_title"), status) end
 end
 
 
 EqInfoDisplay.fillSkillsBox = fillSkillsBox
-EqInfoDisplay.statusText = statusText
 
 
 --- @param animal table|nil
@@ -748,7 +750,11 @@ function EqInfoDisplay.installMenu(guarded)
         return display
     end
 
-    if EqRLRM.features.menuGenetics then
+    if EqPane.isAvailable() then
+        -- RLRM 1.5 and later: one pooled-row pane, which EqPane fills.
+        EqPane.install(guarded)
+        EqInfoDisplay.statsInSection = true
+    elseif EqRLRM.features.menuGenetics then
         local helper = EqRLRM.get("RLDetailPaneHelper")
         helper.updateAnimalDisplay = Utils.appendedFunction(helper.updateAnimalDisplay, function(frame, animal)
             guarded("skills section", function() EqInfoDisplay.renderSkills(frame, animal) end)

@@ -226,6 +226,68 @@ function EqDealer.condition(animal, record)
 end
 
 
+-- RLRM's plain colour horses as priced up to RLRM 1.4 (xml/animals.xml): { ageMonth, price } keys,
+-- flat after the last. RLRM 1.5 cut these to European leisure horse prices that fall from age
+-- 10; James (2026-12-30): our horses are good, their prices should not be lowered.
+EqDealer.PLAIN_PRICE_KEYS = {
+    female = { { 0, 400 }, { 36, 5000 }, { 60, 5500 } },
+    male = { { 0, 500 }, { 36, 5400 }, { 60, 6000 } },
+}
+
+-- RLRM's own plain horse subtypes, priced by PLAIN_PRICE_KEYS.
+EqDealer.PLAIN_COATS = { GRAY = true, PINTO = true, PALOMINO = true, CHESTNUT = true, BAY = true, BLACK = true,
+    SEAL_BROWN = true, DUN = true }
+
+-- Months between the samples that find a price curve's peak so far.
+EqDealer.HOLD_STEP = 6
+
+
+--- @param keys table { { ageMonth, price } }, ages rising
+--- @param ageMonths number
+--- @return number price, straight lines between keys, flat outside them
+function EqDealer.keysAt(keys, ageMonths)
+    if ageMonths <= keys[1][1] then return keys[1][2] end
+    for i = 2, #keys do
+        local a, b = keys[i - 1], keys[i]
+        if ageMonths <= b[1] then return a[2] + (b[2] - a[2]) * (ageMonths - a[1]) / (b[1] - a[1]) end
+    end
+    return keys[#keys][2]
+end
+
+
+--- @param subTypeName string|nil such as "STALLION_BAY"
+--- @return table|nil keys PLAIN_PRICE_KEYS for one of RLRM's plain colour horses, else nil
+function EqDealer.plainKeys(subTypeName)
+    if type(subTypeName) ~= "string" then return nil end
+    local sex, coat = subTypeName:match("^(%u+)_(.+)$")
+    if not EqDealer.PLAIN_COATS[coat or ""] then return nil end
+    if sex == "HORSE" then return EqDealer.PLAIN_PRICE_KEYS.female end
+    if sex == "STALLION" then return EqDealer.PLAIN_PRICE_KEYS.male end
+    return nil
+end
+
+
+--- The base price we value a horse from: its subtype's price curve, never below the highest it
+--- reached at a younger age (old horses lose value through EqDealer.ageFactor, not twice), and
+--- for RLRM's plain colour horses never below their price before RLRM 1.5.
+--- @param curveAt function ageMonths -> the subtype's price at that age
+--- @param ageMonths number
+--- @param subTypeName string|nil
+--- @return number base
+function EqDealer.referenceBase(curveAt, ageMonths, subTypeName)
+    ageMonths = math.max(ageMonths or 0, 0)
+    local best = curveAt(ageMonths) or 0
+    local age = 0
+    while age < ageMonths do
+        best = math.max(best, curveAt(age) or 0)
+        age = age + EqDealer.HOLD_STEP
+    end
+    local keys = EqDealer.plainKeys(subTypeName)
+    if keys ~= nil then best = math.max(best, EqDealer.keysAt(keys, ageMonths)) end
+    return best
+end
+
+
 --- A horse's price with our premium: skill now and talent to come, blended by age, as a riding
 --- horse (kept as far as it is sound) and as breeding stock (only while entire).
 --- @param rlrmPrice number RLRM's price for the horse
