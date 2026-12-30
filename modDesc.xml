@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116">
     <author>Jasta007</author>
-    <version>1.3.0.0</version>
+    <version>1.3.1.0</version>
     <title>
         <en>Realistic Equestrian</en>
     </title>
@@ -15,14 +15,10 @@ Works on its own or with Realistic Livestock - Ritter version (FS25_RealisticLiv
 
 Strongly recommended: Riding Hall 2k26 (FS25_RidingHall), for show jumps you can buy and place. Clearing them trains more agility than jumping fences.
 
-Changelog 1.3.0.0:
-- New: support for Horse Breeds (FS25_HorseBreedsRLRM by Con_Gan). Every breed has its own strengths: heavy horses are tireless, calm tanks but slower, and ponies jump a little lower. Donkeys stay out of riding, training and events
-- New: with Horse Breeds installed, twelve breeds of our own: eleven elite warmbloods (rare at the dealer without a horse broker, and expensive) and the Australian Stock Horse
-- Our foal model shows for Horse Breeds horses until the riding age; plain-colour horses are no longer sold with the pack (ones you own stay)
-- Dealer prices follow a horse's best event type, and no horse is sold for next to nothing
-- Hosted events: rivals are rated against your horse, so a better horse can beat your round
-- Events tab chance words are spread wider (more Contenders), with a bit more luck on the day
-- Horses already in a save keep their stats
+Changelog 1.3.1.0:
+- Fixed for Realistic Livestock 1.5: horse skills and potential show in its menu again, right under Condition, along with the horse's status (injured, settling in...) and a full riding bar
+- With Realistic Livestock 1.5, a horse's page is laid out so everything but Per day fits without scrolling
+- Realistic Livestock 1.5 no longer lowers horse prices or cuts them from age 10; horses still lose value as they age past their peak
 
 Made by Jasta007.]]>
         </en>
@@ -35,14 +31,10 @@ Läuft eigenständig oder mit Realistic Livestock in der Ritter-Version (FS25_Re
 
 Dringend empfohlen: Riding Hall 2k26 (FS25_RidingHall) für Springhindernisse, die Sie kaufen und aufstellen können. Über sie zu springen trainiert die Wendigkeit stärker als Sprünge über Zäune.
 
-Changelog 1.3.0.0:
-- Neu: Unterstützung für Horse Breeds (FS25_HorseBreedsRLRM von Con_Gan). Jede Rasse hat eigene Stärken: Kaltblüter sind unermüdliche, ruhige Kraftpakete, aber langsamer, und Ponys springen etwas niedriger. Esel bleiben vom Reiten, Training und Turnieren ausgeschlossen
-- Neu: mit Horse Breeds zwölf eigene Rassen: elf Elite-Warmblüter (beim Händler ohne Pferdemakler selten und teuer) und das Australian Stock Horse
-- Unser Fohlenmodell erscheint bei Horse-Breeds-Pferden bis zum Reitalter; einfarbige Pferde werden mit dem Paket nicht mehr verkauft (eigene bleiben)
-- Händlerpreise richten sich nach der besten Turnierart eines Pferdes, und kein Pferd wird mehr fast verschenkt
-- Eigene Turniere: Konkurrenten werden mit deinem Pferd verglichen, ein besseres Pferd kann deine Runde schlagen
-- Die Erfolgsaussichten im Turniere-Reiter sind breiter verteilt (mehr Anwärter), mit etwas mehr Tagesglück
-- Pferde in bestehenden Spielständen behalten ihre Werte
+Changelog 1.3.1.0:
+- Korrektur für Realistic Livestock 1.5: Fähigkeiten und Potenzial der Pferde erscheinen wieder in dessen Menü, direkt unter dem Zustand, zusammen mit dem Status (verletzt, Eingewöhnung ...) und einem vollen Reitbalken
+- Mit Realistic Livestock 1.5 ist die Pferdeseite so angeordnet, dass alles außer „Pro Tag“ ohne Scrollen passt
+- Realistic Livestock 1.5 senkt Pferdepreise nicht mehr und kürzt sie nicht mehr ab 10 Jahren; nach ihrer besten Zeit verlieren Pferde weiterhin an Wert
 
 Von Jasta007.]]>
         </de>
@@ -55,14 +47,10 @@ Fonctionne seul ou avec Realistic Livestock, version Ritter (FS25_RealisticLives
 
 Vivement recommandé : Riding Hall 2k26 (FS25_RidingHall), pour des obstacles de saut à acheter et à placer. Les franchir entraîne davantage l'agilité que sauter des clôtures.
 
-Changelog 1.3.0.0 :
-- Nouveau : prise en charge de Horse Breeds (FS25_HorseBreedsRLRM par Con_Gan). Chaque race a ses points forts : les chevaux de trait sont des chars infatigables et calmes mais plus lents, et les poneys sautent un peu moins haut. Les ânes restent exclus de la monte, de l'entraînement et des compétitions
-- Nouveau : avec Horse Breeds, douze races à nous : onze demi-sang d'élite (rares chez le marchand sans courtier en chevaux, et chers) et l'Australian Stock Horse
-- Notre modèle de poulain s'affiche pour les chevaux Horse Breeds jusqu'à l'âge de monte ; les chevaux de couleur unie ne sont plus vendus avec le pack (ceux que vous possédez restent)
-- Les prix du marchand suivent la meilleure discipline du cheval, et aucun cheval n'est plus bradé
-- Événements organisés : les concurrents sont comparés à votre cheval, un meilleur cheval peut battre votre parcours
-- Les mots de chances de l'onglet Compétitions sont plus étalés (plus de Prétendants), avec un peu plus de chance le jour J
-- Les chevaux d'une partie existante gardent leurs compétences
+Changelog 1.3.1.0 :
+- Correctif pour Realistic Livestock 1.5 : les compétences et le potentiel des chevaux s'affichent de nouveau dans son menu, juste sous l'état, avec le statut du cheval (blessé, en adaptation...) et une barre de monte pleine
+- Avec Realistic Livestock 1.5, la page d'un cheval est organisée pour que tout sauf « Par jour » tienne sans défiler
+- Realistic Livestock 1.5 ne baisse plus le prix des chevaux et ne le réduit plus à partir de 10 ans ; les chevaux perdent toujours de la valeur après leur meilleur âge
 
 Par Jasta007.]]>
         </fr>
@@ -75,14 +63,10 @@ Funciona solo o con Realistic Livestock, versión de Ritter (FS25_RealisticLives
 
 Muy recomendado: Riding Hall 2k26 (FS25_RidingHall), para obstáculos de salto que puedes comprar y colocar. Saltarlos entrena más la agilidad que saltar vallas.
 
-Changelog 1.3.0.0:
-- Nuevo: compatibilidad con Horse Breeds (FS25_HorseBreedsRLRM de Con_Gan). Cada raza tiene sus puntos fuertes: los caballos de tiro son tanques incansables y tranquilos pero más lentos, y los ponis saltan un poco menos. Los burros quedan fuera de la monta, el entrenamiento y las pruebas
-- Nuevo: con Horse Breeds, doce razas propias: once caballos de sangre caliente de élite (raros en el tratante sin un corredor de caballos, y caros) y el Australian Stock Horse
-- Nuestro modelo de potro aparece en los caballos de Horse Breeds hasta la edad de monta; los caballos de color liso ya no se venden con el paquete (los tuyos se quedan)
-- Los precios del tratante siguen la mejor disciplina del caballo, y ningún caballo se vende casi regalado
-- Pruebas organizadas: los rivales se comparan con tu caballo, y uno mejor puede superar tu recorrido
-- Las palabras de probabilidad de la pestaña Pruebas están más repartidas (más Aspirantes), con algo más de suerte el día de la prueba
-- Los caballos de una partida existente conservan sus habilidades
+Changelog 1.3.1.0:
+- Corrección para Realistic Livestock 1.5: las habilidades y el potencial de los caballos vuelven a verse en su menú, justo debajo de la condición, junto con el estado del caballo (lesionado, adaptándose...) y una barra de monta llena
+- Con Realistic Livestock 1.5, la página de un caballo se ordena para que todo menos «Por día» quepa sin desplazarse
+- Realistic Livestock 1.5 ya no baja los precios de los caballos ni los recorta a partir de los 10 años; los caballos siguen perdiendo valor después de su mejor edad
 
 Por Jasta007.]]>
         </es>

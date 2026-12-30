@@ -7601,6 +7601,185 @@ end)()
     check("breeds: a broker finds more prospects", prospects[1] > 2 * prospects[0], prospects[0] .. " vs " .. prospects[1])
 end)()
 
+-- RLRM 1.5's pooled-row details pane: our Skills band, the status row, a full riding bar, Meat Quality.
+;(function()
+    local savedDisplay = EqInfoDisplay
+    dofile("scripts/gui/EqInfoDisplay.lua")
+    check("display: helpers EqPane uses are exported", type(EqInfoDisplay.statusText) == "function"
+        and type(EqInfoDisplay.isRidingFull) == "function" and type(EqInfoDisplay.statTitle) == "function"
+        and type(EqInfoDisplay.recentGains) == "function" and type(EqInfoDisplay.isUnvetted) == "function"
+        and type(EqInfoDisplay.skillValue) == "function" and type(EqInfoDisplay.potentialText) == "function")
+    EqInfoDisplay = savedDisplay
+end)()
+;(function()
+    local saved = { g_i18n = g_i18n, EqInfoDisplay = EqInfoDisplay, EqPane = EqPane, isHorse = EqBreeds.isHorse,
+        getOrCreate = EqRegistry.getOrCreate, specialty = EqCompetitionManager and EqCompetitionManager.specialtyText,
+        env = EqRLRM.env, Utils = Utils }
+    g_i18n = { getText = function(_, key) return ({ eq_ui_ridingFullValue = "%s - full",
+        ui_horseDailyRiding = "Daily riding", eq_status_title = "Competition" })[key] or key end }
+    EqInfoDisplay = { MEAT_LABEL_KEY = "rl_ui_meat", hideMeatQuality = true, STAT_COLOR = {}, NO_ROLE_COLOR = { 0.6, 0.6, 0.6, 1 },
+        statTitle = function(stat) return "T:" .. stat end, recentGains = function() return {} end,
+        isUnvetted = function() return false end, potentialText = function(c) return "P" .. tostring(c) end,
+        skillValue = function(v) return "S" .. tostring(v), { 1, 1, 1, 1 } end, skillColor = function() return { 1, 1, 1, 1 } end,
+        statusText = function(record) return record.eqTestStatus end,
+        isRidingFull = function(animal) return (animal.riding or 0) >= 100 end }
+    EqCompetitionManager = EqCompetitionManager or {}
+    EqCompetitionManager.specialtyText = function() return "Dressage" end
+    dofile("scripts/gui/EqPane.lua")
+
+    local record = EqHorseRecord.new("DE 1 77")
+    record.trained = { stamina = 10, speed = 20, agility = 30, temperament = 40 }
+    record.eqTestStatus = "Injured, 2 month(s)"
+    EqBreeds.isHorse = function(animal) return animal ~= nil and animal.horse == true end
+    EqRegistry.getOrCreate = function(animal) return animal.horse and record or nil end
+    local horse, cow = { horse = true, riding = 100 }, { horse = false }
+
+    local condition, production = {}, { { label = "Daily riding", valueText = "100 %" }, { label = "Fitness", valueText = "80 %" } }
+    EqPane.addPaneRows(horse, condition, production)
+    check("pane: status row in Condition", #condition == 1 and condition[1].valueText == "Injured, 2 month(s)"
+        and condition[1].levelRule == EqPane.ALERT_RULE and condition[1].levelValue == 0)
+    check("pane: full riding bar reads full, in the alert level", production[1].valueText == "100 % - full"
+        and production[1].levelRule == EqPane.ALERT_RULE and production[2].levelRule == nil)
+    local cowCondition = {}
+    EqPane.addPaneRows(cow, cowCondition, {})
+    check("pane: nothing added for other animals", #cowCondition == 0)
+
+    local facts = { geneticsRows = { { labelKey = "rl_ui_health" }, { labelKey = "rl_ui_meat" } } }
+    EqPane.filterFacts(horse, facts)
+    check("pane: Meat Quality left out for a horse", #facts.geneticsRows == 1 and facts.geneticsRows[1].labelKey == "rl_ui_health")
+    local cowFacts = { geneticsRows = { { labelKey = "rl_ui_meat" } } }
+    EqPane.filterFacts(cow, cowFacts)
+    check("pane: Meat Quality kept for other animals", #cowFacts.geneticsRows == 1)
+
+    -- Fake GUI elements: a pool row of six texts in a layout.
+    local function text()
+        local t = { visible = true, text = "" }
+        function t:setVisible(v) self.visible = v end
+        function t:setText(v) self.text = v end
+        function t:setTextColor(...) self.color = { ... } end
+        return t
+    end
+    local layout = { elements = {}, invalidations = 0 }
+    function layout:invalidateLayout() self.invalidations = self.invalidations + 1 end
+    local function poolRow()
+        local row = { visible = true, parent = layout, elements = { text(), text(), text(), text(), text(), text() } }
+        function row:setVisible(v) self.visible = v end
+        function row:delete() end
+        function row:clone(parent)
+            local copy = poolRow()
+            copy.parent = parent
+            table.insert(parent.elements, copy)
+            return copy
+        end
+        return row
+    end
+    local frame = { paneRow = { poolRow(), poolRow() }, animalScrollLayout = layout }
+    EqPane.render(frame, horse)
+    local rows = frame.eqPaneRows
+    check("pane: our band has gap, header, four stats and role", type(rows) == "table" and #rows == 7, rows and #rows)
+    check("pane: rows added to the end of the layout", #layout.elements == 7 and layout.elements[7] == rows[7].row)
+    check("pane: header names both columns", rows[2].leftHeader.text == "eq_ui_skillPotential" and rows[2].rightHeader.text == "eq_ui_skills"
+        and rows[2].leftHeader.visible and not rows[2].leftLabel.visible)
+    check("pane: stat rows show potential and skill", rows[3].leftLabel.text == "T:stamina" and rows[3].rightValue.text == "S10"
+        and rows[6].rightValue.text == "S40")
+    check("pane: last row is role and favourite event", rows[7].rightValue.text == "Dressage" and rows[7].leftLabel.text == "eq_role_title")
+    check("pane: gap row is empty", rows[1].row.visible and not rows[1].leftHeader.visible and not rows[1].leftLabel.visible)
+    check("pane: layout redone", layout.invalidations > 0)
+    EqPane.render(frame, cow)
+    local anyShown = false
+    for _, slot in ipairs(rows) do anyShown = anyShown or slot.row.visible end
+    check("pane: band hidden for other animals", not anyShown and frame.eqPaneRows == rows)
+    EqPane.render(frame, horse)
+    check("pane: band reused for the next horse", frame.eqPaneRows == rows and #layout.elements == 7 and rows[4].row.visible)
+    -- With a gap row known, our band moves in front of it, between RLRM's bands.
+    layout.elements = {}
+    local placed = { paneRow = { poolRow(), poolRow(), poolRow() }, animalScrollLayout = layout }
+    for _, row in ipairs(placed.paneRow) do table.insert(layout.elements, row) end
+    placed.eqFirstGap = EqPane.firstGap({ { kind = "row" }, { kind = "blank" }, { kind = "header" } })
+    check("pane: first gap found", placed.eqFirstGap == 2)
+    EqPane.render(placed, horse)
+    check("pane: band sits after Condition, before RLRM's gap", layout.elements[1] == placed.paneRow[1]
+        and layout.elements[2] == placed.eqPaneRows[1].row and layout.elements[8] == placed.eqPaneRows[7].row
+        and layout.elements[9] == placed.paneRow[2] and #layout.elements == 10)
+    EqPane.render(placed, horse)
+    check("pane: placing again keeps one copy", #layout.elements == 10 and layout.elements[9] == placed.paneRow[2])
+    check("pane: no gap means no move", EqPane.firstGap({ { kind = "row" } }) == nil and EqPane.firstGap(nil) == nil)
+    -- Per day: drawn at the very end of the layout in our own rows, hidden for other animals.
+    local savedEnv = EqRLRM.env
+    EqRLRM.env = { RLDetailPaneHelper = { renderRowLabel = function(c) return c.labelKey end,
+        renderRowValue = function(c) return c.valueText end, rowValueColor = function() return { 1, 1, 1, 1 } end } }
+    placed.eqPerDay = { { labelKey = "rl_ui_input_food", valueText = "12 l" }, { labelKey = "rl_ui_input_water", valueText = "30 l" } }
+    EqPane.render(placed, horse)
+    local perDay = placed.eqPerDayRows
+    check("pane: per day rows made", type(perDay) == "table" and #perDay == EqPane.PER_DAY_ROWS)
+    check("pane: per day at the very end", layout.elements[#layout.elements] == perDay[#perDay].row
+        and layout.elements[2] == placed.eqPaneRows[1].row)
+    check("pane: per day header and lines", perDay[2].leftHeader.text == "rl_ui_pane_perDay"
+        and perDay[3].leftLabel.text == "rl_ui_input_food" and perDay[4].leftValue.text == "30 l"
+        and not perDay[5].row.visible and not perDay[3].rightLabel.visible)
+    EqPane.render(placed, cow)
+    check("pane: per day hidden for other animals", not perDay[2].row.visible and not perDay[3].row.visible)
+    EqRLRM.env = savedEnv
+
+    -- The horse table: Condition | Production + Diseases, gap, Genetics | Value as, note.
+    local pane = { condition = { { labelKey = "a" }, { labelKey = "b" }, { labelKey = "c" }, { labelKey = "d" }, { labelKey = "e" } },
+        production = { { labelKey = "breeding" }, { labelKey = "riding" } }, diseaseVisible = true,
+        diseaseRows = { { nameKey = "rl_ui_none" } }, genetics = { { labelKey = "g1" }, { labelKey = "g2" } },
+        values = { { labelKey = "v1" }, { labelKey = "v2" }, { labelKey = "v3" } }, monitorNote = { labelKey = "note", isNote = true } }
+    local tableOut, headerAt = EqPane.horseTableRows(pane)
+    check("horse table: diseases under production", headerAt == 3 and tableOut[3].right.eqHeader ~= nil
+        and tableOut[4].right.labelKey == "rl_ui_none" and tableOut[4].left.labelKey == "d")
+    check("horse table: condition band as long as the longer side", tableOut[5].kind == "row" and tableOut[6].kind == "blank")
+    check("horse table: genetics beside value as", tableOut[7].kind == "header" and tableOut[7].left == "rl_menu_info_genetics_header"
+        and tableOut[7].right == "rl_ui_pane_valueAs" and tableOut[10].right.labelKey == "v3" and tableOut[10].left == nil)
+    check("horse table: monitor note last", tableOut[12].kind == "note" and #tableOut == 12)
+    check("horse table: first gap after Condition", EqPane.firstGap(tableOut) == 6)
+    local noDisease = EqPane.horseTableRows({ condition = {}, production = {}, productionEmptyKey = "x", genetics = {}, values = {} })
+    check("horse table: no diseases, no note", select(2, EqPane.horseTableRows({ condition = {}, production = {}, genetics = {}, values = {} })) == nil
+        and noDisease[1].right.labelKey == "x" and #noDisease == 3)
+
+    -- The Diseases header goes on the right half of its pool row.
+    local hf = { paneRightHeader = { text(), text(), text() }, paneRightLabel = { text(), text(), text() }, paneRightValue = { text(), text(), text() } }
+    EqPane.showDiseaseHeader(hf, 2)
+    check("horse table: diseases header drawn", hf.paneRightHeader[2].visible and hf.paneRightHeader[2].text ~= ""
+        and not hf.paneRightLabel[2].visible and not hf.paneRightValue[2].visible)
+    local plain = { paneRow = { poolRow() } }
+    EqPane.render(plain, cow)
+    check("pane: no rows made until a horse is shown", plain.eqPaneRows == nil)
+
+    EqRLRM.env = {}
+    check("pane: old RLRM layout is not the pooled pane", not EqPane.isAvailable())
+    EqRLRM.env = { RLAnimalPaneRows = { tableRows = function() end },
+        RLDetailPaneHelper = { renderPane = function() end, updateAnimalDisplay = function() end },
+        RLAnimalInfoService = { getPaneFacts = function() end } }
+    check("pane: RLRM 1.5 layout found", EqPane.isAvailable())
+
+    g_i18n, EqInfoDisplay, EqPane, EqBreeds.isHorse = saved.g_i18n, saved.EqInfoDisplay, saved.EqPane, saved.isHorse
+    EqRegistry.getOrCreate, EqRLRM.env = saved.getOrCreate, saved.env
+    if saved.specialty ~= nil then EqCompetitionManager.specialtyText = saved.specialty end
+end)()
+
+-- RLRM 1.5 horse prices: the base we value a horse from never falls with age, and plain horses keep RLRM 1.4 prices.
+;(function()
+    local new15 = { { 0, 400 }, { 6, 1750 }, { 24, 2350 }, { 36, 2950 }, { 60, 4000 }, { 120, 4000 }, { 144, 3350 },
+        { 180, 2350 }, { 216, 1350 }, { 240, 870 }, { 300, 400 } }
+    local function curve15(age) return EqDealer.keysAt(new15, age) end
+    check("prices: keys interpolate", EqDealer.keysAt(EqDealer.PLAIN_PRICE_KEYS.female, 48) == 5250)
+    check("prices: keys flat after the last", EqDealer.keysAt(EqDealer.PLAIN_PRICE_KEYS.male, 200) == 6000)
+    check("prices: plain mare uses 1.4 keys", EqDealer.plainKeys("HORSE_SEAL_BROWN") == EqDealer.PLAIN_PRICE_KEYS.female)
+    check("prices: plain stallion uses 1.4 keys", EqDealer.plainKeys("STALLION_DUN") == EqDealer.PLAIN_PRICE_KEYS.male)
+    check("prices: breed horses keep their own curve", EqDealer.plainKeys("HORSE_THOROUGHBRED") == nil
+        and EqDealer.plainKeys(nil) == nil and EqDealer.plainKeys("JENNY_POITOU") == nil)
+    check("prices: plain 8 year old mare back at 5500", EqDealer.referenceBase(curve15, 96, "HORSE_BAY") == 5500)
+    check("prices: plain 18 year old mare not cut", EqDealer.referenceBase(curve15, 216, "HORSE_BAY") == 5500)
+    check("prices: plain foal keeps RLRM 1.5's higher foal price", EqDealer.referenceBase(curve15, 6, "HORSE_BAY") == 1750)
+    check("prices: a breed's curve holds its peak", EqDealer.referenceBase(curve15, 216, "HORSE_ARABIAN") == 4000)
+    check("prices: a rising curve is unchanged", EqDealer.referenceBase(curve15, 30, "HORSE_ARABIAN") == curve15(30))
+    local old14 = function(age) return EqDealer.keysAt(EqDealer.PLAIN_PRICE_KEYS.female, age) end
+    check("prices: RLRM 1.4 plain prices unchanged", EqDealer.referenceBase(old14, 150, "HORSE_GRAY") == 5500
+        and EqDealer.referenceBase(old14, 20, "HORSE_GRAY") == old14(20))
+end)()
+
 print(string.format("%d passed, %d failed", passed, failed))
 os.exit(failed == 0 and 0 or 1)
 
