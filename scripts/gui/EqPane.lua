@@ -13,6 +13,7 @@
     - Status (injured, in quarantine, retired, settling in): a horse row in RLRM's Condition column,
       in RLRM's warning colour. Being a type row it also shows on the Esc > Animals page.
     - A full riding bar: Daily riding reads "100 % - full" in the warning colour.
+    - Per day (food, water, straw, manure) moves for horses to the very bottom, in our own rows.
     - Hide meat quality: the Meat Quality genetics row is left out of the pane's facts.
 
     Older RLRM builds keep EqInfoDisplay's own path; EqPane.isAvailable() tells them apart.
@@ -27,6 +28,12 @@ EqPane.ALERT_RULE = "eqAlert"
 
 -- Rows in our band: a gap, the header, one per stat, then Role | Favourite event.
 EqPane.GAP_ROWS = 1
+EqPane.SKILL_ROWS = EqPane.GAP_ROWS + 1 + #EqConstants.STAT_KEYS + 1
+
+-- RLRM's Per day block (food, water, straw, manure) moves for horses to the bottom of the pane,
+-- below the scroll (James 2026-12-30): a gap, its header, then up to this many lines.
+EqPane.PER_DAY_LINES = 5
+EqPane.PER_DAY_ROWS = EqPane.GAP_ROWS + 1 + EqPane.PER_DAY_LINES
 
 
 --- @return boolean true when the running RLRM draws the pooled-row pane (1.5 and later)
@@ -60,18 +67,21 @@ local function resetStyle(target, source)
 end
 
 
---- Make the frame's own rows once: clones of its last pool row, at the end of the pane's layout.
+--- Make one of the frame's own row sets once: clones of its last pool row, at the end of the pane's layout.
 --- @param frame table an RLRM menu frame with the pooled pane
+--- @param key string|nil the frame field that keeps the set: "eqPaneRows" (Skills, the default) or "eqPerDayRows"
+--- @param count number|nil rows in the set, default EqPane.SKILL_ROWS
 --- @return table|nil rows { { row, leftHeader, leftLabel, leftValue, rightHeader, rightLabel, rightValue } }
-function EqPane.ensureRows(frame)
-    if frame.eqPaneRows ~= nil then return frame.eqPaneRows end
+function EqPane.ensureRows(frame, key, count)
+    key = key or "eqPaneRows"
+    if frame[key] ~= nil then return frame[key] end
     local pool = frame.paneRow
     if type(pool) ~= "table" or #pool == 0 then return nil end
     local source = pool[#pool]
     local parent = source.parent
     if parent == nil or source.clone == nil then return nil end
 
-    local count = EqPane.GAP_ROWS + 1 + #EqConstants.STAT_KEYS + 1
+    count = count or EqPane.SKILL_ROWS
     local rows = {}
     for i = 1, count do
         local row = source:clone(parent, false, true)
@@ -80,7 +90,7 @@ function EqPane.ensureRows(frame)
                 row ~= nil and row.elements ~= nil and #row.elements or 0)
             if row ~= nil and row.delete ~= nil then row:delete() end
             for _, made in ipairs(rows) do made.row:delete() end
-            frame.eqPaneRows = false
+            frame[key] = false
             return nil
         end
         for index, element in ipairs(row.elements) do
@@ -91,8 +101,8 @@ function EqPane.ensureRows(frame)
             rightHeader = e[4], rightLabel = e[5], rightValue = e[6] }
         row:setVisible(false)
     end
-    frame.eqPaneRows = rows
-    Log:debug("EqPane: added %d skills rows to a details pane", count)
+    frame[key] = rows
+    Log:debug("EqPane: added %d rows (%s) to a details pane", count, key)
     return rows
 end
 
@@ -211,8 +221,39 @@ function EqPane.render(frame, animal)
             fillRow(slot, line.kind, line.left, line.right)
         end
     end
+    EqPane.renderPerDay(frame, record ~= nil and frame.eqPerDay or nil)
     local layout = frame.animalScrollLayout or rows[1].row.parent
     if layout ~= nil and layout.invalidateLayout ~= nil then layout:invalidateLayout() end
+end
+
+
+--- Draw a horse's Per day lines in our own rows at the very end of the pane, or hide them.
+--- @param frame table RLRM menu frame
+--- @param cells table|nil the pane's perDay cells, taken out of RLRM's table by the renderPane hook
+function EqPane.renderPerDay(frame, cells)
+    local show = type(cells) == "table" and #cells > 0
+    local rows = show and EqPane.ensureRows(frame, "eqPerDayRows", EqPane.PER_DAY_ROWS) or (frame.eqPerDayRows or nil)
+    if not rows then return end
+    if not show then
+        for _, slot in ipairs(rows) do slot.row:setVisible(false) end
+        return
+    end
+    EqPane.place(rows, nil)
+    local helper = EqRLRM.get("RLDetailPaneHelper")
+    local lines = {}
+    for _ = 1, EqPane.GAP_ROWS do table.insert(lines, { kind = "blank" }) end
+    table.insert(lines, { kind = "header", left = { text = g_i18n:getText("rl_ui_pane_perDay") } })
+    for i = 1, math.min(#cells, EqPane.PER_DAY_LINES) do
+        local cell = cells[i]
+        local label = helper ~= nil and helper.renderRowLabel ~= nil and helper.renderRowLabel(cell) or (cell.label or "")
+        local value = helper ~= nil and helper.renderRowValue ~= nil and helper.renderRowValue(cell) or (cell.valueText or "")
+        local color = helper ~= nil and helper.rowValueColor ~= nil and helper.rowValueColor(cell, false) or nil
+        table.insert(lines, { kind = "row", left = { label = label, value = value, valueColor = color } })
+    end
+    for i, slot in ipairs(rows) do
+        local line = lines[i]
+        if line == nil then slot.row:setVisible(false) else fillRow(slot, line.kind, line.left, line.right) end
+    end
 end
 
 
@@ -265,8 +306,14 @@ function EqPane.install(guarded)
 
     local helper = EqRLRM.get("RLDetailPaneHelper")
     local paneRows = EqRLRM.get("RLAnimalPaneRows")
-    helper.renderPane = Utils.prependedFunction(helper.renderPane, function(frame, pane)
+    helper.renderPane = Utils.prependedFunction(helper.renderPane, function(frame, pane, animal)
         guarded("skills pane place", function()
+            frame.eqPerDay = nil
+            if type(pane) == "table" and isHorse(animal) and type(pane.perDay) == "table" then
+                -- Out of RLRM's table (its Value band keeps the left half only); EqPane.renderPerDay
+                -- draws it at the bottom.
+                frame.eqPerDay, pane.perDay = pane.perDay, {}
+            end
             frame.eqFirstGap = EqPane.firstGap(paneRows.tableRows(pane))
         end)
     end)

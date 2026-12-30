@@ -7695,6 +7695,22 @@ end)()
     EqPane.render(placed, horse)
     check("pane: placing again keeps one copy", #layout.elements == 10 and layout.elements[9] == placed.paneRow[2])
     check("pane: no gap means no move", EqPane.firstGap({ { kind = "row" } }) == nil and EqPane.firstGap(nil) == nil)
+    -- Per day: drawn at the very end of the layout in our own rows, hidden for other animals.
+    local savedEnv = EqRLRM.env
+    EqRLRM.env = { RLDetailPaneHelper = { renderRowLabel = function(c) return c.labelKey end,
+        renderRowValue = function(c) return c.valueText end, rowValueColor = function() return { 1, 1, 1, 1 } end } }
+    placed.eqPerDay = { { labelKey = "rl_ui_input_food", valueText = "12 l" }, { labelKey = "rl_ui_input_water", valueText = "30 l" } }
+    EqPane.render(placed, horse)
+    local perDay = placed.eqPerDayRows
+    check("pane: per day rows made", type(perDay) == "table" and #perDay == EqPane.PER_DAY_ROWS)
+    check("pane: per day at the very end", layout.elements[#layout.elements] == perDay[#perDay].row
+        and layout.elements[2] == placed.eqPaneRows[1].row)
+    check("pane: per day header and lines", perDay[2].leftHeader.text == "rl_ui_pane_perDay"
+        and perDay[3].leftLabel.text == "rl_ui_input_food" and perDay[4].leftValue.text == "30 l"
+        and not perDay[5].row.visible and not perDay[3].rightLabel.visible)
+    EqPane.render(placed, cow)
+    check("pane: per day hidden for other animals", not perDay[2].row.visible and not perDay[3].row.visible)
+    EqRLRM.env = savedEnv
     local plain = { paneRow = { poolRow() } }
     EqPane.render(plain, cow)
     check("pane: no rows made until a horse is shown", plain.eqPaneRows == nil)
