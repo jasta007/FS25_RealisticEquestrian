@@ -7603,6 +7603,15 @@ end)()
 
 -- RLRM 1.5's pooled-row details pane: our Skills band, the status row, a full riding bar, Meat Quality.
 ;(function()
+    local savedDisplay = EqInfoDisplay
+    dofile("scripts/gui/EqInfoDisplay.lua")
+    check("display: helpers EqPane uses are exported", type(EqInfoDisplay.statusText) == "function"
+        and type(EqInfoDisplay.isRidingFull) == "function" and type(EqInfoDisplay.statTitle) == "function"
+        and type(EqInfoDisplay.recentGains) == "function" and type(EqInfoDisplay.isUnvetted) == "function"
+        and type(EqInfoDisplay.skillValue) == "function" and type(EqInfoDisplay.potentialText) == "function")
+    EqInfoDisplay = savedDisplay
+end)()
+;(function()
     local saved = { g_i18n = g_i18n, EqInfoDisplay = EqInfoDisplay, EqPane = EqPane, isHorse = EqBreeds.isHorse,
         getOrCreate = EqRegistry.getOrCreate, specialty = EqCompetitionManager and EqCompetitionManager.specialtyText,
         env = EqRLRM.env, Utils = Utils }

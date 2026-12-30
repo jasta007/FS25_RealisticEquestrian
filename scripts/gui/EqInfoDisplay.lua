@@ -331,7 +331,6 @@ end
 
 
 EqInfoDisplay.fillSkillsBox = fillSkillsBox
-EqInfoDisplay.statusText = statusText
 
 
 --- @param animal table|nil
