@@ -7720,6 +7720,29 @@ end)()
     EqPane.render(placed, cow)
     check("pane: per day hidden for other animals", not perDay[2].row.visible and not perDay[3].row.visible)
     EqRLRM.env = savedEnv
+
+    -- The horse table: Condition | Production + Diseases, gap, Genetics | Value as, note.
+    local pane = { condition = { { labelKey = "a" }, { labelKey = "b" }, { labelKey = "c" }, { labelKey = "d" }, { labelKey = "e" } },
+        production = { { labelKey = "breeding" }, { labelKey = "riding" } }, diseaseVisible = true,
+        diseaseRows = { { nameKey = "rl_ui_none" } }, genetics = { { labelKey = "g1" }, { labelKey = "g2" } },
+        values = { { labelKey = "v1" }, { labelKey = "v2" }, { labelKey = "v3" } }, monitorNote = { labelKey = "note", isNote = true } }
+    local tableOut, headerAt = EqPane.horseTableRows(pane)
+    check("horse table: diseases under production", headerAt == 3 and tableOut[3].right.eqHeader ~= nil
+        and tableOut[4].right.labelKey == "rl_ui_none" and tableOut[4].left.labelKey == "d")
+    check("horse table: condition band as long as the longer side", tableOut[5].kind == "row" and tableOut[6].kind == "blank")
+    check("horse table: genetics beside value as", tableOut[7].kind == "header" and tableOut[7].left == "rl_menu_info_genetics_header"
+        and tableOut[7].right == "rl_ui_pane_valueAs" and tableOut[10].right.labelKey == "v3" and tableOut[10].left == nil)
+    check("horse table: monitor note last", tableOut[12].kind == "note" and #tableOut == 12)
+    check("horse table: first gap after Condition", EqPane.firstGap(tableOut) == 6)
+    local noDisease = EqPane.horseTableRows({ condition = {}, production = {}, productionEmptyKey = "x", genetics = {}, values = {} })
+    check("horse table: no diseases, no note", select(2, EqPane.horseTableRows({ condition = {}, production = {}, genetics = {}, values = {} })) == nil
+        and noDisease[1].right.labelKey == "x" and #noDisease == 3)
+
+    -- The Diseases header goes on the right half of its pool row.
+    local hf = { paneRightHeader = { text(), text(), text() }, paneRightLabel = { text(), text(), text() }, paneRightValue = { text(), text(), text() } }
+    EqPane.showDiseaseHeader(hf, 2)
+    check("horse table: diseases header drawn", hf.paneRightHeader[2].visible and hf.paneRightHeader[2].text ~= ""
+        and not hf.paneRightLabel[2].visible and not hf.paneRightValue[2].visible)
     local plain = { paneRow = { poolRow() } }
     EqPane.render(plain, cow)
     check("pane: no rows made until a horse is shown", plain.eqPaneRows == nil)

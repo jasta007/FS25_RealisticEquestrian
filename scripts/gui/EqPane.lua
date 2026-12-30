@@ -13,7 +13,9 @@
     - Status (injured, in quarantine, retired, settling in): a horse row in RLRM's Condition column,
       in RLRM's warning colour. Being a type row it also shows on the Esc > Animals page.
     - A full riding bar: Daily riding reads "100 % - full" in the warning colour.
-    - Per day (food, water, straw, manure) moves for horses to the very bottom, in our own rows.
+    - A horse's table is laid out to James's sketch (EqPane.horseTableRows): Condition | Production
+      with Diseases under it, Skills, Genetics | Value as; Per day (food, water, straw, manure)
+      moves to the very bottom in our own rows, the only part below the scroll.
     - Hide meat quality: the Meat Quality genetics row is left out of the pane's facts.
 
     Older RLRM builds keep EqInfoDisplay's own path; EqPane.isAvailable() tells them apart.
@@ -165,6 +167,77 @@ function EqPane.lines(record)
 end
 
 
+--- RLRM's own text for one of its l10n keys (our g_i18n can't read RLRM's texts).
+--- @param key string
+--- @return string
+function EqPane.rlrmText(key)
+    local helper = EqRLRM.get("RLDetailPaneHelper")
+    if helper ~= nil and type(helper.renderRowLabel) == "function" then
+        local ok, text = pcall(helper.renderRowLabel, { labelKey = key })
+        if ok and type(text) == "string" then return text end
+    end
+    return g_i18n:getText(key)
+end
+
+
+--- A disease entry as a table cell, as RLRM's tableRows makes it.
+--- @param entry table from the pane's diseaseRows
+--- @return table cell
+local function diseaseCell(entry)
+    local cell = { colorKey = entry.colorKey }
+    if entry.name ~= nil then cell.label = entry.name else cell.labelKey = entry.nameKey end
+    if entry.statusText ~= nil then
+        cell.valueText = entry.statusText
+    elseif entry.statusKey ~= nil then
+        cell.valueKey = entry.statusKey
+    end
+    return cell
+end
+
+
+--- A horse's table, laid out to James's sketch (2026-12-30) so all but Per day fits on screen:
+--- Condition | Production with Diseases under it, a gap (our Skills band goes in front of it),
+--- then Genetics | Value as, then the monitor note. Per day is drawn by EqPane.renderPerDay.
+--- @param pane table from RLAnimalPaneRows.build
+--- @return table rows RLRM table rows
+--- @return number|nil diseaseHeader the row whose right half shows the Diseases header
+function EqPane.horseTableRows(pane)
+    local out = {}
+    local left = pane.condition or {}
+    local right = {}
+    if pane.productionEmptyKey ~= nil then
+        right[1] = { wideLabel = true, labelKey = pane.productionEmptyKey }
+    else
+        for _, cell in ipairs(pane.production or {}) do table.insert(right, cell) end
+    end
+    local headerAt
+    if pane.diseaseVisible then
+        -- A plain cell stands in for the header; EqPane.render turns that half into a header.
+        table.insert(right, { label = "", valueText = "", eqHeader = "rl_menu_info_diseases_header" })
+        headerAt = #right
+        for _, entry in ipairs(pane.diseaseRows or {}) do table.insert(right, diseaseCell(entry)) end
+    end
+    local diseaseHeader
+    for i = 1, math.max(#left, #right) do
+        out[#out + 1] = { kind = "row", left = left[i], right = right[i] }
+        if i == headerAt then diseaseHeader = #out end
+    end
+
+    for _ = 1, EqPane.GAP_ROWS do out[#out + 1] = { kind = "blank" } end
+    out[#out + 1] = { kind = "header", left = "rl_menu_info_genetics_header", right = "rl_ui_pane_valueAs" }
+    local genetics, values = pane.genetics or {}, pane.values or {}
+    for i = 1, math.max(#genetics, #values) do
+        out[#out + 1] = { kind = "row", left = genetics[i], right = values[i] }
+    end
+
+    if pane.monitorNote ~= nil then
+        for _ = 1, EqPane.GAP_ROWS do out[#out + 1] = { kind = "blank" } end
+        out[#out + 1] = { kind = "note", left = pane.monitorNote }
+    end
+    return out, diseaseHeader
+end
+
+
 --- The first gap row in RLRM's table, which ends its Condition / Production band.
 --- @param tableRows table|nil RLAnimalPaneRows.tableRows's result
 --- @return number|nil index into the frame's paneRow pool
@@ -221,9 +294,26 @@ function EqPane.render(frame, animal)
             fillRow(slot, line.kind, line.left, line.right)
         end
     end
+    EqPane.showDiseaseHeader(frame, record ~= nil and frame.eqDiseaseHeader or nil)
     EqPane.renderPerDay(frame, record ~= nil and frame.eqPerDay or nil)
     local layout = frame.animalScrollLayout or rows[1].row.parent
     if layout ~= nil and layout.invalidateLayout ~= nil then layout:invalidateLayout() end
+end
+
+
+--- Turn the right half of pool row `index` into RLRM's Diseases header (EqPane.horseTableRows).
+--- @param frame table RLRM menu frame
+--- @param index number|nil
+function EqPane.showDiseaseHeader(frame, index)
+    if index == nil then return end
+    local header = type(frame.paneRightHeader) == "table" and frame.paneRightHeader[index] or nil
+    if header == nil then return end
+    header:setText(EqPane.rlrmText("rl_menu_info_diseases_header"))
+    header:setVisible(true)
+    for _, list in ipairs({ frame.paneRightLabel, frame.paneRightValue }) do
+        local part = type(list) == "table" and list[index] or nil
+        if part ~= nil then part:setVisible(false) end
+    end
 end
 
 
@@ -242,7 +332,7 @@ function EqPane.renderPerDay(frame, cells)
     local helper = EqRLRM.get("RLDetailPaneHelper")
     local lines = {}
     for _ = 1, EqPane.GAP_ROWS do table.insert(lines, { kind = "blank" }) end
-    table.insert(lines, { kind = "header", left = { text = g_i18n:getText("rl_ui_pane_perDay") } })
+    table.insert(lines, { kind = "header", left = { text = EqPane.rlrmText("rl_ui_pane_perDay") } })
     for i = 1, math.min(#cells, EqPane.PER_DAY_LINES) do
         local cell = cells[i]
         local label = helper ~= nil and helper.renderRowLabel ~= nil and helper.renderRowLabel(cell) or (cell.label or "")
@@ -308,15 +398,27 @@ function EqPane.install(guarded)
     local paneRows = EqRLRM.get("RLAnimalPaneRows")
     helper.renderPane = Utils.prependedFunction(helper.renderPane, function(frame, pane, animal)
         guarded("skills pane place", function()
-            frame.eqPerDay = nil
-            if type(pane) == "table" and isHorse(animal) and type(pane.perDay) == "table" then
-                -- Out of RLRM's table (its Value band keeps the left half only); EqPane.renderPerDay
-                -- draws it at the bottom.
+            frame.eqPerDay, frame.eqDiseaseHeader = nil, nil
+            if type(pane) == "table" and isHorse(animal) then
+                -- Per day leaves RLRM's table (EqPane.renderPerDay draws it at the bottom), and the
+                -- table takes our horse layout (EqPane.horseTableRows).
                 frame.eqPerDay, pane.perDay = pane.perDay, {}
+                pane.eqHorse = true
             end
-            frame.eqFirstGap = EqPane.firstGap(paneRows.tableRows(pane))
+            local rows, diseaseHeader = paneRows.tableRows(pane)
+            frame.eqFirstGap = EqPane.firstGap(rows)
+            frame.eqDiseaseHeader = pane.eqHorse and diseaseHeader or nil
         end)
     end)
+    local tableRows = paneRows.tableRows
+    paneRows.tableRows = function(pane, ...)
+        if type(pane) == "table" and pane.eqHorse then
+            local ok, rows, diseaseHeader = pcall(EqPane.horseTableRows, pane)
+            if ok then return rows, diseaseHeader end
+            Log:error("EqPane: horse table layout failed: %s", tostring(rows))
+        end
+        return tableRows(pane, ...)
+    end
     helper.updateAnimalDisplay = Utils.appendedFunction(helper.updateAnimalDisplay, function(frame, animal)
         guarded("skills pane", function() EqPane.render(frame, animal) end)
     end)
