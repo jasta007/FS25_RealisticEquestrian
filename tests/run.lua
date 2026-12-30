@@ -7682,6 +7682,19 @@ end)()
     check("pane: band hidden for other animals", not anyShown and frame.eqPaneRows == rows)
     EqPane.render(frame, horse)
     check("pane: band reused for the next horse", frame.eqPaneRows == rows and #layout.elements == 7 and rows[4].row.visible)
+    -- With a gap row known, our band moves in front of it, between RLRM's bands.
+    layout.elements = {}
+    local placed = { paneRow = { poolRow(), poolRow(), poolRow() }, animalScrollLayout = layout }
+    for _, row in ipairs(placed.paneRow) do table.insert(layout.elements, row) end
+    placed.eqFirstGap = EqPane.firstGap({ { kind = "row" }, { kind = "blank" }, { kind = "header" } })
+    check("pane: first gap found", placed.eqFirstGap == 2)
+    EqPane.render(placed, horse)
+    check("pane: band sits after Condition, before RLRM's gap", layout.elements[1] == placed.paneRow[1]
+        and layout.elements[2] == placed.eqPaneRows[1].row and layout.elements[8] == placed.eqPaneRows[7].row
+        and layout.elements[9] == placed.paneRow[2] and #layout.elements == 10)
+    EqPane.render(placed, horse)
+    check("pane: placing again keeps one copy", #layout.elements == 10 and layout.elements[9] == placed.paneRow[2])
+    check("pane: no gap means no move", EqPane.firstGap({ { kind = "row" } }) == nil and EqPane.firstGap(nil) == nil)
     local plain = { paneRow = { poolRow() } }
     EqPane.render(plain, cow)
     check("pane: no rows made until a horse is shown", plain.eqPaneRows == nil)

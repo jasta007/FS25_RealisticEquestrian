@@ -6,9 +6,10 @@
     EqInfoDisplay.renderSkills clones) with one table of pooled rows (paneRow[1..27]) that
     RLDetailPaneHelper.renderPane fills from RLAnimalPaneRows. With that pane:
 
-    - Skill potential / Skills: a band of our own rows below RLRM's table. The rows are clones of a
-      pool row, added to the end of the pane's ScrollingLayout, so RLRM's pool and its row count
-      stay untouched. Hidden for any other animal.
+    - Skill potential / Skills: a band of our own rows right under RLRM's Condition / Production
+      band, so it shows without scrolling (James 2026-12-30). The rows are clones of a pool row,
+      moved within the pane's ScrollingLayout to sit before RLRM's first gap row, so RLRM's pool
+      and its row count stay untouched. Hidden for any other animal.
     - Status (injured, in quarantine, retired, settling in): a horse row in RLRM's Condition column,
       in RLRM's warning colour. Being a type row it also shows on the Esc > Animals page.
     - A full riding bar: Daily riding reads "100 % - full" in the warning colour.
@@ -154,6 +155,41 @@ function EqPane.lines(record)
 end
 
 
+--- The first gap row in RLRM's table, which ends its Condition / Production band.
+--- @param tableRows table|nil RLAnimalPaneRows.tableRows's result
+--- @return number|nil index into the frame's paneRow pool
+function EqPane.firstGap(tableRows)
+    if type(tableRows) ~= "table" then return nil end
+    for index, row in ipairs(tableRows) do
+        if type(row) == "table" and row.kind == "blank" then return index end
+    end
+    return nil
+end
+
+
+--- Put our rows just before pool row `before` in the pane's layout (so right under RLRM's
+--- Condition / Production band, where they show without scrolling), or at the end.
+--- @param rows table our rows
+--- @param before table|nil a pool row
+function EqPane.place(rows, before)
+    local parent = rows[1].row.parent
+    local elements = parent ~= nil and parent.elements or nil
+    if type(elements) ~= "table" then return end
+    local ours = {}
+    for _, slot in ipairs(rows) do ours[slot.row] = true end
+    for i = #elements, 1, -1 do
+        if ours[elements[i]] then table.remove(elements, i) end
+    end
+    local at = #elements + 1
+    if before ~= nil then
+        for i, element in ipairs(elements) do
+            if element == before then at = i break end
+        end
+    end
+    for i, slot in ipairs(rows) do table.insert(elements, at + i - 1, slot.row) end
+end
+
+
 --- Appended to RLDetailPaneHelper.updateAnimalDisplay: fill our band for a horse, hide it otherwise.
 --- @param frame table RLRM menu frame
 --- @param animal table|nil
@@ -163,6 +199,9 @@ function EqPane.render(frame, animal)
     local rows = record ~= nil and EqPane.ensureRows(frame) or (frame.eqPaneRows or nil)
     if not rows then return end
 
+    if record ~= nil then
+        EqPane.place(rows, frame.eqFirstGap ~= nil and frame.paneRow[frame.eqFirstGap] or nil)
+    end
     local lines = record ~= nil and EqPane.lines(record) or {}
     for i, slot in ipairs(rows) do
         local line = lines[i]
@@ -225,6 +264,12 @@ function EqPane.install(guarded)
     end
 
     local helper = EqRLRM.get("RLDetailPaneHelper")
+    local paneRows = EqRLRM.get("RLAnimalPaneRows")
+    helper.renderPane = Utils.prependedFunction(helper.renderPane, function(frame, pane)
+        guarded("skills pane place", function()
+            frame.eqFirstGap = EqPane.firstGap(paneRows.tableRows(pane))
+        end)
+    end)
     helper.updateAnimalDisplay = Utils.appendedFunction(helper.updateAnimalDisplay, function(frame, animal)
         guarded("skills pane", function() EqPane.render(frame, animal) end)
     end)
